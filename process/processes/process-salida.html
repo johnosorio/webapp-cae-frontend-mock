@@ -1,0 +1,4747 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>salida</title>
+  <style>
+
+:root {
+  color: #1f2933;
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.58;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 980px;
+  padding: 42px 28px 72px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #111827;
+  font-weight: 650;
+  line-height: 1.22;
+  margin: 1.35em 0 0.45em;
+}
+
+h1 {
+  border-bottom: 1px solid #d0d7de;
+  font-size: 2.1rem;
+  padding-bottom: 0.24em;
+}
+
+h2 {
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 1.55rem;
+  padding-bottom: 0.18em;
+}
+
+h3 { font-size: 1.22rem; }
+h4 { font-size: 1.05rem; }
+
+p, ul, ol, blockquote, pre, table {
+  margin: 0.6em 0 1em;
+}
+
+a {
+  color: #075985;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+}
+
+blockquote {
+  border-left: 3px solid #cbd5e1;
+  color: #475569;
+  margin-left: 0;
+  padding: 0.1em 0 0.1em 1em;
+}
+
+code {
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.92em;
+  padding: 0.12em 0.28em;
+}
+
+pre {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  overflow-x: auto;
+  padding: 0.9em 1em;
+}
+
+pre code {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #d0d7de;
+  padding: 0.42em 0.58em;
+  vertical-align: top;
+}
+
+th {
+  background: #f6f8fa;
+  font-weight: 650;
+}
+
+tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+img {
+  height: auto;
+  max-width: 100%;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #d0d7de;
+  margin: 1.5em 0;
+}
+
+.toc {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  margin: 1em 0 1.5em;
+  padding: 0.85em 1em;
+}
+
+.toc ul {
+  margin-bottom: 0;
+}
+
+.source-break {
+  border: 0;
+  border-top: 2px solid #d0d7de;
+  margin: 3rem 0 2rem;
+}
+
+.source-label {
+  color: #64748b;
+  font-size: 0.88rem;
+  margin-bottom: -0.7rem;
+}
+
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+
+  </style>
+</head>
+<body>
+<main>
+<p class="source-label">P-01-homologacion-proveedor.md</p>
+<h1 id="p-01-homologacion-de-proveedor-y-asignacion-de-riesgo">P-01 · Homologación de proveedor y asignación de riesgo<a class="headerlink" href="#p-01-homologacion-de-proveedor-y-asignacion-de-riesgo" title="Permanent link">&para;</a></h1>
+<h2 id="p-01-homologacion-de-proveedor-y-asignacion-de-riesgo_1">P-01 · Homologación de proveedor y asignación de riesgo<a class="headerlink" href="#p-01-homologacion-de-proveedor-y-asignacion-de-riesgo_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-01</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Sistema (CRON BJ-P01) / Técnico PRL (ajuste manual)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Proveedor homologado en Portal de Proveedores (ACT-A03) → CRON BJ-P01 o carga inicial invoca IN-I01</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Proveedor registrado y homologado en Portal de Proveedores con nivel de riesgo asignado (RK-P01). CAT-D01 con tipos documentales activos.</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>RK-D01 creado/actualizado en CAE. Herencia propagada a RK-D02 (contrato) y RK-D03 (trabajador). RK-D04 (vehículo) con paquete fijo de 3 docs. RK-D05 registra el cambio. Cálculo de documentación (P-02) listo para ejecutar.</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>IN-I01 (consulta proveedores + nivel de riesgo), OUT-O03 (niveles de riesgo), OUT-O11 (asociación nivel riesgo proveedor/contrato/trabajador), OUT-O12 (histórico)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-RK-01 (ingesta riesgo proveedor), CAP-RK-02 (herencia riesgo contrato), CAP-RK-03 (herencia riesgo trabajador), CAP-RK-04 (paquete fijo vehículo), CAP-RK-05 (histórico cambios riesgo)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACT-A03</td>
+<td>RK-01</td>
+<td>Portal de Proveedores homologa al proveedor y define el nivel de riesgo inicial</td>
+<td>Portal Proveedores</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RK-P01</td>
+<td>RK-02</td>
+<td>CAE recibe el nivel de riesgo del proveedor desde el Portal (RK-P01 confirma homologación)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>IN-I01</td>
+<td>RK-D04</td>
+<td>CRON BJ-P01 ejecuta la consulta paginada de proveedores y nivel de riesgo vía IN-I01</td>
+<td>Sistema (CRON)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RK-D01</td>
+<td>—</td>
+<td>CAE registra el riesgo de proveedor (RK-D01): nivel base, origen Portal de Proveedores</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RK-D01</td>
+<td>RK-03 · hereda</td>
+<td>Herencia automática: RK-D02 (contrato) hereda el nivel de riesgo de RK-D01</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>RK-D02</td>
+<td>RK-04 · hereda</td>
+<td>Herencia automática: RK-D03 (trabajador) hereda el nivel de riesgo de RK-D02</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RK-D01</td>
+<td>RK-D01</td>
+<td>RK-D04 (vehículo) recibe paquete fijo de 3 documentos; no hereda nivel de riesgo</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>8</td>
+<td>RK-D01</td>
+<td>RK-D02</td>
+<td>RK-D05 registra el cambio: origen Portal, usuario sistema, fecha y motivo</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>9</td>
+<td>RK-D01</td>
+<td>OUT-D07</td>
+<td>Niveles de riesgo expuestos vía OUT-O03 (consulta externa)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>10</td>
+<td>RK-D01</td>
+<td>OUT-D08</td>
+<td>Asociación nivel riesgo proveedor/contrato/trabajador publicada vía OUT-O11</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>11</td>
+<td>BJ-P02</td>
+<td>BJ-D01</td>
+<td>BJ-P02 notifica a CLC-D01 que debe recalcular documentación requerida (ver P-02)</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>RK-P01</td>
+<td>:error</td>
+<td>IN-I01</td>
+<td>Pantalla de error / log sistema</td>
+<td>Portal de Proveedores no responde al invocar IN-I01. El sistema registra el error y reintenta en el siguiente ciclo CRON. Estado: PENDIENTE (Q44).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RK-D02</td>
+<td>:adjust</td>
+<td>OUT-O11</td>
+<td>Vista ajuste nivel riesgo contrato</td>
+<td>Técnico PRL ajusta manualmente el nivel de riesgo del contrato (RK-D02) via OUT-O11, desvinculándolo temporalmente de la herencia automática de RK-D01.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>RK-D03</td>
+<td>:inherit_error</td>
+<td>RK-D03</td>
+<td>Vista error validación herencia</td>
+<td>Conflicto de herencia: el contrato (RK-D02) no tiene nivel de riesgo válido cuando se intenta propagar a RK-D03. El sistema genera un error de validación y bloquea la propagación hasta resolución manual.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-01-RK-D01-happy-01</td>
+<td>P-01</td>
+<td>RK-D01</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Sistema (CRON)</td>
+<td>Proveedor homologado en Portal Proveedores con nivel de riesgo asignado</td>
+<td>Verificar que IN-I01 ingesta correctamente el proveedor y CAE crea RK-D01 con el nivel de riesgo del Portal</td>
+</tr>
+<tr>
+<td>T-P-01-RK-D02-happy-01</td>
+<td>P-01</td>
+<td>RK-D02</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>RK-D01 creado con nivel de riesgo válido</td>
+<td>Verificar que RK-D02 hereda automáticamente el nivel de riesgo de RK-D01 tras la ingesta</td>
+</tr>
+<tr>
+<td>T-P-01-RK-D03-happy-01</td>
+<td>P-01</td>
+<td>RK-D03</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>RK-D02 con nivel de riesgo heredado válido</td>
+<td>Verificar que RK-D03 hereda automáticamente el nivel de riesgo de RK-D02</td>
+</tr>
+<tr>
+<td>T-P-01-RK-D04-happy-01</td>
+<td>P-01</td>
+<td>RK-D04</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>RK-D01 creado. Vehículo asociado al proveedor</td>
+<td>Verificar que RK-D04 recibe paquete fijo de exactamente 3 documentos y no hereda nivel de riesgo</td>
+</tr>
+<tr>
+<td>T-P-01-RK-D05-happy-01</td>
+<td>P-01</td>
+<td>RK-D05</td>
+<td>happy</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>RK-D01 creado/actualizado</td>
+<td>Verificar que RK-D05 registra el cambio con origen Portal, usuario sistema, fecha y motivo correctos</td>
+</tr>
+<tr>
+<td>T-P-01-RK-P01-error-01</td>
+<td>P-01</td>
+<td>RK-P01</td>
+<td>:error</td>
+<td>E2E</td>
+<td>Sistema (CRON)</td>
+<td>Portal de Proveedores no disponible (simulado)</td>
+<td>Verificar que cuando IN-I01 devuelve error, el sistema lo registra en logs y no crea RK-D01 parcial; el CRON reintentará en el siguiente ciclo</td>
+</tr>
+<tr>
+<td>T-P-01-RK-D02-adjust-01</td>
+<td>P-01</td>
+<td>RK-D02</td>
+<td>:adjust</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>RK-D01 y RK-D02 creados con herencia automática</td>
+<td>Verificar que Técnico PRL puede ajustar manualmente el nivel de riesgo de RK-D02 via OUT-O11 y el cambio se registra en RK-D05</td>
+</tr>
+<tr>
+<td>T-P-01-RK-D02-adjust-02</td>
+<td>P-01</td>
+<td>RK-D02</td>
+<td>:adjust</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>RK-D02 en modo ajuste manual activo</td>
+<td>Verificar que al cancelar el ajuste manual, RK-D02 recupera el nivel heredado de RK-D01 sin modificar RK-D05</td>
+</tr>
+<tr>
+<td>T-P-01-RK-D03-inherit_error-01</td>
+<td>P-01</td>
+<td>RK-D03</td>
+<td>:inherit_error</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>RK-D02 sin nivel de riesgo válido (estado inconsistente)</td>
+<td>Verificar que el sistema genera error de validación y bloquea la propagación de herencia a RK-D03 hasta que RK-D02 tenga nivel válido</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="notas">Notas<a class="headerlink" href="#notas" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Q44 pendiente</strong>: El flujo de error cuando IN-I01 no responde (Portal de Proveedores caído) está pendiente de definición de comportamiento de reintento y notificación al administrador.</li>
+<li><strong>Vehículo sin nivel de riesgo</strong>: RK-D04 aplica siempre el paquete fijo de 3 documentos independientemente del nivel de riesgo del proveedor. Esta es una decisión de negocio confirmada.</li>
+<li><strong>Herencia RK-D02 → ajuste PRL</strong>: Cuando Técnico PRL ajusta manualmente RK-D02, el sistema debe marcar el contrato como &ldquo;nivel ajustado manualmente&rdquo; para evitar que un recálculo automático posterior sobreescriba el ajuste sin advertencia.</li>
+<li><strong>Continuación en P-02</strong>: El paso 11 (BJ-P02 → CLC-D01) es el punto de enlace con el proceso P-02 (Cálculo de documentación requerida). Este proceso (P-01) garantiza que los niveles de riesgo estén correctamente asignados antes de que P-02 calcule los documentos exigibles.</li>
+<li><strong>Fuente maestra</strong>: ACT-A03 (Portal de Proveedores) es la fuente maestra del nivel de riesgo. CAE no puede modificar el nivel de riesgo a nivel de proveedor (RK-D01); solo puede ajustar a nivel de contrato (RK-D02) y trabajador queda sujeto a la herencia de contrato.</li>
+</ol>
+<hr class="source-break">
+<p class="source-label">P-02-calculo-documentacion.md</p>
+<h1 id="modelo-de-proceso-portal-cae">Modelo de Proceso — Portal CAE<a class="headerlink" href="#modelo-de-proceso-portal-cae" title="Permanent link">&para;</a></h1>
+<h2 id="p-02-calculo-de-documentacion-requerida-por-contrato">P-02 · Cálculo de documentación requerida por contrato<a class="headerlink" href="#p-02-calculo-de-documentacion-requerida-por-contrato" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-02</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Sistema (cálculo automático; sin intervención de usuario)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Nuevo contrato registrado en el sistema, entregado por IN-I02</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Contrato existente con proveedor y centro de trabajo asociables; catálogo de documentos (CAT-D02, CAT-D03, CAT-D04) cargado; escenarios CAE (SCEN) y sujetos (SUJ) configurados; nivel de riesgo base accesible (RK-D03, RK-D04)</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>Conjunto completo de documentos requeridos generado para los 7 sujetos (proveedor, contrato, trabajador, trabajadorAutónomo, vehículo, centroTrabajo, eventoCoordinación); documentos faltantes notificados vía IN-I04; OUT-O04 actualizado en cascada</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>IN-I02 (entrada contrato), IN-I04 (solicitud docs faltantes), OUT-O04 (cascada docs requeridos), OUT-O16 (semáforo estado)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-02 (cálculo documentación requerida), CAP-03 (herencia nivel riesgo), CAP-04 (resolución escenario CAE), CAP-05 (fase de obligación), CAP-06 (notificación docs faltantes)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path">Tabla de pasos — happy path<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CLC-P01</td>
+<td>CLC-00</td>
+<td>Sistema recibe contrato/servicio desde IN-I02 como punto de entrada del proceso de cálculo</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CLC-P02</td>
+<td>CLC-01</td>
+<td>Resolver proveedor y centro de trabajo asociados al contrato</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CLC-P03</td>
+<td>CLC-02</td>
+<td>Determinar nivel de riesgo base efectivo aplicando herencia jerárquica (proveedor → contrato → trabajador), consultando RK-D03 y RK-D04</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CLC-P04</td>
+<td>CLC-03</td>
+<td>Determinar escenario CAE aplicable consultando subgrafo SCEN y sujeto aplicable (SUJ-D01)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CLC-G01</td>
+<td>CLC-04</td>
+<td>Evaluar fase de obligación del contrato: ¿ANTES_INICIO o DURANTE_EJECUCION?</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CLC-S01</td>
+<td>CLC-05 (antes)</td>
+<td>Clasificar documentos como bloqueantes (ANTES_INICIO): sin documentación completa no se puede prestar el servicio</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CLC-S02</td>
+<td>CLC-06 (durante)</td>
+<td>Clasificar documentos como no bloqueantes (DURANTE_EJECUCION): incumplimiento genera alertas vía AL-P02 sin bloqueo de servicio</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CLC-D01</td>
+<td>CLC-07 / CLC-08</td>
+<td>Generar conjunto de documentos requeridos por sujeto (7 sujetos) aplicando flags OB/OP/NA de CAT-D04, catálogos CAT-D02 y CAT-D03</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>9</td>
+<td>IN-I04</td>
+<td>CLC-09</td>
+<td>Notificar documentos faltantes solicitando su aportación</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OUT-O04</td>
+<td>OUT-D12</td>
+<td>Actualizar en cascada el estado de documentos requeridos en el sistema</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>CLC-P02</td>
+<td>:error</td>
+<td>—</td>
+<td>Error: proveedor no encontrado</td>
+<td>El proveedor referenciado en el contrato no existe en el Portal CAE; el cálculo se interrumpe y se registra error de resolución. El contrato queda en estado pendiente de corrección de datos maestros.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CLC-P03</td>
+<td>:error</td>
+<td>CLC-P03 (nivel por defecto)</td>
+<td>Advertencia: nivel de riesgo no definido</td>
+<td>No se encuentra nivel de riesgo base para la jerarquía proveedor→contrato→trabajador. El sistema aplica el nivel de riesgo por defecto configurado (fallback) y continúa el cálculo; se registra traza de advertencia.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CLC-G01</td>
+<td>:antes</td>
+<td>CLC-S01</td>
+<td>Bloqueo: documentación incompleta ANTES_INICIO</td>
+<td>El contrato está en fase ANTES_INICIO y faltan documentos bloqueantes. El servicio no puede iniciarse hasta completar la documentación requerida. Se genera alerta de bloqueo.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CLC-G01</td>
+<td>:durante</td>
+<td>CLC-S02 → AL-P02</td>
+<td>Aviso: documentos pendientes DURANTE_EJECUCION</td>
+<td>El contrato está en fase DURANTE_EJECUCION y hay documentos pendientes. El servicio continúa activo pero se generan alertas (AL-P02) para el equipo PRL sin bloqueo inmediato.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-02-CLC-P01-happy-01</td>
+<td>P-02</td>
+<td>CLC-P01</td>
+<td>happy path</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>Contrato válido entregado por IN-I02 con proveedor y centro de trabajo existentes</td>
+<td>Verificar que al recibir un contrato válido por IN-I02 el sistema inicia el flujo de cálculo y el nodo CLC-P01 queda registrado como punto de entrada</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-P02-happy-01</td>
+<td>P-02</td>
+<td>CLC-P02</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Contrato con proveedor y centro de trabajo con registros activos en BD</td>
+<td>Verificar que CLC-P02 resuelve correctamente el proveedor y centro de trabajo del contrato y propaga los datos a CLC-P03</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-P03-happy-01</td>
+<td>P-02</td>
+<td>CLC-P03</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Proveedor con nivel de riesgo definido; RK-D03 y RK-D04 disponibles</td>
+<td>Verificar que CLC-P03 aplica la herencia jerárquica (proveedor → contrato → trabajador) y determina el nivel de riesgo efectivo correcto</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-P04-happy-01</td>
+<td>P-02</td>
+<td>CLC-P04</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Escenario CAE configurado en subgrafo SCEN; sujeto aplicable definido en SUJ</td>
+<td>Verificar que CLC-P04 determina el escenario CAE correcto y lo vincula al contrato para el cálculo posterior</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-G01-happy-01</td>
+<td>P-02</td>
+<td>CLC-G01</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Contrato en fase ANTES_INICIO con documentos completos</td>
+<td>Verificar que CLC-G01 evalúa correctamente la fase y enruta a CLC-S01 cuando la fase es ANTES_INICIO</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-G01-happy-02</td>
+<td>P-02</td>
+<td>CLC-G01</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Contrato en fase DURANTE_EJECUCION</td>
+<td>Verificar que CLC-G01 enruta a CLC-S02 cuando la fase es DURANTE_EJECUCION</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-D01-happy-01</td>
+<td>P-02</td>
+<td>CLC-D01</td>
+<td>happy path</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>Escenario, nivel de riesgo y catálogos completos (CAT-D02, CAT-D03, CAT-D04 con flags OB/OP/NA)</td>
+<td>Verificar que CLC-D01 genera el conjunto de documentos requeridos para los 7 sujetos (proveedor, contrato, trabajador, trabajadorAutónomo, vehículo, centroTrabajo, eventoCoordinación) con los flags correctos</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-D01-happy-02</td>
+<td>P-02</td>
+<td>CLC-D01</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Cálculo completado con documentos faltantes identificados</td>
+<td>Verificar que CLC-D01 dispara CLC-09 hacia IN-I04 notificando los documentos faltantes y que OUT-O04 se actualiza en cascada (OUT-D12)</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-P02-error-01</td>
+<td>P-02</td>
+<td>CLC-P02</td>
+<td>:error</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Contrato con referencia a proveedor inexistente en Portal CAE</td>
+<td>Verificar que cuando CLC-P02 no puede resolver el proveedor el cálculo se interrumpe, se registra el error de resolución y el contrato queda en estado pendiente de corrección</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-P03-error-01</td>
+<td>P-02</td>
+<td>CLC-P03</td>
+<td>:error</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Contrato sin nivel de riesgo definido en ningún nivel de la jerarquía; fallback de nivel por defecto configurado</td>
+<td>Verificar que cuando CLC-P03 no encuentra nivel de riesgo aplica el nivel por defecto, registra traza de advertencia y continúa el cálculo sin interrumpirlo</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-G01-antes-01</td>
+<td>P-02</td>
+<td>CLC-G01</td>
+<td>:antes</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>Contrato en fase ANTES_INICIO con documentos bloqueantes faltantes</td>
+<td>Verificar que el sistema genera bloqueo de inicio de servicio cuando faltan documentos en fase ANTES_INICIO y que se emite la alerta de bloqueo correspondiente</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-G01-antes-02</td>
+<td>P-02</td>
+<td>CLC-G01</td>
+<td>:antes</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>Contrato en fase ANTES_INICIO con todos los documentos bloqueantes presentes y válidos</td>
+<td>Verificar que cuando todos los documentos bloqueantes están disponibles en fase ANTES_INICIO el sistema no genera bloqueo y avanza al cálculo completo en CLC-D01</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-G01-durante-01</td>
+<td>P-02</td>
+<td>CLC-G01</td>
+<td>:durante</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>Contrato activo en fase DURANTE_EJECUCION con documentos pendientes</td>
+<td>Verificar que la fase DURANTE_EJECUCION con documentos pendientes genera alertas en AL-P02 sin bloquear el servicio</td>
+</tr>
+<tr>
+<td>T-P-02-CLC-G01-durante-02</td>
+<td>P-02</td>
+<td>CLC-G01</td>
+<td>:durante</td>
+<td>E2E</td>
+<td>Sistema</td>
+<td>Contrato activo en fase DURANTE_EJECUCION con documentación al día</td>
+<td>Verificar que la fase DURANTE_EJECUCION con documentación completa no genera alertas y el servicio permanece activo sin advertencias</td>
+</tr>
+</tbody>
+</table>
+<hr class="source-break">
+<p class="source-label">P-03-carga-documento-prl.md</p>
+<h2 id="p-03-carga-de-documento-por-prl">P-03 · Carga de documento por PRL<a class="headerlink" href="#p-03-carga-de-documento-por-prl" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-03</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>ACT-A01 (Técnico PRL)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>El técnico PRL sube un archivo con metadatos asociados mediante la UI del portal o la API REST</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Usuario autenticado con rol <code>cae-equipo-prl</code>; proveedor existente en el sistema; tipo de documento configurado en catálogo</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>Documento almacenado como nueva versión en FIL-D01 + BLOB en FIL-D02; estado <code>cargado</code> (OCR off) o <code>pendiente</code> (OCR on + tipo requiere OCR); evento de auditoría registrado en FIL-D03; documento encolado para revisión en FIL-G03</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O06 (metadatos recibidos), OUT-O01 (listado de versiones), OUT-O05 (descarga BLOB), OUT-D05 (carga archivo), AUD-D01 (auditoría carga)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-FIL-01 (carga de documento), CAP-FIL-02 (validación de metadatos), CAP-FIL-03 (validaciones automáticas), CAP-FIL-04 (OCR gateway), CAP-FIL-05 (versionado de documentos), CAP-FIL-06 (máquina de estados), CAP-FIL-07 (cola de revisión)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="happy-path-ocr-desactivado-cae_ocr_enabledfalse">Happy path — OCR desactivado (CAE_OCR_ENABLED=false)<a class="headerlink" href="#happy-path-ocr-desactivado-cae_ocr_enabledfalse" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACT-A01</td>
+<td>ACT-01</td>
+<td>Técnico PRL inicia carga: selecciona archivo y rellena metadatos (proveedor, tipo de doc, sujeto documental, fechas)</td>
+<td>ACT-A01</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FIL-P01</td>
+<td>FIL-01</td>
+<td>Sistema recibe el archivo + metadatos vía API o UI PRL; registra evento de auditoría en FIL-D03 (AUD-D01)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FIL-G01</td>
+<td>Sí · FIL-03</td>
+<td>Validación de metadatos mínimos: proveedor presente, ID de documento válido, sujeto documental único y reconocido → pasa validación</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FIL-P02</td>
+<td>Sí · FIL-05</td>
+<td>Validaciones automáticas sin OCR: formato de archivo, tamaño, MIME, coherencia de metadatos, fechas de vigencia, ausencia de duplicado → todas correctas</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-G04</td>
+<td>No · FIL-05a</td>
+<td>OCR gateway: <code>CAE_OCR_ENABLED=false</code> o tipo de documento no requiere OCR → flujo directo sin OCR</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FIL-D01</td>
+<td>FIL-06 / FIL-07</td>
+<td>Nueva versión del documento persistida (conservando versiones anteriores); referencia al BLOB enviada a FIL-D02; señal a máquina de estados FIL-G02</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FIL-D02</td>
+<td>—</td>
+<td>Archivo almacenado en BLOB storage</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FIL-G02</td>
+<td>→ FIL-S03</td>
+<td>Máquina de estados determina estado inicial: <code>cargado</code></td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FIL-S03</td>
+<td>FIL-08</td>
+<td>Documento en estado <code>cargado</code>; encolado para revisión humana</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>10</td>
+<td>FIL-G03</td>
+<td>—</td>
+<td>Documento disponible en cola de revisión de Técnico PRL / Admin CAE</td>
+<td>ACT-A01 / ACT-A02</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>FIL-G01</td>
+<td>:error · FIL-02</td>
+<td>FIL-S01</td>
+<td>Notificación de error 400</td>
+<td>Metadatos mínimos inválidos: falta proveedor, ID de documento ausente o sujeto documental no reconocido → carga rechazada; respuesta HTTP 400 con <code>ProblemDetail</code> indicando campos faltantes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FIL-P02</td>
+<td>:error · FIL-04</td>
+<td>FIL-S01</td>
+<td>Notificación de error 422</td>
+<td>Validaciones automáticas fallidas: formato no permitido, archivo supera tamaño máximo, MIME incorrecto, fechas incoherentes o duplicado detectado → carga rechazada; respuesta HTTP 422 con detalle del fallo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-G04</td>
+<td>:ocr · FIL-05b</td>
+<td>FIL-S02</td>
+<td>Confirmación HTTP 202</td>
+<td><code>CAE_OCR_ENABLED=true</code> Y tipo de documento requiere endorsement OCR → documento pasa a estado <code>pendiente</code>; respuesta HTTP 202; OCR se ejecuta en background</td>
+</tr>
+<tr>
+<td>5→8</td>
+<td>FIL-S02</td>
+<td>:ocr · FIL-05c</td>
+<td>FIL-S03</td>
+<td>—</td>
+<td>OCR completado y validado → documento transiciona a estado <code>cargado</code>; continúa flujo normal hacia FIL-G03</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FIL-S03</td>
+<td>:omit · (sin cola)</td>
+<td>FIL-D03</td>
+<td>—</td>
+<td>Tipo de documento marcado como <code>autoAprobado</code> en catálogo → pasa directamente a FIL-S04 (aprobado) sin pasar por FIL-G03; auditoría registrada</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-03-FIL-P01-happy-01</td>
+<td>P-03</td>
+<td>FIL-P01</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Usuario autenticado rol <code>cae-equipo-prl</code>, proveedor activo en BBDD</td>
+<td>Carga exitosa de documento PDF con todos los metadatos; verifica HTTP 201 y registro en FIL-D01</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-G01-error-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Petición sin campo <code>proveedorId</code></td>
+<td>Metadatos incompletos: falta <code>proveedorId</code> → HTTP 400, <code>ProblemDetail</code> con tipo <code>https://cae.ontime.es/errors/metadatos-invalidos</code></td>
+</tr>
+<tr>
+<td>T-P-03-FIL-G01-error-02</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Petición con sujeto documental desconocido (<code>"sujetoDesconocido"</code>)</td>
+<td>Sujeto documental no reconocido → HTTP 400 indicando campo <code>sujetoDocumental</code> inválido</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-P02-error-01</td>
+<td>P-03</td>
+<td>FIL-P02</td>
+<td>:error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Archivo <code>.exe</code> (MIME <code>application/octet-stream</code>)</td>
+<td>Formato de archivo no permitido → HTTP 422, código de error <code>FORMATO_NO_PERMITIDO</code></td>
+</tr>
+<tr>
+<td>T-P-03-FIL-P02-error-02</td>
+<td>P-03</td>
+<td>FIL-P02</td>
+<td>:error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Archivo PDF de 55 MB (supera límite configurado)</td>
+<td>Archivo supera tamaño máximo permitido → HTTP 422, código <code>TAMANIO_EXCEDIDO</code></td>
+</tr>
+<tr>
+<td>T-P-03-FIL-P02-error-03</td>
+<td>P-03</td>
+<td>FIL-P02</td>
+<td>:error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Documento idéntico (mismo hash) ya existente para el mismo proveedor</td>
+<td>Duplicado detectado → HTTP 422, código <code>DOCUMENTO_DUPLICADO</code></td>
+</tr>
+<tr>
+<td>T-P-03-FIL-G04-off-01</td>
+<td>P-03</td>
+<td>FIL-G04</td>
+<td>:ocr</td>
+<td>integración</td>
+<td>Sistema</td>
+<td><code>CAE_OCR_ENABLED=false</code>, tipo de documento con <code>requiereOcr=true</code></td>
+<td>OCR desactivado a nivel sistema: aunque el tipo requiere OCR, el documento pasa a estado <code>cargado</code> directamente → HTTP 201</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-G04-off-02</td>
+<td>P-03</td>
+<td>FIL-G04</td>
+<td>:ocr</td>
+<td>integración</td>
+<td>Sistema</td>
+<td><code>CAE_OCR_ENABLED=false</code>, tipo de documento con <code>requiereOcr=false</code></td>
+<td>OCR desactivado, tipo no requiere OCR → flujo directo, estado <code>cargado</code>, HTTP 201</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-G04-on-no-ocr-01</td>
+<td>P-03</td>
+<td>FIL-G04</td>
+<td>:ocr</td>
+<td>integración</td>
+<td>Sistema</td>
+<td><code>CAE_OCR_ENABLED=true</code>, tipo de documento con <code>requiereOcr=false</code></td>
+<td>OCR activado pero tipo no requiere endorsement → flujo directo sin OCR, estado <code>cargado</code>, HTTP 201</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-G04-on-ocr-01</td>
+<td>P-03</td>
+<td>FIL-G04</td>
+<td>:ocr</td>
+<td>integración</td>
+<td>Sistema</td>
+<td><code>CAE_OCR_ENABLED=true</code>, tipo de documento con <code>requiereOcr=true</code></td>
+<td>OCR activado y tipo requiere endorsement → estado <code>pendiente</code>, HTTP 202; tras completar OCR, transición automática a <code>cargado</code></td>
+</tr>
+<tr>
+<td>T-P-03-FIL-D01-happy-01</td>
+<td>P-03</td>
+<td>FIL-D01</td>
+<td>:happy</td>
+<td>unitario</td>
+<td>Sistema</td>
+<td>Documento válido ya existente con 2 versiones previas</td>
+<td>Nueva carga genera versión 3; versiones 1 y 2 se conservan intactas en FIL-D01</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-D02-happy-01</td>
+<td>P-03</td>
+<td>FIL-D02</td>
+<td>:happy</td>
+<td>integración</td>
+<td>Sistema</td>
+<td>Carga válida con FIL-D01 exitoso</td>
+<td>Archivo binario almacenado correctamente en BLOB; URL de descarga disponible en OUT-O05</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-G02-happy-01</td>
+<td>P-03</td>
+<td>FIL-G02</td>
+<td>:happy</td>
+<td>unitario</td>
+<td>Sistema</td>
+<td>Documento recién cargado sin OCR</td>
+<td>Máquina de estados asigna estado inicial <code>cargado</code>; transición registrada en auditoría</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-S03-happy-01</td>
+<td>P-03</td>
+<td>FIL-S03</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Documento en estado <code>cargado</code></td>
+<td>Documento aparece en cola de revisión de FIL-G03; técnico PRL puede verlo en la UI</td>
+</tr>
+<tr>
+<td>T-P-03-FIL-D03-audit-01</td>
+<td>P-03</td>
+<td>FIL-D03</td>
+<td>:happy</td>
+<td>integración</td>
+<td>Sistema</td>
+<td>Cualquier carga completada (exitosa o rechazada)</td>
+<td>Evento de auditoría AUD-D01 registrado en FIL-D03 con timestamp, actor, resultado y metadatos de la carga</td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D01-ok-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Tipo de sujeto: <code>proveedor</code></td>
+<td>Carga con <code>sujetoDocumental=proveedor</code> supera FIL-G01 y llega a FIL-S03 con estado <code>cargado</code></td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D02-ok-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Tipo de sujeto: <code>contrato</code></td>
+<td>Carga con <code>sujetoDocumental=contrato</code> supera FIL-G01 y llega a FIL-S03 con estado <code>cargado</code></td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D03-ok-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Tipo de sujeto: <code>trabajador</code></td>
+<td>Carga con <code>sujetoDocumental=trabajador</code> supera FIL-G01 y llega a FIL-S03 con estado <code>cargado</code></td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D04-ok-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Tipo de sujeto: <code>trabajadorAutonomo</code> (nuevo v3.1)</td>
+<td>Carga con <code>sujetoDocumental=trabajadorAutonomo</code> supera FIL-G01 y llega a FIL-S03 con estado <code>cargado</code></td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D04-error-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Sujeto <code>trabajadorAutonomo</code> sin <code>trabajadorAutonomoId</code> en metadatos</td>
+<td>Sujeto nuevo sin referencia de entidad → HTTP 400, campo <code>trabajadorAutonomoId</code> requerido</td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D05-ok-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Tipo de sujeto: <code>vehiculo</code></td>
+<td>Carga con <code>sujetoDocumental=vehiculo</code> supera FIL-G01 y llega a FIL-S03 con estado <code>cargado</code></td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D06-ok-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Tipo de sujeto: <code>centroTrabajo</code> (nuevo v3.1)</td>
+<td>Carga con <code>sujetoDocumental=centroTrabajo</code> supera FIL-G01 y llega a FIL-S03 con estado <code>cargado</code></td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D06-error-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Sujeto <code>centroTrabajo</code> sin <code>centroTrabajoId</code> en metadatos</td>
+<td>Sujeto nuevo sin referencia de entidad → HTTP 400, campo <code>centroTrabajoId</code> requerido</td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D07-ok-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:happy</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Tipo de sujeto: <code>eventoCoordinacion</code> (nuevo v3.1)</td>
+<td>Carga con <code>sujetoDocumental=eventoCoordinacion</code> supera FIL-G01 y llega a FIL-S03 con estado <code>cargado</code></td>
+</tr>
+<tr>
+<td>T-P-03-SUJ-D07-error-01</td>
+<td>P-03</td>
+<td>FIL-G01</td>
+<td>:error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Sujeto <code>eventoCoordinacion</code> sin <code>eventoCoordinacionId</code> en metadatos</td>
+<td>Sujeto nuevo sin referencia de entidad → HTTP 400, campo <code>eventoCoordinacionId</code> requerido</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="notas-de-implementacion">Notas de implementación<a class="headerlink" href="#notas-de-implementacion" title="Permanent link">&para;</a></h3>
+<p>¹ <strong>OCR gateway (FIL-G04)</strong> es la única novedad de v3.1 en este proceso. La variable <code>CAE_OCR_ENABLED</code> controla el interruptor global; a nivel de catálogo, cada tipo de documento tiene el atributo booleano <code>requiereOcr</code>. Ambas condiciones deben ser <code>true</code> para que el documento entre en flujo OCR (estado <code>pendiente</code>, HTTP 202).</p>
+<p>² <strong>Sujetos documentales v3.1</strong>: se incorporan tres nuevos sujetos — <code>trabajadorAutonomo</code>, <code>centroTrabajo</code> y <code>eventoCoordinacion</code>. El campo <code>sujetoDocumental</code> es obligatorio; la entidad referenciada (p. ej. <code>trabajadorAutonomoId</code>) también lo es cuando el sujeto corresponde a una entidad gestionada. Los cuatro sujetos previos (<code>proveedor</code>, <code>contrato</code>, <code>trabajador</code>, <code>vehiculo</code>) mantienen comportamiento sin cambios.</p>
+<p>³ <strong>Auditoría completa</strong>: el nodo FIL-D03 registra todos los eventos del proceso, incluidos rechazos en FIL-G01 y FIL-P02. El campo <code>resultado</code> del evento diferencia <code>CARGA_ACEPTADA</code>, <code>METADATOS_INVALIDOS</code>, <code>VALIDACION_FALLIDA</code> y <code>OCR_PENDIENTE</code>.</p>
+<p>⁴ <strong>Versionado</strong>: FIL-D01 nunca sobrescribe. Cada nueva carga del mismo documento para el mismo proveedor/sujeto genera una versión nueva; las versiones previas permanecen accesibles vía OUT-O01.</p>
+<p>⁵ <strong>Propagación de identidad</strong>: BFF propaga la identidad como <code>Authorization: Bearer &lt;Azure AD JWT&gt;</code>. Cada microservicio downstream valida el JWT con <code>oauth2ResourceServer().jwt(...)</code>. No se usan headers <code>X-CAE-User-Id</code> ni <code>X-CAE-Roles</code>.</p>
+<hr class="source-break">
+<p class="source-label">P-04-aprobacion-rechazo-documento.md</p>
+<h2 id="p-04-aprobacion-rechazo-de-documento">P-04 · Aprobación / rechazo de documento<a class="headerlink" href="#p-04-aprobacion-rechazo-de-documento" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-04</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>ACT-A01 (Técnico PRL), ACT-A02 (Admin CAE)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Documento en estado FIL-S03 (cargado/validado) pendiente de revisión</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>El documento existe y está en estado FIL-S03; el revisor (PRL o Admin) tiene sesión activa</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>El documento queda en estado FIL-S04 (aprobado) o FIL-S05 (rechazado); evento registrado en FIL-D03</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O14 (<code>POST /documentos/{id}/revision</code>, accion=aprobar|rechazar, motivo obligatorio si rechaza)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-FIL-04 (aprobar documento), CAP-FIL-05 (rechazar documento), CAP-FIL-AUD-02 (auditoría de revisión FIL-D03)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACT-A01</td>
+<td>ACT-02</td>
+<td>Técnico PRL accede al flujo de revisión de documento</td>
+<td>ACT-A01 (PRL)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FIL-G03</td>
+<td>—</td>
+<td>Gateway: revisor (PRL o Admin) consulta el documento en estado FIL-S03 y decide acción</td>
+<td>ACT-A01 / ACT-A02</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FIL-G03</td>
+<td>OUT-D13</td>
+<td>Se invoca <code>OUT-O14</code> (<code>POST /documentos/{id}/revision</code>) con <code>accion=aprobar</code></td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FIL-G03</td>
+<td>FIL-09</td>
+<td>Gateway resuelve aprobación → transición a FIL-S04</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-S04</td>
+<td>—</td>
+<td>Documento queda en estado <strong>aprobado</strong></td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FIL-G03</td>
+<td>AUD-D02</td>
+<td>Evento de revisión (aprobación) registrado en FIL-D03</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota:</strong> El paso 2 también se activa desde ACT-A02 vía arista ACT-04. Ambos actores convergen en FIL-G03.</p>
+</blockquote>
+<hr />
+<h3 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>FIL-G03</td>
+<td>:error</td>
+<td>FIL-S05</td>
+<td>Modal confirmación rechazo</td>
+<td>El revisor elige rechazar el documento. <code>OUT-O14</code> se invoca con <code>accion=rechazar</code> y <code>motivo</code> informado. El documento transiciona a FIL-S05.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FIL-G03</td>
+<td>:error</td>
+<td>—</td>
+<td>Error 400 (Q61)</td>
+<td>El revisor intenta rechazar sin proporcionar <code>motivo</code>. La API devuelve HTTP 400. El documento permanece en FIL-S03. (Q61: motivo obligatorio)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FIL-G03</td>
+<td>:ocr_block</td>
+<td>—</td>
+<td>Error 409</td>
+<td>El revisor intenta llamar <code>OUT-O14</code> sobre un documento en estado FIL-S02 (OCR pendiente). La API devuelve HTTP 409 (v3.1 delta). Sin cambio de estado.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FIL-G03</td>
+<td>:omit</td>
+<td>FIL-S03</td>
+<td>—</td>
+<td>No hay revisor disponible. El documento permanece en estado FIL-S03 (cargado). No se genera evento de revisión en FIL-D03.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-S04</td>
+<td>vencimiento</td>
+<td>FIL-S06</td>
+<td>Alerta vencimiento</td>
+<td>Tras aprobación, el documento alcanza su fecha de caducidad. Transición automática a FIL-S06 (vencido — marcado INVÁLIDO) vía arista FIL-D01.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-S04</td>
+<td>baja riesgo</td>
+<td>FIL-S07</td>
+<td>—</td>
+<td>Cambio de nivel de riesgo provoca baja lógica del documento aprobado. Transición automática a FIL-S07 (eliminado_lógico) vía arista FIL-D02.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FIL-S05</td>
+<td>—</td>
+<td>FIL-S07</td>
+<td>—</td>
+<td>Documento rechazado transiciona a FIL-S07 (eliminado_lógico) vía arista FIL-D03; visible en histórico y auditoría.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-04-FIL-G03-happy-01</td>
+<td>P-04</td>
+<td>FIL-G03</td>
+<td>happy</td>
+<td>Playwright</td>
+<td>ACT-A01</td>
+<td>Documento en FIL-S03; sesión activa como Técnico PRL</td>
+<td>Técnico PRL aprueba un documento. Verificar que el estado final es FIL-S04 y que el evento aparece en FIL-D03.</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-G03-happy-02</td>
+<td>P-04</td>
+<td>FIL-G03</td>
+<td>happy</td>
+<td>Playwright</td>
+<td>ACT-A02</td>
+<td>Documento en FIL-S03; sesión activa como Admin CAE</td>
+<td>Admin CAE aprueba un documento. Verificar que el estado final es FIL-S04 y que el evento aparece en FIL-D03.</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-G03-error-01</td>
+<td>P-04</td>
+<td>FIL-G03</td>
+<td>:error</td>
+<td>Playwright</td>
+<td>ACT-A01</td>
+<td>Documento en FIL-S03; sesión activa como Técnico PRL</td>
+<td>Técnico PRL rechaza un documento informando motivo. Verificar estado FIL-S05 y registro en FIL-D03.</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-G03-error-02</td>
+<td>P-04</td>
+<td>FIL-G03</td>
+<td>:error</td>
+<td>Playwright</td>
+<td>ACT-A02</td>
+<td>Documento en FIL-S03; sesión activa como Admin CAE</td>
+<td>Admin CAE intenta rechazar documento sin motivo (Q61). Verificar que la API devuelve HTTP 400 y el estado permanece en FIL-S03.</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-G03-ocr-01</td>
+<td>P-04</td>
+<td>FIL-G03</td>
+<td>:ocr_block</td>
+<td>JUnit</td>
+<td>ACT-A01</td>
+<td>Documento en FIL-S02 (OCR pendiente)</td>
+<td>Intento de llamar <code>POST /documentos/{id}/revision</code> sobre doc en FIL-S02. Verificar HTTP 409 y sin cambio de estado (v3.1 delta).</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-G03-omit-01</td>
+<td>P-04</td>
+<td>FIL-G03</td>
+<td>:omit</td>
+<td>Playwright</td>
+<td>—</td>
+<td>Documento en FIL-S03; sin revisor asignado ni acción iniciada</td>
+<td>Sin acción del revisor, el documento permanece en FIL-S03. Verificar que FIL-D03 no registra evento de revisión.</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-S04-venc-01</td>
+<td>P-04</td>
+<td>FIL-S04</td>
+<td>vencimiento</td>
+<td>JUnit</td>
+<td>Sistema</td>
+<td>Documento en FIL-S04 con fecha de caducidad alcanzada</td>
+<td>Verificar que el job de vencimiento transiciona el documento a FIL-S06 y lo marca INVÁLIDO (arista FIL-D01).</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-S04-riesgo-01</td>
+<td>P-04</td>
+<td>FIL-S04</td>
+<td>baja riesgo</td>
+<td>JUnit</td>
+<td>Sistema</td>
+<td>Documento en FIL-S04; cambio de nivel de riesgo que lo descataloga</td>
+<td>Verificar que la baja de riesgo transiciona el documento a FIL-S07 (eliminado_lógico, arista FIL-D02).</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-S05-elim-01</td>
+<td>P-04</td>
+<td>FIL-S05</td>
+<td>—</td>
+<td>JUnit</td>
+<td>Sistema</td>
+<td>Documento en FIL-S05 (rechazado)</td>
+<td>Verificar que el documento rechazado transiciona automáticamente a FIL-S07 vía FIL-D03 y es visible en histórico/auditoría.</td>
+</tr>
+<tr>
+<td>T-P-04-FIL-D03-aud-01</td>
+<td>P-04</td>
+<td>FIL-D03</td>
+<td>happy</td>
+<td>JUnit</td>
+<td>Sistema</td>
+<td>Documento aprobado o rechazado por cualquier actor</td>
+<td>Verificar que FIL-D03 registra el evento de auditoría con actor, acción, timestamp y resultado correcto (arista AUD-D02).</td>
+</tr>
+</tbody>
+</table>
+<hr class="source-break">
+<p class="source-label">P-05-consulta-cumplimiento-semaforo.md</p>
+<h1 id="proceso-p-05-consulta-de-cumplimiento-cae-semaforo">Proceso P-05 · Consulta de cumplimiento CAE (semáforo)<a class="headerlink" href="#proceso-p-05-consulta-de-cumplimiento-cae-semaforo" title="Permanent link">&para;</a></h1>
+<h2 id="p-05-consulta-de-cumplimiento-cae-semaforo">P-05 · Consulta de cumplimiento CAE (semáforo)<a class="headerlink" href="#p-05-consulta-de-cumplimiento-cae-semaforo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-05</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>ACT-A03 (Portal de Proveedores) / ACT-A01 (Técnico PRL)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Consulta del estado de cumplimiento de un proveedor, contrato, trabajador, trabajador autónomo, vehículo, centro de trabajo o evento de coordinación</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>El proveedor existe en el sistema; CLC-D01 (conjunto de documentos requeridos) está calculado para el sujeto consultado</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>El actor recibe resultado binario CUMPLE / NO CUMPLE con detalle de documentos faltantes o vencidos por sujeto</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O16 (<code>GET /proveedores/{id}/cumplimiento</code>), CLC-D01, FIL-S04, FIL-S06</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-OUT-16</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACT-A03</td>
+<td>—</td>
+<td>El Portal de Proveedores (o ACT-A01) inicia la consulta de cumplimiento para el proveedor X</td>
+<td>ACT-A03 / ACT-A01</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OUT-O16</td>
+<td>OUT-D16a</td>
+<td>El sistema recibe la petición <code>GET /proveedores/{id}/cumplimiento</code>; carga CLC-D01 (docs requeridos para el sujeto)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CLC-D01</td>
+<td>OUT-D16b</td>
+<td>El sistema evalúa FIL-S04: verifica que todos los documentos requeridos tienen estado <code>aprobado</code></td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FIL-S04</td>
+<td>OUT-D16c</td>
+<td>El sistema evalúa FIL-S06: verifica que ningún documento aprobado se encuentra en estado <code>vencido</code></td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-S06</td>
+<td>OUT-D16c</td>
+<td>Se consolida el resultado: si todos los docs están aprobados y ninguno vencido → CUMPLE; en caso contrario → NO CUMPLE con lista de docs faltantes/vencidos por sujeto</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OUT-O16</td>
+<td>OUT-D16d</td>
+<td>El sistema devuelve la respuesta al Portal de Proveedores (semáforo verde = CUMPLE / rojo = NO CUMPLE)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ACT-A03</td>
+<td>OUT-D16d</td>
+<td>El portal muestra el semáforo verde al actor; fin del proceso</td>
+<td>ACT-A03</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<h3 id="flujos-alternativos_1">Flujos alternativos<a class="headerlink" href="#flujos-alternativos_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>OUT-O16</td>
+<td>:no_cumple</td>
+<td>CLC-D01 / P-03</td>
+<td>Semáforo rojo + lista detalle</td>
+<td>El sistema devuelve NO CUMPLE con la lista de documentos faltantes o vencidos por sujeto; el portal muestra enlace a P-03 (subida de documentos) para cada gap detectado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OUT-O16</td>
+<td>:error</td>
+<td>—</td>
+<td>Mensaje de error 404</td>
+<td>El proveedor con <code>{id}</code> no existe en el sistema; se devuelve HTTP 404 con ProblemDetail <code>https://cae.ontime.es/errors/proveedor-no-encontrado</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>OUT-O16</td>
+<td>:partial</td>
+<td>CLC-D01</td>
+<td>Semáforo filtrado por contrato</td>
+<td>Se proporciona el filtro opcional <code>contratoId</code> (o <code>trabajadorId</code>, <code>vehiculoId</code>, etc.); el sistema calcula el cumplimiento únicamente para el ámbito indicado y devuelve semáforo parcial</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FIL-S04</td>
+<td>:warning</td>
+<td>OUT-O16</td>
+<td>Alerta docs próximos a vencer</td>
+<td>Uno o más documentos están aprobados pero FIL-S04 detecta proximidad de vencimiento (AL-D01 → AL-P01); se incluye aviso en la respuesta aunque el semáforo sea verde</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<h3 id="tests_1">Tests<a class="headerlink" href="#tests_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-05-OUT-O16-happy-01</td>
+<td>P-05</td>
+<td>OUT-O16</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>ACT-A03</td>
+<td>Proveedor X existe; todos sus docs requeridos (CLC-D01) tienen estado <code>aprobado</code> y ninguno está <code>vencido</code></td>
+<td>GET <code>/proveedores/{id}/cumplimiento</code> sin filtros devuelve HTTP 200 con <code>cumple=true</code> y lista de documentos vacía</td>
+</tr>
+<tr>
+<td>T-P-05-OUT-O16-happy-02</td>
+<td>P-05</td>
+<td>OUT-O16</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>ACT-A01</td>
+<td>Proveedor X existe; técnico PRL consulta cumplimiento global</td>
+<td>GET <code>/proveedores/{id}/cumplimiento</code> por ACT-A01 devuelve HTTP 200 con <code>cumple=true</code> y semáforo verde</td>
+</tr>
+<tr>
+<td>T-P-05-OUT-O16-no_cumple-01</td>
+<td>P-05</td>
+<td>OUT-O16</td>
+<td>:no_cumple</td>
+<td>Integración</td>
+<td>ACT-A03</td>
+<td>Proveedor X tiene al menos un documento requerido faltante (no subido o no aprobado)</td>
+<td>Respuesta HTTP 200 con <code>cumple=false</code>; <code>missingDocs</code> contiene al menos un elemento con sujeto y tipo de documento</td>
+</tr>
+<tr>
+<td>T-P-05-FIL-S06-no_cumple-01</td>
+<td>P-05</td>
+<td>FIL-S06</td>
+<td>:no_cumple</td>
+<td>Integración</td>
+<td>ACT-A03</td>
+<td>Proveedor X tiene un documento aprobado cuya fecha de vencimiento ya pasó (<code>estado=vencido</code>)</td>
+<td>Respuesta HTTP 200 con <code>cumple=false</code>; <code>expiredDocs</code> contiene el documento vencido; semáforo rojo</td>
+</tr>
+<tr>
+<td>T-P-05-OUT-O16-error-01</td>
+<td>P-05</td>
+<td>OUT-O16</td>
+<td>:error</td>
+<td>Integración</td>
+<td>ACT-A03</td>
+<td>No existe ningún proveedor con el <code>{id}</code> enviado</td>
+<td>Respuesta HTTP 404 con ProblemDetail <code>type=https://cae.ontime.es/errors/proveedor-no-encontrado</code></td>
+</tr>
+<tr>
+<td>T-P-05-OUT-O16-partial-01</td>
+<td>P-05</td>
+<td>OUT-O16</td>
+<td>:partial</td>
+<td>Integración</td>
+<td>ACT-A03</td>
+<td>Proveedor X existe; contrato C1 asociado; docs del contrato C1 todos aprobados y no vencidos</td>
+<td>GET <code>/proveedores/{id}/cumplimiento?contratoId={c1}</code> devuelve HTTP 200 con <code>cumple=true</code> solo para el ámbito del contrato C1</td>
+</tr>
+<tr>
+<td>T-P-05-OUT-O16-partial-02</td>
+<td>P-05</td>
+<td>OUT-O16</td>
+<td>:partial</td>
+<td>Integración</td>
+<td>ACT-A01</td>
+<td>Proveedor X existe; trabajador T1 tiene un doc faltante; resto de trabajadores cumplen</td>
+<td>GET <code>/proveedores/{id}/cumplimiento?trabajadorId={t1}</code> devuelve HTTP 200 con <code>cumple=false</code> y detalle solo del trabajador T1</td>
+</tr>
+<tr>
+<td>T-P-05-FIL-S04-warning-01</td>
+<td>P-05</td>
+<td>FIL-S04</td>
+<td>:warning</td>
+<td>Integración</td>
+<td>ACT-A03</td>
+<td>Proveedor X tiene todos sus docs aprobados y no vencidos, pero uno vence en los próximos días (dentro de ventana de alerta de CAT-D03)</td>
+<td>Respuesta HTTP 200 con <code>cumple=true</code>; campo <code>warnings</code> contiene el documento próximo a vencer con fecha de expiración</td>
+</tr>
+<tr>
+<td>T-P-05-FIL-S04-warning-02</td>
+<td>P-05</td>
+<td>FIL-S04</td>
+<td>:warning</td>
+<td>Integración</td>
+<td>ACT-A01</td>
+<td>Proveedor X con múltiples docs próximos a vencer en distintos sujetos (contrato + trabajador)</td>
+<td>Respuesta HTTP 200 con <code>cumple=true</code>; <code>warnings</code> lista todos los documentos en riesgo de vencimiento por sujeto</td>
+</tr>
+<tr>
+<td>T-P-05-CLC-D01-happy-01</td>
+<td>P-05</td>
+<td>CLC-D01</td>
+<td>happy path</td>
+<td>Unitario</td>
+<td>Sistema</td>
+<td>CLC-D01 calculado para proveedor con ámbito <code>trabajadorAutonomoId</code></td>
+<td>El sistema carga correctamente el conjunto de documentos requeridos para el sujeto <code>trabajadorAutónomo</code> y los evalúa contra FIL-S04 y FIL-S06</td>
+</tr>
+<tr>
+<td>T-P-05-OUT-O16-partial-03</td>
+<td>P-05</td>
+<td>OUT-O16</td>
+<td>:partial</td>
+<td>Integración</td>
+<td>ACT-A03</td>
+<td>Proveedor X existe; se filtra por <code>vehiculoId</code>; el vehículo tiene el paquete fijo de 3 docs (RK-D01) todos aprobados</td>
+<td>GET <code>/proveedores/{id}/cumplimiento?vehiculoId={v1}</code> devuelve HTTP 200 con <code>cumple=true</code> para el ámbito del vehículo</td>
+</tr>
+<tr>
+<td>T-P-05-OUT-O16-error-02</td>
+<td>P-05</td>
+<td>OUT-O16</td>
+<td>:error</td>
+<td>Integración</td>
+<td>ACT-A01</td>
+<td>Petición con <code>{id}</code> de proveedor válido pero <code>contratoId</code> inexistente en el sistema</td>
+<td>Respuesta HTTP 404 con ProblemDetail indicando contrato no encontrado</td>
+</tr>
+</tbody>
+</table>
+<hr class="source-break">
+<p class="source-label">P-06-generacion-alertas.md</p>
+<h1 id="p-06-generacion-y-visualizacion-de-alertas">P-06 · Generación y visualización de alertas<a class="headerlink" href="#p-06-generacion-y-visualizacion-de-alertas" title="Permanent link">&para;</a></h1>
+<h2 id="p-06-generacion-y-visualizacion-de-alertas_1">P-06 · Generación y visualización de alertas<a class="headerlink" href="#p-06-generacion-y-visualizacion-de-alertas_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-06</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Sistema (worker automático) / ACT-A01 (visualización)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Evento de cambio de estado documental: FIL-S04 entra en ventana T-X (Tipo 1), CLC-D01 detecta documento faltante (Tipo 2), FIL-S06 (documento vencido, Tipo 3)</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Catálogo de documentos requeridos configurado (CAT-D03 con ventana T-X definida); documentos en estado FIL-S04 o FIL-S06; cálculo de documentos requeridos ejecutado (CLC-D01)</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>Alerta generada (AL-P01, AL-P02 o AL-P03) visible en AL-V01 agrupada por proveedor/contrato/trabajador/vehículo/tipo; ACT-A01 puede consultar alertas activas mediante OUT-O13</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O13 (<code>GET /alertas</code>), OUT-O16 (semáforo de estado documental)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-AL-01 (generación alerta por vencer), CAP-AL-02 (generación alerta ausente), CAP-AL-03 (generación alerta caducado), CAP-AL-04 (visualización y filtrado de alertas), CAP-AL-05 (desactivación de alertas por baja de proveedor)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path-tipo-1-por-vencer">Tabla de pasos (happy path — Tipo 1 POR VENCER)<a class="headerlink" href="#tabla-de-pasos-happy-path-tipo-1-por-vencer" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FIL-S04</td>
+<td>AL-D01</td>
+<td>Documento aprobado entra en la ventana de vencimiento T-X días definida en CAT-D03</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CAT-D03</td>
+<td>AL-D02</td>
+<td>Ventana T-X configurada en el catálogo confirma que el documento está por vencer</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AL-P01</td>
+<td>AL-02</td>
+<td>Sistema genera alerta Tipo 1 POR VENCER para el proveedor asociado al documento</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>AL-V01</td>
+<td>AL-D03</td>
+<td>Vista de alertas por proveedor se actualiza con la nueva alerta AL-P01</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ACT-A01</td>
+<td>—</td>
+<td>Técnico PRL visualiza la alerta en el dashboard y puede consultarla mediante OUT-O13</td>
+<td>ACT-A01</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<h3 id="flujos-alternativos_1">Flujos alternativos<a class="headerlink" href="#flujos-alternativos_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CLC-D01</td>
+<td>:generate (Tipo 2)</td>
+<td>AL-P02</td>
+<td>AL-V01</td>
+<td>CLC-D01 detecta documento requerido no cargado (ausente). La arista CLC-D06 activa la generación de alerta Tipo 2 AUSENTE. AL-P02 se propaga a AL-V01 mediante AL-03.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FIL-S06</td>
+<td>:generate (Tipo 3)</td>
+<td>AL-P03</td>
+<td>AL-V01</td>
+<td>Documento aprobado (FIL-S04) alcanza su fecha de vencimiento y transiciona a FIL-S06. La arista AL-01 activa la generación de alerta Tipo 3 CADUCADO. AL-P03 se propaga a AL-V01 mediante AL-04.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AL-V01</td>
+<td>:filter</td>
+<td>AL-V01</td>
+<td>AL-V01</td>
+<td>ACT-A01 aplica filtros en la vista de alertas por los 7 sujetos disponibles (contratoId, trabajadorId, trabajadorAutonomoId, vehiculoId, centroTrabajoId, eventoCoordinacionId) mediante OUT-O13 con parámetros tipo=1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BJ-P03</td>
+<td>:deactivate</td>
+<td>AL-V01</td>
+<td>AL-V01</td>
+<td>Proveedor dado de baja como inactivo (BJ-P03). La arista BJ-D03 desactiva las alertas asociadas en AL-V01. Las alertas del proveedor dejan de aparecer en la vista activa.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<h3 id="tests_1">Tests<a class="headerlink" href="#tests_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-06-AL-P01-happy-01</td>
+<td>P-06</td>
+<td>AL-P01</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Documento en estado FIL-S04; CAT-D03 con ventana T-X configurada; fecha actual dentro de la ventana</td>
+<td>Verificar que el sistema genera alerta Tipo 1 (POR VENCER) cuando un documento aprobado entra en la ventana T-X días antes de su vencimiento.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-happy-02</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>happy path</td>
+<td>E2E</td>
+<td>ACT-A01</td>
+<td>Alerta AL-P01 generada previamente</td>
+<td>Verificar que ACT-A01 visualiza la alerta Tipo 1 en el dashboard de alertas (AL-V01) agrupada correctamente por proveedor.</td>
+</tr>
+<tr>
+<td>T-P-06-OUT-O13-happy-03</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>happy path</td>
+<td>API</td>
+<td>ACT-A01</td>
+<td>Al menos una alerta activa en AL-V01</td>
+<td>Verificar que <code>GET /alertas</code> (OUT-O13) devuelve las alertas con los campos correctos y código HTTP 200.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-P02-generate-01</td>
+<td>P-06</td>
+<td>AL-P02</td>
+<td>:generate (Tipo 2)</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>CLC-D01 con documento requerido sin cargar (flag OB activo en CAT-D04); cálculo de checklist ejecutado</td>
+<td>Verificar que CLC-D06 activa la generación de alerta Tipo 2 (AUSENTE) cuando CLC-D01 detecta un documento requerido no cargado.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-generate-tipo2-02</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>:generate (Tipo 2)</td>
+<td>E2E</td>
+<td>ACT-A01</td>
+<td>Alerta AL-P02 generada para un proveedor</td>
+<td>Verificar que la alerta Tipo 2 aparece en AL-V01 correctamente etiquetada y agrupada por proveedor/contrato.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-P03-generate-01</td>
+<td>P-06</td>
+<td>AL-P03</td>
+<td>:generate (Tipo 3)</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Documento en estado FIL-S04 que supera su fecha de vencimiento y transiciona a FIL-S06</td>
+<td>Verificar que la arista AL-01 activa la generación de alerta Tipo 3 (CADUCADO) cuando un documento transiciona de FIL-S04 a FIL-S06.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-generate-tipo3-02</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>:generate (Tipo 3)</td>
+<td>E2E</td>
+<td>ACT-A01</td>
+<td>Alerta AL-P03 generada para un proveedor</td>
+<td>Verificar que la alerta Tipo 3 aparece en AL-V01 correctamente etiquetada y separada de alertas Tipo 1 y Tipo 2.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-filter-01</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>:filter</td>
+<td>API</td>
+<td>ACT-A01</td>
+<td>Alertas de múltiples tipos y sujetos activas en AL-V01</td>
+<td>Verificar que <code>GET /alertas?tipo=1</code> filtra y devuelve únicamente alertas Tipo 1 (POR VENCER).</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-filter-02</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>:filter</td>
+<td>API</td>
+<td>ACT-A01</td>
+<td>Alertas asociadas a un contratoId específico activas en AL-V01</td>
+<td>Verificar que <code>GET /alertas?contratoId={id}</code> filtra alertas por contrato usando los filtros extendidos v3.1.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-filter-03</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>:filter</td>
+<td>API</td>
+<td>ACT-A01</td>
+<td>Alertas asociadas a trabajadorId, vehiculoId y centroTrabajoId distintos</td>
+<td>Verificar que los 7 filtros de sujeto (contratoId, trabajadorId, trabajadorAutonomoId, vehiculoId, centroTrabajoId, eventoCoordinacionId) funcionan correctamente en combinación.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-filter-04</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>:filter</td>
+<td>E2E</td>
+<td>ACT-A01</td>
+<td>Dashboard de alertas con datos de múltiples proveedores</td>
+<td>Verificar que ACT-A01 puede filtrar alertas desde la interfaz por tipo y por sujeto sin errores de visualización.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-deactivate-01</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>:deactivate</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Proveedor con alertas activas (AL-P01, AL-P02 y/o AL-P03) en AL-V01; proveedor dado de baja (BJ-P03)</td>
+<td>Verificar que la arista BJ-D03 desactiva todas las alertas del proveedor en AL-V01 al ejecutarse BJ-P03.</td>
+</tr>
+<tr>
+<td>T-P-06-AL-V01-deactivate-02</td>
+<td>P-06</td>
+<td>AL-V01</td>
+<td>:deactivate</td>
+<td>API</td>
+<td>ACT-A01</td>
+<td>Proveedor previamente dado de baja con alertas desactivadas</td>
+<td>Verificar que <code>GET /alertas</code> (OUT-O13) no devuelve alertas del proveedor dado de baja tras ejecutarse BJ-D03.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="notas">Notas<a class="headerlink" href="#notas" title="Permanent link">&para;</a></h2>
+<h3 id="pendientes-pendiente">Pendientes (PENDIENTE)<a class="headerlink" href="#pendientes-pendiente" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Q49-Q58 (FLUJO-30.md)</strong>: El valor concreto de la ventana T-X (días antes del vencimiento que activa AL-P01) y su configurabilidad por tipo de documento/contrato están pendientes de decisión de negocio. Hasta su resolución, el valor T-X se considera configurable mediante CAT-D03 pero sin valor por defecto confirmado.</li>
+</ul>
+<h3 id="referencias-de-nodos">Referencias de nodos<a class="headerlink" href="#referencias-de-nodos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nodo ID</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIL-S04</td>
+<td>Estado documental: aprobado</td>
+</tr>
+<tr>
+<td>FIL-S06</td>
+<td>Estado documental: vencido</td>
+</tr>
+<tr>
+<td>CAT-D03</td>
+<td>Catálogo — ventana de vencimiento T-X días</td>
+</tr>
+<tr>
+<td>CLC-D01</td>
+<td>Resultado de cálculo de checklist — documentos requeridos (presentes/ausentes)</td>
+</tr>
+<tr>
+<td>AL-P01</td>
+<td>Alerta Tipo 1: documento POR VENCER (en ventana T-X)</td>
+</tr>
+<tr>
+<td>AL-P02</td>
+<td>Alerta Tipo 2: documento AUSENTE (requerido sin cargar)</td>
+</tr>
+<tr>
+<td>AL-P03</td>
+<td>Alerta Tipo 3: documento CADUCADO (dentro de ventana de renovación CAE)</td>
+</tr>
+<tr>
+<td>AL-V01</td>
+<td>Vista de alertas por proveedor (agrupada por contrato/trabajador/vehículo/tipo)</td>
+</tr>
+<tr>
+<td>ACT-A01</td>
+<td>Técnico PRL</td>
+</tr>
+<tr>
+<td>BJ-P03</td>
+<td>Proceso de baja de proveedor inactivo</td>
+</tr>
+<tr>
+<td>OUT-O13</td>
+<td><code>GET /alertas</code> — consulta de alertas con filtros extendidos v3.1</td>
+</tr>
+<tr>
+<td>OUT-O16</td>
+<td>Semáforo de estado documental por proveedor</td>
+</tr>
+</tbody>
+</table>
+<hr class="source-break">
+<p class="source-label">P-07-cron-sincronizacion-baja-proveedor.md</p>
+<h1 id="proceso-p-07-sincronizacion-cron-y-baja-de-proveedor">Proceso P-07 · Sincronización CRON y baja de proveedor<a class="headerlink" href="#proceso-p-07-sincronizacion-cron-y-baja-de-proveedor" title="Permanent link">&para;</a></h1>
+<!-- Generado automáticamente — fuente: v3.1-cae-flujo-negocio.mmd -->
+<!-- Fecha: 2026-06-25 -->
+
+<hr />
+<h2 id="p-07-sincronizacion-cron-y-baja-de-proveedor">P-07 · Sincronización CRON y baja de proveedor<a class="headerlink" href="#p-07-sincronizacion-cron-y-baja-de-proveedor" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-07</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Sistema (ACT-A03 — Portal de Proveedores / CRON scheduler)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>CRON scheduler — ejecución periódica automática sin intervención humana</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Portal de Proveedores accesible (IN-I01); proveedor registrado en el sistema CAE</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>Datos de proveedor sincronizados; nivel de riesgo recalculado si aplica; proveedor dado de baja lógica si inactivo; auditoría registrada en FIL-D03</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>IN-I01 (sync proveedores), OUT-O15 (PATCH /proveedores/{id}/baja)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-BJ-01 (CRON sync proveedores), CAP-BJ-02 (recálculo nivel riesgo), CAP-BJ-03 (baja lógica proveedor), CAP-AL-01 (desactivación alertas)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path-a-cambio-de-nivel-de-riesgo">Tabla de pasos — Happy path A: cambio de nivel de riesgo<a class="headerlink" href="#tabla-de-pasos-happy-path-a-cambio-de-nivel-de-riesgo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BJ-P01</td>
+<td>BJ-00</td>
+<td>CRON se activa. El sistema llama a IN-I01 para sincronizar la lista de proveedores desde Portal de Proveedores (ACT-A03).</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BJ-G01</td>
+<td>BJ-01</td>
+<td>Gateway evalúa si cambió el nivel de riesgo del proveedor X respecto al valor almacenado en RK-D05.</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BJ-P02</td>
+<td>BJ-02</td>
+<td>Nivel de riesgo ha cambiado (Sí). El sistema comprueba si el proveedor tiene trabajadores directos sin contrato activo. Solo en ese caso procede al recálculo.</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CLC-D01</td>
+<td>BJ-D01</td>
+<td>BJ-P02 actualiza CLC-D01: se recalcula el conjunto de documentos requeridos para el proveedor afectado (no retroactivo sobre contratos existentes).</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RK-D05</td>
+<td>BJ-D02</td>
+<td>BJ-P02 escribe en RK-D05: se registra el cambio de nivel de riesgo (origen, actor sistema, fecha, motivo de cambio).</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FIL-D03</td>
+<td>AUD-D05</td>
+<td>BJ-G01 genera entrada de auditoría en FIL-D03 por cambio de riesgo detectado en sincronización CRON.</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path-b-baja-de-proveedor-inactivo">Tabla de pasos — Happy path B: baja de proveedor inactivo<a class="headerlink" href="#tabla-de-pasos-happy-path-b-baja-de-proveedor-inactivo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BJ-P01</td>
+<td>BJ-00</td>
+<td>CRON se activa. El sistema llama a IN-I01 y detecta que el proveedor figura como inactivo en Portal de Proveedores.</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BJ-P03</td>
+<td>BJ-03</td>
+<td>El sistema ejecuta la baja lógica del proveedor (proveedor inactivo · BJ-03). Se actualiza el estado interno del proveedor.</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AL-V01</td>
+<td>BJ-D03</td>
+<td>BJ-P03 desactiva todas las alertas activas vinculadas al proveedor dado de baja (BJ-D03 · desactiva), evitando falsos positivos.</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>OUT-O15</td>
+<td>OUT-D15</td>
+<td>BJ-P03 invoca OUT-O15 (PATCH /proveedores/{id}/baja) para persistir el estado de baja lógica del proveedor.</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>BJ-G01</td>
+<td>:omit · sin_cambio</td>
+<td>—</td>
+<td>Sin acción visible</td>
+<td>El nivel de riesgo no ha cambiado respecto al valor almacenado en RK-D05. No se recalcula documentación. La sincronización termina sin efectos secundarios; solo se actualiza la marca de última sincronización.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BJ-P02</td>
+<td>:omit · sin_trabajadores_directos</td>
+<td>—</td>
+<td>Sin acción visible</td>
+<td>El proveedor cuyo riesgo cambió no tiene trabajadores directos sin contrato activo. No se recalcula CLC-D01 ni se escribe en RK-D05 (no aplica recálculo no retroactivo). El cambio queda registrado únicamente en la auditoría de BJ-G01.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BJ-P03</td>
+<td>:error · portal_inaccesible</td>
+<td>—</td>
+<td>Sin acción (PENDIENTE Q44)</td>
+<td>Portal de Proveedores no está accesible durante la ejecución CRON. La sincronización no puede completarse. El sistema registra el error y deja el proceso en estado PENDIENTE. No se ejecuta baja ni recálculo. <strong>Q44: pendiente definir política de reintento y notificación de fallo.</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-07-BJ-P01-happy-01</td>
+<td>P-07</td>
+<td>BJ-P01</td>
+<td>happy path A</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Portal de Proveedores accesible; proveedor existente con nivel de riesgo previo almacenado en RK-D05</td>
+<td>Verificar que el CRON lanza BJ-P01 y llama a IN-I01 correctamente; la respuesta de sincronización se procesa sin error.</td>
+</tr>
+<tr>
+<td>T-P-07-BJ-G01-happy-02</td>
+<td>P-07</td>
+<td>BJ-G01</td>
+<td>happy path A · cambio_riesgo</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Nivel de riesgo del proveedor en Portal difiere del almacenado en RK-D05</td>
+<td>Verificar que BJ-G01 detecta la diferencia y enruta a BJ-P02 (arista BJ-02 · Sí).</td>
+</tr>
+<tr>
+<td>T-P-07-BJ-P02-happy-03</td>
+<td>P-07</td>
+<td>BJ-P02</td>
+<td>happy path A · recalculo</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Proveedor tiene al menos un trabajador directo sin contrato activo</td>
+<td>Verificar que BJ-P02 invoca el recálculo en CLC-D01 y escribe el cambio en RK-D05 (aristas BJ-D01 y BJ-D02).</td>
+</tr>
+<tr>
+<td>T-P-07-FIL-D03-happy-04</td>
+<td>P-07</td>
+<td>FIL-D03</td>
+<td>happy path A · auditoria</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Cambio de nivel de riesgo detectado en BJ-G01</td>
+<td>Verificar que se genera una entrada de auditoría en FIL-D03 con origen CRON, actor sistema, fecha y motivo (arista AUD-D05).</td>
+</tr>
+<tr>
+<td>T-P-07-BJ-P03-happy-05</td>
+<td>P-07</td>
+<td>BJ-P03</td>
+<td>happy path B · baja</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Portal de Proveedores devuelve proveedor con estado inactivo</td>
+<td>Verificar que BJ-P01 enruta a BJ-P03 (arista BJ-03 · proveedor inactivo) y que se ejecuta la baja lógica.</td>
+</tr>
+<tr>
+<td>T-P-07-AL-V01-happy-06</td>
+<td>P-07</td>
+<td>AL-V01</td>
+<td>happy path B · desactiva_alertas</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Proveedor dado de baja tiene alertas activas en AL-V01</td>
+<td>Verificar que BJ-P03 desactiva todas las alertas del proveedor via arista BJ-D03 · desactiva → AL-V01.</td>
+</tr>
+<tr>
+<td>T-P-07-OUT-O15-happy-07</td>
+<td>P-07</td>
+<td>OUT-O15</td>
+<td>happy path B · patch_baja</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Proveedor inactivo procesado en BJ-P03</td>
+<td>Verificar que se llama a OUT-O15 (PATCH /proveedores/{id}/baja) y el estado del proveedor queda marcado como baja lógica en la base de datos.</td>
+</tr>
+<tr>
+<td>T-P-07-BJ-G01-omit-sin_cambio-01</td>
+<td>P-07</td>
+<td>BJ-G01</td>
+<td>:omit · sin_cambio</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Nivel de riesgo del proveedor en Portal coincide con RK-D05</td>
+<td>Verificar que BJ-G01 no enruta a BJ-P02 y que no se generan escrituras en CLC-D01 ni RK-D05. La sincronización finaliza sin efectos secundarios.</td>
+</tr>
+<tr>
+<td>T-P-07-BJ-P02-omit-sin_trabajadores-01</td>
+<td>P-07</td>
+<td>BJ-P02</td>
+<td>:omit · sin_trabajadores_directos</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Nivel de riesgo cambió pero el proveedor no tiene trabajadores directos sin contrato activo</td>
+<td>Verificar que BJ-P02 detecta la ausencia de trabajadores directos sin contrato y NO actualiza CLC-D01 ni RK-D05. El cambio solo queda en la auditoría de BJ-G01.</td>
+</tr>
+<tr>
+<td>T-P-07-BJ-P03-error-portal_inaccesible-01</td>
+<td>P-07</td>
+<td>BJ-P03</td>
+<td>:error · portal_inaccesible</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Portal de Proveedores no responde durante la ejecución CRON (timeout o error HTTP)</td>
+<td>Verificar que el sistema registra el error, no ejecuta baja ni recálculo, y deja el proceso en estado PENDIENTE (Q44). No se generan efectos secundarios parciales.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="notas-de-implementacion">Notas de implementación<a class="headerlink" href="#notas-de-implementacion" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>No retroactividad (BJ-P02):</strong> el recálculo de documentación solo aplica a trabajadores directos <em>sin contrato activo</em> en el momento de la sincronización. Los contratos ya en curso no se modifican aunque cambie el nivel de riesgo del proveedor.</p>
+</li>
+<li>
+<p><strong>Baja lógica (BJ-P03):</strong> la baja no elimina registros históricos. Solo desactiva el proveedor y sus alertas para evitar ruido operativo. Los documentos y auditorías vinculados permanecen intactos.</p>
+</li>
+<li>
+<p><strong>Q44 — pendiente:</strong> política de reintento y notificación de fallo cuando Portal de Proveedores es inaccesible. Hasta resolver Q44, el flujo <code>:error · portal_inaccesible</code> no tiene comportamiento definitivo.</p>
+</li>
+<li>
+<p><strong>Auditoría completa:</strong> todos los cambios de nivel de riesgo detectados por BJ-G01 generan entrada en FIL-D03 vía AUD-D05, independientemente de si se ejecuta recálculo o no.</p>
+</li>
+<li>
+<p><strong>Semáforo downstream:</strong> cuando BJ-P02 actualiza CLC-D01, la cadena OUT-D16a → OUT-O16 propaga el semáforo de documentación al Portal de Proveedores (ACT-A03) y al portal CAE interno (ACT-A01), tal como define el flujo general del diagrama.</p>
+</li>
+</ol>
+<hr class="source-break">
+<p class="source-label">P-08-cambio-nivel-riesgo-recalculo.md</p>
+<h1 id="p-08-cambio-de-nivel-de-riesgo-y-recalculo">P-08 · Cambio de nivel de riesgo y recálculo<a class="headerlink" href="#p-08-cambio-de-nivel-de-riesgo-y-recalculo" title="Permanent link">&para;</a></h1>
+<h2 id="p-08-cambio-de-nivel-de-riesgo-y-recalculo_1">P-08 · Cambio de nivel de riesgo y recálculo<a class="headerlink" href="#p-08-cambio-de-nivel-de-riesgo-y-recalculo_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-08</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>PRL Técnico (ACT-A01) o Admin CAE (ACT-A02)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Solicitud manual de cambio de nivel de riesgo sobre una asociación proveedor/contrato, o disparo automático por sistema</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>La asociación proveedor/contrato existe y tiene un nivel de riesgo asignado (A, B, C o D); el usuario tiene rol <code>cae-equipo-prl</code> o <code>cae-admin</code></td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>El nuevo nivel de riesgo queda registrado en RK-D05 (histórico); si el proveedor tiene trabajadores directos sin contrato, CLC-D01 refleja el conjunto de documentos requeridos actualizado</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O12 (PATCH /niveles-riesgo/asociacion/{id}), OUT-O04 (cascada actualización documentos requeridos)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-RK-01 (cambio nivel riesgo), CAP-RK-02 (histórico cambios), CAP-BJ-02 (recálculo documentos requeridos)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>OUT-O12</td>
+<td>RK-D09</td>
+<td>PRL/Admin llama <code>PATCH /niveles-riesgo/asociacion/{id}</code> con el nuevo <code>nivelRiesgo</code> (A/B/C/D) y <code>motivo</code></td>
+<td>ACT-A01 / ACT-A02</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RK-D01</td>
+<td>OUT-D09</td>
+<td>Sistema recupera el nivel de riesgo actual de la asociación desde RK-D01 para validar el cambio</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OUT-O12</td>
+<td>—</td>
+<td>Sistema valida que el nuevo nivel es distinto al actual</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RK-D05</td>
+<td>RK-D02</td>
+<td>Sistema registra el cambio en RK-D05: origen=<code>usuario</code>, usuario, fecha, motivo, nivel anterior y nuevo</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>BJ-P02</td>
+<td>BJ-01</td>
+<td>Sistema evalúa (BJ-P02): ¿el proveedor tiene trabajadores directos sin contrato asociado?</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CLC-D01</td>
+<td>BJ-D01</td>
+<td>Si la evaluación es afirmativa: BJ-P02 recalcula y actualiza CLC-D01 (nuevo conjunto de docs requeridos)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RK-D05</td>
+<td>BJ-D02</td>
+<td>BJ-P02 registra en RK-D05 el evento de recálculo con origen=<code>sistema</code></td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>8</td>
+<td>OUT-O04</td>
+<td>OUT-D12</td>
+<td>CLC-D01 dispara la cascada de actualización de documentos requeridos vía OUT-O04</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OUT-O12</td>
+<td>—</td>
+<td>Sistema retorna HTTP 200 con la asociación actualizada</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<h3 id="flujos-alternativos_1">Flujos alternativos<a class="headerlink" href="#flujos-alternativos_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>OUT-O12</td>
+<td>:error / same_level</td>
+<td>—</td>
+<td>HTTP 400 — Sin cambio</td>
+<td>El nivel de riesgo enviado es igual al nivel actual; el sistema rechaza la operación sin efecto. No se genera entrada en RK-D05.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OUT-O12</td>
+<td>:error / validation_error</td>
+<td>—</td>
+<td>HTTP 422 — Valor inválido</td>
+<td>El valor de <code>nivelRiesgo</code> no pertenece al catálogo válido (A/B/C/D); el sistema retorna error de validación con detalle de campos.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OUT-O12</td>
+<td>:error / retroactive_attempt</td>
+<td>—</td>
+<td>HTTP 409 — No retroactivo</td>
+<td>Se intenta cambiar el nivel de riesgo de un contrato ya existente de forma retroactiva; la operación es rechazada porque el proceso no es retroactivo. Solo aplica a nuevos contratos o trabajadores directos sin contrato.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>BJ-P02</td>
+<td>:omit / no_recalc</td>
+<td>RK-D05</td>
+<td>(sin vista — efecto silencioso)</td>
+<td>El proveedor no tiene trabajadores directos sin contrato; BJ-P02 no recalcula CLC-D01. Solo se registra el cambio en RK-D05 (paso 4). OUT-O04 no se dispara.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<h3 id="tests_1">Tests<a class="headerlink" href="#tests_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-08-OUT-O12-happy-01</td>
+<td>P-08</td>
+<td>OUT-O12</td>
+<td>happy path</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Existe asociación con nivel B; proveedor tiene trabajadores directos sin contrato</td>
+<td>PRL cambia nivel de riesgo de B a C con motivo; sistema retorna 200, RK-D05 registra el cambio, CLC-D01 es recalculado y OUT-O04 dispara cascada</td>
+</tr>
+<tr>
+<td>T-P-08-OUT-O12-happy-02</td>
+<td>P-08</td>
+<td>OUT-O12</td>
+<td>happy path</td>
+<td>integración</td>
+<td>ACT-A02</td>
+<td>Existe asociación con nivel A; proveedor NO tiene trabajadores directos sin contrato</td>
+<td>Admin CAE cambia nivel de riesgo de A a D con motivo; sistema retorna 200, RK-D05 registra el cambio, BJ-P02 evalúa y omite recálculo (flujo no_recalc)</td>
+</tr>
+<tr>
+<td>T-P-08-OUT-O12-same_level-01</td>
+<td>P-08</td>
+<td>OUT-O12</td>
+<td>:error / same_level</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Existe asociación con nivel C</td>
+<td>PRL envía PATCH con <code>nivelRiesgo=C</code> (igual al actual); sistema retorna HTTP 400; no se crea entrada en RK-D05</td>
+</tr>
+<tr>
+<td>T-P-08-OUT-O12-validation_error-01</td>
+<td>P-08</td>
+<td>OUT-O12</td>
+<td>:error / validation_error</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Existe asociación con nivel B</td>
+<td>PRL envía PATCH con <code>nivelRiesgo=X</code> (valor fuera de catálogo); sistema retorna HTTP 422 con detalle del campo inválido</td>
+</tr>
+<tr>
+<td>T-P-08-OUT-O12-validation_error-02</td>
+<td>P-08</td>
+<td>OUT-O12</td>
+<td>:error / validation_error</td>
+<td>integración</td>
+<td>ACT-A02</td>
+<td>Existe asociación con nivel A</td>
+<td>Admin CAE envía PATCH con cuerpo que omite el campo <code>motivo</code> (requerido); sistema retorna HTTP 422 indicando campo obligatorio</td>
+</tr>
+<tr>
+<td>T-P-08-OUT-O12-retroactive_attempt-01</td>
+<td>P-08</td>
+<td>OUT-O12</td>
+<td>:error / retroactive_attempt</td>
+<td>integración</td>
+<td>ACT-A01</td>
+<td>Existe contrato activo con nivel de riesgo asignado; el contrato tiene documentos ya validados</td>
+<td>PRL intenta cambiar el nivel de riesgo sobre el contrato existente de forma retroactiva; sistema retorna HTTP 409 indicando que la operación no es retroactiva</td>
+</tr>
+<tr>
+<td>T-P-08-BJ-P02-no_recalc-01</td>
+<td>P-08</td>
+<td>BJ-P02</td>
+<td>:omit / no_recalc</td>
+<td>integración</td>
+<td>Sistema</td>
+<td>Existe asociación proveedor-nivel; proveedor NO tiene trabajadores directos sin contrato</td>
+<td>Tras cambio de nivel válido, BJ-P02 evalúa la condición y determina que no hay trabajadores directos sin contrato; CLC-D01 no se actualiza; OUT-O04 no se dispara; RK-D05 registra únicamente el cambio de nivel</td>
+</tr>
+<tr>
+<td>T-P-08-RK-D05-happy-01</td>
+<td>P-08</td>
+<td>RK-D05</td>
+<td>happy path</td>
+<td>unitario</td>
+<td>Sistema</td>
+<td>Cambio de nivel procesado correctamente</td>
+<td>Verificar que RK-D05 almacena origen, usuario ejecutor, fecha, motivo, nivel anterior y nivel nuevo con todos los campos requeridos</td>
+</tr>
+<tr>
+<td>T-P-08-RK-D05-happy-02</td>
+<td>P-08</td>
+<td>RK-D05</td>
+<td>happy path</td>
+<td>unitario</td>
+<td>Sistema</td>
+<td>Recálculo ejecutado por BJ-P02</td>
+<td>Verificar que BJ-P02 genera una segunda entrada en RK-D05 con origen=<code>sistema</code> cuando ejecuta el recálculo de CLC-D01</td>
+</tr>
+<tr>
+<td>T-P-08-CLC-D01-happy-01</td>
+<td>P-08</td>
+<td>CLC-D01</td>
+<td>happy path</td>
+<td>integración</td>
+<td>Sistema</td>
+<td>Proveedor con trabajadores directos sin contrato; nivel cambia de B a A</td>
+<td>Verificar que tras el recálculo, CLC-D01 refleja el nuevo conjunto de documentos requeridos correspondiente al nivel A; los documentos del nivel B no requeridos son eliminados del conjunto</td>
+</tr>
+</tbody>
+</table>
+<hr class="source-break">
+<p class="source-label">P-09-historico-versiones-documento.md</p>
+<h2 id="p-09-consulta-de-historico-de-versiones-de-un-documento">P-09 · Consulta de histórico de versiones de un documento<a class="headerlink" href="#p-09-consulta-de-historico-de-versiones-de-un-documento" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-09</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>ACT-A01 (Técnico PRL), ACT-A02 (Admin CAE)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>El actor solicita ver el historial completo de versiones de un documento concreto</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>El documento existe en FIL-D01; el actor tiene sesión activa con rol <code>cae-equipo-prl</code> o <code>cae-admin</code></td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>El sistema devuelve la lista ordenada de versiones del documento, incluyendo las entradas con estado FIL-S07 (eliminado_lógico) visibles en auditoría</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O07 (<code>GET /documentos/{id}/versiones</code>), OUT-O02 (<code>GET /documentos/{id}</code> — metadatos, incluye <code>requiereOcr</code> desde v3.1)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-FIL-07 (consulta de histórico de versiones), CAP-FIL-AUD-03 (visibilidad de eliminados lógicos en auditoría), CAP-FIL-META-02 (metadatos de documento)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACT-A01</td>
+<td>—</td>
+<td>Técnico PRL (o Admin CAE) navega al detalle de un documento e inicia la consulta del histórico de versiones</td>
+<td>ACT-A01 / ACT-A02</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OUT-O07</td>
+<td>OUT-D03</td>
+<td>Se invoca <code>GET /documentos/{id}/versiones</code>. El sistema consulta FIL-D01 y recupera todas las versiones registradas del documento</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FIL-D01</td>
+<td>FIL-07</td>
+<td>FIL-D01 proporciona el historial completo (versión 1 → versión N) incluyendo entradas en FIL-S07 (eliminado_lógico)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FIL-G02</td>
+<td>—</td>
+<td>La máquina de estados FIL-G02 provee las transiciones de estado asociadas a cada versión (cargado → aprobado → vencido, etc.)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OUT-O02</td>
+<td>OUT-D02</td>
+<td>Opcionalmente, se invoca <code>GET /documentos/{id}</code> para obtener los metadatos del documento (incluye <code>requiereOcr</code> desde v3.1)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FIL-D03</td>
+<td>AUD-D03</td>
+<td>Las entradas FIL-S07 (eliminado_lógico) están enlazadas a FIL-D03 y son visibles en la vista de histórico/auditoría</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>OUT-O07</td>
+<td>—</td>
+<td>El sistema devuelve la lista ordenada: cada ítem incluye <code>version</code>, <code>estado</code>, <code>fechaSubida</code>, <code>actor</code> y metadatos relevantes</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>OUT-O07</td>
+<td>:error</td>
+<td>—</td>
+<td>Error 404</td>
+<td>El <code>{id}</code> proporcionado no corresponde a ningún documento en FIL-D01. La API devuelve HTTP 404. No se muestra histórico.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OUT-O07</td>
+<td>:single_version</td>
+<td>—</td>
+<td>Lista con un único ítem</td>
+<td>El documento solo tiene una versión registrada en FIL-D01. La API devuelve lista con un único ítem. No es un error; se muestra correctamente con indicador de versión única.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OUT-O07</td>
+<td>:with_deleted</td>
+<td>FIL-D03</td>
+<td>Histórico con entradas marcadas</td>
+<td>Existen versiones en estado FIL-S07 (eliminado_lógico). Estas entradas son visibles en el histórico con su estado marcado; están enlazadas a FIL-D03 vía AUD-D03.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OUT-O02</td>
+<td>:with_ocr</td>
+<td>—</td>
+<td>Metadatos con flag OCR</td>
+<td>Los metadatos del documento incluyen <code>requiereOcr=true</code> (desde v3.1, fuente CAT-D05). Se muestra el flag en la vista de detalle/metadatos junto al histórico.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-09-OUT-O07-happy-01</td>
+<td>P-09</td>
+<td>OUT-O07</td>
+<td>happy</td>
+<td>Playwright</td>
+<td>ACT-A01</td>
+<td>Documento con 3 versiones en FIL-D01; sesión activa como Técnico PRL</td>
+<td>Técnico PRL consulta el histórico. Verificar que la respuesta contiene las 3 versiones ordenadas con <code>estado</code>, <code>fechaSubida</code> y <code>actor</code> correctos.</td>
+</tr>
+<tr>
+<td>T-P-09-OUT-O07-happy-02</td>
+<td>P-09</td>
+<td>OUT-O07</td>
+<td>happy</td>
+<td>Playwright</td>
+<td>ACT-A02</td>
+<td>Documento con 2 versiones en FIL-D01; sesión activa como Admin CAE</td>
+<td>Admin CAE consulta el histórico. Verificar que la respuesta contiene las 2 versiones y que la vista se renderiza correctamente.</td>
+</tr>
+<tr>
+<td>T-P-09-OUT-O07-error-01</td>
+<td>P-09</td>
+<td>OUT-O07</td>
+<td>:error</td>
+<td>JUnit</td>
+<td>ACT-A01</td>
+<td>ID de documento inexistente en FIL-D01</td>
+<td>Llamada a <code>GET /documentos/{id}/versiones</code> con ID inválido. Verificar que la API devuelve HTTP 404 y no se muestra histórico.</td>
+</tr>
+<tr>
+<td>T-P-09-OUT-O07-single-version-01</td>
+<td>P-09</td>
+<td>OUT-O07</td>
+<td>:single_version</td>
+<td>Playwright</td>
+<td>ACT-A01</td>
+<td>Documento con exactamente una versión en FIL-D01; sesión activa</td>
+<td>Consulta del histórico de un documento con una única versión. Verificar que la respuesta es una lista de un ítem y se muestra indicador de versión única.</td>
+</tr>
+<tr>
+<td>T-P-09-OUT-O07-with-deleted-01</td>
+<td>P-09</td>
+<td>OUT-O07</td>
+<td>:with_deleted</td>
+<td>Playwright</td>
+<td>ACT-A02</td>
+<td>Documento con al menos una versión en estado FIL-S07 (eliminado_lógico) en FIL-D01</td>
+<td>Admin CAE consulta el histórico. Verificar que las versiones eliminadas lógicamente (FIL-S07) aparecen en la lista con su estado marcado y enlace a FIL-D03.</td>
+</tr>
+<tr>
+<td>T-P-09-OUT-O07-with-deleted-02</td>
+<td>P-09</td>
+<td>OUT-O07</td>
+<td>:with_deleted</td>
+<td>JUnit</td>
+<td>Sistema</td>
+<td>Documento con versión en FIL-S07 registrada vía AUD-D03 en FIL-D03</td>
+<td>Verificar que la entrada FIL-S07 está enlazada a FIL-D03 mediante AUD-D03 y es recuperable en la consulta de versiones.</td>
+</tr>
+<tr>
+<td>T-P-09-OUT-O02-with-ocr-01</td>
+<td>P-09</td>
+<td>OUT-O02</td>
+<td>:with_ocr</td>
+<td>JUnit</td>
+<td>Sistema</td>
+<td>Documento cuyos metadatos incluyen <code>requiereOcr=true</code> (configuración en CAT-D05, v3.1)</td>
+<td>Llamada a <code>GET /documentos/{id}</code>. Verificar que la respuesta incluye el campo <code>requiereOcr=true</code> en los metadatos (delta v3.1).</td>
+</tr>
+<tr>
+<td>T-P-09-FIL-D03-aud-01</td>
+<td>P-09</td>
+<td>FIL-D03</td>
+<td>happy</td>
+<td>JUnit</td>
+<td>Sistema</td>
+<td>Versión de documento eliminada lógicamente (FIL-S07) presente en FIL-D01</td>
+<td>Verificar que FIL-D03 registra el evento de baja lógica vía AUD-D03 con actor, timestamp y motivo, y que dicho evento es recuperable desde OUT-O07.</td>
+</tr>
+</tbody>
+</table>
+<hr class="source-break">
+<p class="source-label">P-10-carga-masiva-prl.md</p>
+<h1 id="p-10-carga-masiva-de-documentos-por-prl">P-10 · Carga masiva de documentos por PRL<a class="headerlink" href="#p-10-carga-masiva-de-documentos-por-prl" title="Permanent link">&para;</a></h1>
+<h2 id="p-10-carga-masiva-de-documentos-por-prl_1">P-10 · Carga masiva de documentos por PRL<a class="headerlink" href="#p-10-carga-masiva-de-documentos-por-prl_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-10</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Técnico PRL (ACT-A01) / Sistema (CLC-D01 vía CLC-09)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>ACT-A01 solicita carga masiva de documentos (ACT-03) → IN-I04; o CLC-D01 detecta documentos faltantes y emite solicitud automática (CLC-09) → IN-I04</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Proveedor existente en el sistema con nivel de riesgo asignado (RK-D01). CLC-D01 calculado con al menos un documento requerido faltante. Técnico PRL autenticado con rol <code>cae-equipo-prl</code>.</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>IN-I04 registra la solicitud de documentos. Por cada documento: FIL-P01 iniciado individualmente (flujo P-03). Informe de progreso accesible. Al menos un documento pasa por P-03 hasta FIL-S04 (aprobado) o FIL-S05 (rechazado).</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>IN-I04 (POST /notificaciones/documentos — solicitud/batch), OUT-O04 (cascada CLC-D01), OUT-O16 (semáforo estado docs), OUT-O06 (metadatos FIL-P01), OUT-O01/OUT-O02/OUT-O07 (salidas FIL-D01)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-IN-04 (notificación/solicitud batch de documentos), CAP-FIL-01 (carga individual × N — ver P-03), CAP-CLC-09 (trigger automático desde CLC-D01), CAP-OUT-16 (semáforo estado por proveedor)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACT-A01</td>
+<td>ACT-03 · peticiones masivas</td>
+<td>Técnico PRL selecciona múltiples tipos documentales y proveedores/sujetos y lanza solicitud masiva</td>
+<td>Técnico PRL</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IN-I04</td>
+<td>—</td>
+<td>Portal registra la solicitud batch en IN-I04: lista de tipos de documento, proveedor, sujetos (incl. SUJ-D04 v3.1)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CLC-D01</td>
+<td>CLC-09 · solicita docs faltantes</td>
+<td>(Trigger alternativo) CLC-D01 detecta documentos faltantes y emite IN-I04 automáticamente vía CLC-09</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>IN-I04</td>
+<td>—</td>
+<td>IN-I04 descompone la solicitud: por cada ítem de la lista genera una entrada de carga individual</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-P01</td>
+<td>FIL-01</td>
+<td>Para cada documento: FIL-P01 inicia la carga de archivo + metadatos (repetido × N items); gateway FIL-G01 valida</td>
+<td>Técnico PRL</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FIL-P01</td>
+<td>FIL-05 (→ FIL-G04)</td>
+<td>Cada carga supera las validaciones de FIL-G01 (formato) y FIL-P02 (viabilidad); llega a FIL-G04 (decisión OCR)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FIL-P01</td>
+<td>FIL-05a (off/sin OCR → FIL-D01)</td>
+<td>OCR desactivado o no aplicable: el documento pasa directamente a FIL-D01 (almacenamiento persistente)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FIL-P01</td>
+<td>FIL-06</td>
+<td>FIL-D01 genera los metadatos y salidas OUT-O01/OUT-O02/OUT-O07; queda pendiente de revisión en FIL-G03</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FIL-G03</td>
+<td>FIL-09 · aprueba</td>
+<td>Técnico PRL o Admin CAE aprueba cada documento individual; FIL-S04 alcanzado por cada doc aprobado</td>
+<td>Técnico PRL / Admin</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OUT-O16</td>
+<td>OUT-D16b · estado aprobado</td>
+<td>FIL-S04 actualiza semáforo OUT-O16 para el proveedor; ACT-A01 y ACT-A03 pueden consultar el estado actualizado</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>IN-I04</td>
+<td>:error</td>
+<td>IN-I04</td>
+<td>Pantalla de error solicitud batch</td>
+<td>El proveedor indicado no existe en el sistema (404). La solicitud batch no se inicia; se muestra error al Técnico PRL antes de que arranque cualquier carga individual.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IN-I04</td>
+<td>:warning</td>
+<td>IN-I04</td>
+<td>Modal de advertencia solicitud parcial</td>
+<td>Algunos tipos documentales de la lista tienen sujeto no aplicable (flags NA en CAT-D04). El sistema advierte al Técnico PRL de los ítems que se omitirán antes de confirmar el batch.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IN-I04</td>
+<td>:warning</td>
+<td>IN-I04</td>
+<td>Modal de confirmación — cancelar batch</td>
+<td>Técnico PRL cancela la advertencia anterior: el batch completo se descarta sin iniciar ningún FIL-P01.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IN-I04</td>
+<td>:omit</td>
+<td>OUT-O16</td>
+<td>Vista estado semáforo</td>
+<td>IN-I04 asíncrono (Q48 PENDIENTE): flujo síncrono no confirmado. El sistema puede registrar la solicitud sin esperar respuesta inmediata; el semáforo OUT-O16 refleja estado PENDIENTE hasta resolución.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-P01</td>
+<td>:error</td>
+<td>FIL-S01</td>
+<td>Vista error validación archivo</td>
+<td>Un documento individual falla en FIL-G01 (formato inválido) o FIL-P02 (archivo no viable). FIL-S01 registra el fallo; el resto del batch continúa de forma independiente (fallo parcial).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FIL-G03</td>
+<td>:warning</td>
+<td>FIL-S05</td>
+<td>Vista rechazo documento individual</td>
+<td>Admin CAE rechaza un documento individual (FIL-10 → FIL-S05). El Técnico PRL recibe notificación de rechazo; los demás documentos del batch no se ven afectados.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FIL-G03</td>
+<td>:warning</td>
+<td>FIL-G03</td>
+<td>Modal confirmación mantener rechazo</td>
+<td>Técnico PRL puede apelar o cancelar la acción de rechazo: si cancela, el documento vuelve a estado pendiente en FIL-G03 sin efectos sobre otros docs del batch.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-10-IN-I04-happy-01</td>
+<td>P-10</td>
+<td>IN-I04</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>Proveedor existente con RK-D01. CLC-D01 calculado con 3 docs faltantes. PRL autenticado con cae-equipo-prl.</td>
+<td>Verificar que ACT-A01 puede lanzar solicitud masiva via ACT-03 → IN-I04 con lista de 3 tipos documentales y que IN-I04 registra la solicitud batch correctamente.</td>
+</tr>
+<tr>
+<td>T-P-10-FIL-P01-happy-01</td>
+<td>P-10</td>
+<td>FIL-P01</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>IN-I04 batch registrado con 3 ítems. Archivos válidos preparados.</td>
+<td>Verificar que cada FIL-P01 del batch se inicia de forma independiente, supera FIL-G01 + FIL-P02 + FIL-G04 y llega a FIL-D01 sin error.</td>
+</tr>
+<tr>
+<td>T-P-10-FIL-G03-happy-01</td>
+<td>P-10</td>
+<td>FIL-G03</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Técnico PRL / Admin</td>
+<td>3 documentos en estado FIL-D01 pendientes de revisión en FIL-G03.</td>
+<td>Verificar que tras aprobación en FIL-G03 (FIL-09), cada documento alcanza FIL-S04 y OUT-O16 refleja estado aprobado para el proveedor.</td>
+</tr>
+<tr>
+<td>T-P-10-CLC-D01-happy-01</td>
+<td>P-10</td>
+<td>CLC-D01</td>
+<td>happy</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>CLC-D01 calculado con docs faltantes. CLC-09 habilitado en config.</td>
+<td>Verificar que CLC-D01 emite IN-I04 automáticamente vía CLC-09 con la lista de tipos documentales faltantes para el proveedor correspondiente.</td>
+</tr>
+<tr>
+<td>T-P-10-IN-I04-error-01</td>
+<td>P-10</td>
+<td>IN-I04</td>
+<td>:error</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>ID de proveedor inexistente en el sistema.</td>
+<td>Verificar que IN-I04 devuelve 404 y la UI muestra error al Técnico PRL antes de iniciar ningún FIL-P01; el batch no se crea.</td>
+</tr>
+<tr>
+<td>T-P-10-IN-I04-warning-01</td>
+<td>P-10</td>
+<td>IN-I04</td>
+<td>:warning</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>Batch con 3 ítems donde 1 tiene sujeto marcado NA en CAT-D04.</td>
+<td>Verificar que el sistema muestra advertencia al Técnico PRL indicando el ítem NA que se omitirá; tras confirmar, los 2 ítems válidos continúan y el NA se descarta.</td>
+</tr>
+<tr>
+<td>T-P-10-IN-I04-warning-02</td>
+<td>P-10</td>
+<td>IN-I04</td>
+<td>:warning</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>Misma situación que T-P-10-IN-I04-warning-01 (modal de advertencia visible).</td>
+<td>Verificar que si el Técnico PRL cancela la advertencia, el batch completo se descarta sin crear ningún FIL-P01.</td>
+</tr>
+<tr>
+<td>T-P-10-IN-I04-omit-01</td>
+<td>P-10</td>
+<td>IN-I04</td>
+<td>:omit</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Comportamiento asíncrono activo (Q48 pendiente de definición).</td>
+<td>Verificar que si IN-I04 opera en modo asíncrono, el sistema registra la solicitud y OUT-O16 muestra estado PENDIENTE hasta que cada documento individual sea procesado. PENDIENTE: confirmar modo síncrono o asíncrono (Q48).</td>
+</tr>
+<tr>
+<td>T-P-10-FIL-P01-error-01</td>
+<td>P-10</td>
+<td>FIL-P01</td>
+<td>:error</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>Batch de 3 docs. El segundo archivo tiene formato inválido (rechazado por FIL-G01).</td>
+<td>Verificar que el documento inválido llega a FIL-S01 con error de validación y el batch continúa procesando los otros 2 documentos de forma independiente (fallo parcial no bloquea el batch).</td>
+</tr>
+<tr>
+<td>T-P-10-FIL-G03-warning-01</td>
+<td>P-10</td>
+<td>FIL-G03</td>
+<td>:warning</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Documento individual en FIL-G03 pendiente de revisión. Admin autenticado con cae-admin.</td>
+<td>Verificar que Admin CAE puede rechazar un documento individual (FIL-10 → FIL-S05) y que el Técnico PRL recibe notificación de rechazo sin que los demás documentos del batch resulten afectados.</td>
+</tr>
+<tr>
+<td>T-P-10-FIL-G03-warning-02</td>
+<td>P-10</td>
+<td>FIL-G03</td>
+<td>:warning</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>Documento en FIL-S05 (rechazado). Modal de apelación/cancelación visible.</td>
+<td>Verificar que si el Técnico PRL cancela la acción de rechazo (apelación), el documento vuelve a estado pendiente en FIL-G03 y el contador de rechazos del batch no varía.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<hr class="source-break">
+<p class="source-label">P-11-asignacion-escenario-cae-contrato.md</p>
+<blockquote>
+<p>⚠ Pendiente confirmación cliente — no implementar hasta validación</p>
+</blockquote>
+<h1 id="p-11-asignacion-de-escenario-cae-a-un-contrato">P-11 · Asignación de escenario CAE a un contrato<a class="headerlink" href="#p-11-asignacion-de-escenario-cae-a-un-contrato" title="Permanent link">&para;</a></h1>
+<h2 id="p-11-asignacion-de-escenario-cae-a-un-contrato_1">P-11 · Asignación de escenario CAE a un contrato<a class="headerlink" href="#p-11-asignacion-de-escenario-cae-a-un-contrato_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-11</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Admin CAE</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Admin CAE selecciona y asigna un escenario normativo CAE (SC-P01..SC-P07) a un contrato activo</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Contrato existente sin escenario CAE asignado (o con escenario previo susceptible de cambio). Catálogo de escenarios disponible en subgrafo SCEN. CAT-D04 (paquete normativo RD 1627/1997) cargado en sistema. CLC-D01 inicializado o previamente calculado para el contrato.</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>CLC-P04 resuelto con el escenario aplicable. Para SC-P01/SC-P02: CAT-D04 consultado y flags OB/OP/NA por sujeto aplicados. CLC-D01 actualizado con el conjunto de documentos requeridos según el escenario. OUT-O04 dispara cascada de actualización de la lista documental.</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O04 (cascada actualización lista documental), OUT-O16 (semáforo cumplimiento por contrato)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-CLC-04 (resolución escenario CAE aplicable), CAP-CLC-D01 (cálculo documentos requeridos por escenario), CAP-CAT-D04 (consulta paquete normativo RD 1627/1997), CAP-OUT-04 (cascada actualización documental)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SCEN</td>
+<td>CLC-D03</td>
+<td>Admin CAE accede al subgrafo SCEN y selecciona el escenario normativo aplicable al contrato (SC-P01..SC-P07)</td>
+<td>Admin CAE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CLC-P04</td>
+<td>—</td>
+<td>Sistema resuelve CLC-P04: registra el escenario CAE seleccionado como escenario aplicable al contrato</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SUJ</td>
+<td>SUJ-D01 · sujeto aplicable</td>
+<td>Sistema determina el sujeto aplicable (empresario titular, principal, concurrente, etc.) y lo vincula a CLC-P04</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SCEN</td>
+<td>SCEN-D01 · normativa construcción</td>
+<td>Para SC-P01 y SC-P02: sistema detecta que aplica RD 1627/1997 y referencia CAT-D04 (paquete normativo construcción)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CAT-D04</td>
+<td>CAT-D06 · flags OB/OP/NA por sujeto</td>
+<td>CAT-D04 aplica los flags OB (obligatorio), OP (opcional) y NA (no aplica) por tipo de sujeto sobre el conjunto documental</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CLC-P04</td>
+<td>CLC-04</td>
+<td>CLC-P04 alimenta la fase de cálculo de grupo documental (CLC-G01) con el escenario ya resuelto</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CLC-G01</td>
+<td>antes · CLC-05 / durante · CLC-06</td>
+<td>Sistema determina la fase temporal del contrato (antes de inicio o durante) y enruta hacia CLC-S01 o CLC-S02</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CLC-S01</td>
+<td>CLC-07</td>
+<td>(Rama «antes») CLC-S01 consolida el conjunto documental previo al inicio del contrato y lo escribe en CLC-D01</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CLC-D01</td>
+<td>OUT-D12 · cascada</td>
+<td>CLC-D01 actualizado dispara OUT-O04: cascada de actualización de la lista documental del contrato en todos los subsistemas</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>10</td>
+<td>CLC-D01</td>
+<td>OUT-D16a · docs requeridos</td>
+<td>Sistema publica vía OUT-O16 el semáforo de cumplimiento actualizado para el contrato con el nuevo escenario aplicado</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SCEN</td>
+<td>:error</td>
+<td>SCEN</td>
+<td>Pantalla selección escenario — error validación</td>
+<td>El escenario seleccionado no está activo o no es compatible con los datos del contrato (p. ej., SC-P01 seleccionado pero el contrato no tiene marcador de obra de construcción). El sistema muestra error de validación y no avanza a CLC-P04. Admin CAE debe revisar los datos del contrato antes de reasignar.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CLC-P04</td>
+<td>:warning</td>
+<td>CLC-P04</td>
+<td>Modal confirmación — escenario existente</td>
+<td>El contrato ya tiene un escenario CAE asignado previamente. El sistema alerta al Admin CAE indicando el escenario actual y el nuevo propuesto. Se requiere confirmación explícita para sobreescribir.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CLC-P04</td>
+<td>:warning</td>
+<td>SCEN</td>
+<td>Modal confirmación — escenario existente</td>
+<td>Admin CAE cancela la sobreescritura tras ver el modal de confirmación. El sistema mantiene el escenario anterior sin modificar CLC-D01.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CAT-D04</td>
+<td>:omit</td>
+<td>CLC-P04</td>
+<td>(sin interacción de usuario)</td>
+<td>Para escenarios SC-P03..SC-P07 (RD 171/2004, lógica CAE general), CAT-D04 no se consulta. El sistema omite la rama SCEN-D01 y continúa directamente desde CLC-P04 → CLC-G01 aplicando únicamente los flags del catálogo general (CAT-D02, CAT-D03).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CLC-G01</td>
+<td>:error</td>
+<td>CLC-P04</td>
+<td>Pantalla detalle contrato — error cálculo</td>
+<td>CLC-G01 no puede determinar la fase temporal del contrato (fecha inicio no definida). El sistema registra el error, no actualiza CLC-D01 y notifica al Admin CAE que debe completar los datos del contrato antes de finalizar la asignación de escenario.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CLC-D01</td>
+<td>:warning</td>
+<td>CLC-D01</td>
+<td>Panel documentos requeridos — cambio de escenario</td>
+<td>El cambio de escenario elimina documentos que estaban en estado «aprobado» en el escenario anterior y los marca como «no aplicable» en el nuevo. El sistema advierte al Admin CAE del impacto antes de confirmar la cascada (OUT-O04).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CLC-D01</td>
+<td>:warning</td>
+<td>SCEN</td>
+<td>Panel documentos requeridos — cambio de escenario</td>
+<td>Admin CAE cancela la cascada tras ver el aviso de impacto en documentos aprobados. El sistema revierte CLC-P04 al escenario anterior y no modifica CLC-D01.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-11-CLC-P04-happy-01</td>
+<td>P-11</td>
+<td>CLC-P04</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Contrato activo sin escenario asignado. Subgrafo SCEN disponible con SC-P03..SC-P07 activos.</td>
+<td>Verificar que Admin CAE puede seleccionar SC-P03 (EMPRESARIO_PRINCIPAL) y el sistema resuelve CLC-P04, actualiza CLC-D01 y dispara OUT-O04.</td>
+</tr>
+<tr>
+<td>T-P-11-CAT-D04-happy-01</td>
+<td>P-11</td>
+<td>CAT-D04</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Contrato de obra de construcción sin escenario. CAT-D04 cargado con flags OB/OP/NA.</td>
+<td>Verificar que al seleccionar SC-P01 (CONSTRUCCION_RD_1627_CON_PROYECTO) el sistema consulta CAT-D04, aplica los flags por sujeto y los incorpora en CLC-D01.</td>
+</tr>
+<tr>
+<td>T-P-11-CAT-D04-happy-02</td>
+<td>P-11</td>
+<td>CAT-D04</td>
+<td>happy</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Contrato de obra sin proyecto. CAT-D04 cargado.</td>
+<td>Verificar que SC-P02 (CONSTRUCCION_RD_1627_SIN_PROYECTO) también referencia CAT-D04 y produce un conjunto documental distinto al de SC-P01 (diferencia sin proyecto).</td>
+</tr>
+<tr>
+<td>T-P-11-CLC-D01-happy-01</td>
+<td>P-11</td>
+<td>CLC-D01</td>
+<td>happy</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>CLC-P04 resuelto con SC-P05. CLC-G01 determina fase «durante».</td>
+<td>Verificar que CLC-S02 (rama «durante») consolida el conjunto documental correcto para SC-P05 (CONCURRENCIA_CENTRO_AJENO) y lo persiste en CLC-D01.</td>
+</tr>
+<tr>
+<td>T-P-11-CLC-D01-happy-02</td>
+<td>P-11</td>
+<td>CLC-D01</td>
+<td>happy</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>CLC-D01 actualizado tras asignación de SC-P06.</td>
+<td>Verificar que OUT-O04 dispara la cascada de actualización y OUT-O16 refleja el semáforo de cumplimiento actualizado para el contrato.</td>
+</tr>
+<tr>
+<td>T-P-11-SCEN-error-01</td>
+<td>P-11</td>
+<td>SCEN</td>
+<td>:error</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Contrato sin marcador de obra de construcción. Admin CAE intenta asignar SC-P01.</td>
+<td>Verificar que el sistema rechaza la asignación con error de validación, no modifica CLC-P04 y muestra mensaje de ayuda indicando la incompatibilidad.</td>
+</tr>
+<tr>
+<td>T-P-11-CLC-P04-warning-01</td>
+<td>P-11</td>
+<td>CLC-P04</td>
+<td>:warning</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Contrato con SC-P03 ya asignado. Admin CAE selecciona SC-P04 para sobreescribir.</td>
+<td>Verificar que el sistema muestra modal de confirmación indicando el escenario actual (SC-P03) y el nuevo (SC-P04) antes de proceder.</td>
+</tr>
+<tr>
+<td>T-P-11-CLC-P04-warning-02</td>
+<td>P-11</td>
+<td>CLC-P04</td>
+<td>:warning</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Contrato con SC-P03 ya asignado. Modal de confirmación visible.</td>
+<td>Verificar que al cancelar en el modal, el sistema mantiene SC-P03 como escenario activo y CLC-D01 no se modifica.</td>
+</tr>
+<tr>
+<td>T-P-11-CAT-D04-omit-01</td>
+<td>P-11</td>
+<td>CAT-D04</td>
+<td>:omit</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Contrato con escenario SC-P06 (EMPRESARIO_TITULAR_SIN_TRABAJADORES_ONTIME). SCEN-D01 no activado.</td>
+<td>Verificar que el flujo omite la consulta de CAT-D04 y resuelve CLC-D01 usando únicamente CAT-D02 y CAT-D03, sin flags de RD 1627/1997.</td>
+</tr>
+<tr>
+<td>T-P-11-CLC-G01-error-01</td>
+<td>P-11</td>
+<td>CLC-G01</td>
+<td>:error</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Contrato con fecha de inicio no definida. CLC-P04 resuelto con SC-P07.</td>
+<td>Verificar que CLC-G01 no puede determinar la fase temporal, el sistema no actualiza CLC-D01 y muestra al Admin CAE el campo «fecha inicio» como requerido para completar la asignación.</td>
+</tr>
+<tr>
+<td>T-P-11-CLC-D01-warning-01</td>
+<td>P-11</td>
+<td>CLC-D01</td>
+<td>:warning</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Contrato con SC-P04 activo y 2 documentos en estado «aprobado». Admin CAE cambia a SC-P07.</td>
+<td>Verificar que el sistema muestra aviso de impacto indicando qué documentos aprobados quedarán como «no aplicable» con el nuevo escenario, antes de confirmar la cascada.</td>
+</tr>
+<tr>
+<td>T-P-11-CLC-D01-warning-02</td>
+<td>P-11</td>
+<td>CLC-D01</td>
+<td>:warning</td>
+<td>E2E</td>
+<td>Admin CAE</td>
+<td>Mismo estado que T-P-11-CLC-D01-warning-01. Aviso de impacto visible.</td>
+<td>Verificar que al cancelar, el sistema revierte CLC-P04 al escenario SC-P04 anterior y los documentos aprobados mantienen su estado sin cambios.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<hr class="source-break">
+<p class="source-label">P-12-sujetos-nuevos-autonomo-centro-evento.md</p>
+<h1 id="p-12-gestion-de-documentos-por-sujetos-nuevos-v31">P-12 · Gestión de documentos por sujetos nuevos (v3.1)<a class="headerlink" href="#p-12-gestion-de-documentos-por-sujetos-nuevos-v31" title="Permanent link">&para;</a></h1>
+<h2 id="p-12-gestion-de-documentos-por-sujetos-nuevos-v31_1">P-12 · Gestión de documentos por sujetos nuevos (v3.1)<a class="headerlink" href="#p-12-gestion-de-documentos-por-sujetos-nuevos-v31_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-12</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Técnico PRL (ACT-A01), Sistema CAE (ACT-A03)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Alta de sujeto documental nuevo: TRABAJADOR_AUTÓNOMO (SUJ-D04), CENTRO_DE_TRABAJO (SUJ-D06) o EVENTO_COORDINACIÓN (SUJ-D07) para un proveedor activo</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Proveedor homologado. Sujeto documental registrado con sujetoId válido. CAT-D04 con flags OB/OP/NA disponible para el sujeto. Escenario CAE determinado (CLC-P04).</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>Documentos requeridos calculados para el sujeto nuevo (CLC-D01). Técnico PRL notificado para aportación. Semáforo actualizado en OUT-O16.</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O06 (POST /documentos, sujetoDocumental extendido), OUT-O01 (GET /documentos, filtros ampliados), OUT-O13 (alertas por sujeto), OUT-O16 (estado semáforo por sujeto)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-SUJ-04 (trabajador autónomo), CAP-SUJ-06 (centro de trabajo), CAP-SUJ-07 (evento de coordinación), CAP-CLC-01 (cálculo docs requeridos), CAP-FIL-01 (subida y validación), CAP-AL-01 (alertas)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="contexto-sujetos-documentales-v31">Contexto — Sujetos documentales v3.1<a class="headerlink" href="#contexto-sujetos-documentales-v31" title="Permanent link">&para;</a></h2>
+<p>La versión 3.1 del modelo CAE introduce tres sujetos documentales nuevos que se incorporan a los cuatro existentes, completando las <strong>7 columnas</strong> de la CAE-MATRIZ (48 tipos de documento × 7 sujetos):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Sujeto documental</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SUJ-D01</td>
+<td>PROVEEDOR</td>
+<td>Existente</td>
+</tr>
+<tr>
+<td>SUJ-D02</td>
+<td>CONTRATO_SERVICIO_OBRA</td>
+<td>Existente</td>
+</tr>
+<tr>
+<td>SUJ-D03</td>
+<td>TRABAJADOR</td>
+<td>Existente</td>
+</tr>
+<tr>
+<td>SUJ-D04</td>
+<td>TRABAJADOR_AUTÓNOMO</td>
+<td><strong>Nuevo v3.1</strong></td>
+</tr>
+<tr>
+<td>SUJ-D05</td>
+<td>VEHÍCULO_EQUIPO_MAQUINARIA</td>
+<td>Existente</td>
+</tr>
+<tr>
+<td>SUJ-D06</td>
+<td>CENTRO_DE_TRABAJO</td>
+<td><strong>Nuevo v3.1</strong></td>
+</tr>
+<tr>
+<td>SUJ-D07</td>
+<td>EVENTO_COORDINACIÓN</td>
+<td><strong>Nuevo v3.1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>El subgrafo SUJ informa a CLC-P04 (escenario CAE aplicable), que determina qué flags OB/OP/NA de CAT-D04 aplican a cada columna/sujeto, desembocando en CLC-D01 (documentos requeridos por sujeto).</p>
+<hr />
+<h2 id="tabla-de-pasos-happy-path-suj-d04-trabajador_autonomo">Tabla de pasos — Happy path (SUJ-D04: TRABAJADOR_AUTÓNOMO)<a class="headerlink" href="#tabla-de-pasos-happy-path-suj-d04-trabajador_autonomo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SUJ</td>
+<td>SUJ-D01</td>
+<td>El sistema identifica el tipo de sujeto documental como TRABAJADOR_AUTÓNOMO (SUJ-D04) para el proveedor activo.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CLC-P04</td>
+<td>SUJ-D01 → CLC-P04</td>
+<td>SUJ-D04 informa CLC-P04: se determina el escenario CAE aplicable (p. ej., coordinación sin vínculo laboral).</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CAT-D04</td>
+<td>CAT-D06 → CLC-D01</td>
+<td>CAT-D04 (paquete normativo RD 1627/1997) proporciona los flags OB/OP/NA para la columna trabajadorAutónomo.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CLC-P03</td>
+<td>CLC-D01</td>
+<td>CLC-P03 recibe el nivel de riesgo y el sujeto; junto con CLC-P04 y los flags de CAT-D04, se calcula CLC-D01.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CLC-D01</td>
+<td>CLC-09</td>
+<td>CLC-D01 genera la lista de documentos requeridos (OB) y opcionales (OP) para el sujeto SUJ-D04.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>6</td>
+<td>IN-I04</td>
+<td>CLC-09</td>
+<td>CLC-D01 solicita al Técnico PRL la aportación de los documentos faltantes para TRABAJADOR_AUTÓNOMO.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FIL-P01</td>
+<td>ACT-01</td>
+<td>El Técnico PRL accede a la interfaz de subida (FIL-P01) con el selector de sujeto activo para SUJ-D04.</td>
+<td>Técnico PRL</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FIL-G01</td>
+<td>FIL-01</td>
+<td>FIL-G01 valida que el campo sujetoId está presente y corresponde a un trabajadorAutónomo registrado.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FIL-P02</td>
+<td>FIL-03 (Sí)</td>
+<td>FIL-G01 confirma validez; FIL-P02 comprueba que el tipo de documento es admisible para SUJ-D04.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>10</td>
+<td>FIL-G04</td>
+<td>FIL-05</td>
+<td>FIL-G04 evalúa si OCR está habilitado para el documento aportado.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>11</td>
+<td>FIL-D01</td>
+<td>FIL-05a (sin OCR)</td>
+<td>El documento se almacena en FIL-D01 sin procesamiento OCR (OCR off o no requerido para este tipo).</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>12</td>
+<td>FIL-D02</td>
+<td>FIL-06</td>
+<td>FIL-D01 genera los metadatos del documento (FIL-D02) para revisión del Admin CAE.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>13</td>
+<td>FIL-G03</td>
+<td>FIL-08</td>
+<td>FIL-G03 recibe el documento para revisión y aprobación/rechazo por Admin CAE.</td>
+<td>Admin CAE</td>
+</tr>
+<tr>
+<td>14</td>
+<td>FIL-S04</td>
+<td>FIL-09 (aprueba)</td>
+<td>Admin CAE aprueba el documento; estado transiciona a aprobado (FIL-S04).</td>
+<td>Admin CAE</td>
+</tr>
+<tr>
+<td>15</td>
+<td>OUT-O16</td>
+<td>OUT-D16b</td>
+<td>FIL-S04 actualiza OUT-O16 con estado aprobado para el sujeto SUJ-D04; semáforo refleja el nuevo estado.</td>
+<td>Sistema CAE</td>
+</tr>
+<tr>
+<td>16</td>
+<td>OUT-O16</td>
+<td>OUT-D16d</td>
+<td>OUT-O16 retroalimenta a ACT-A03 el semáforo actualizado para el sujeto trabajadorAutónomo del proveedor.</td>
+<td>Sistema CAE</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>FIL-G01</td>
+<td>:error — sujetoId ausente (SUJ-D04)</td>
+<td>FIL-S01</td>
+<td>Mensaje de error: campo sujetoId requerido para TRABAJADOR_AUTÓNOMO</td>
+<td>El Técnico PRL intenta subir un documento para trabajadorAutónomo sin informar sujetoId. FIL-G01 detecta ausencia del campo y bloquea el envío redirigiendo a FIL-S01.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FIL-G01</td>
+<td>:error — sujetoId ausente (SUJ-D06)</td>
+<td>FIL-S01</td>
+<td>Mensaje de error: campo centroTrabajoId requerido para CENTRO_DE_TRABAJO</td>
+<td>El Técnico PRL intenta subir un documento para centroTrabajo sin informar centroTrabajoId. FIL-G01 rechaza el envío.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FIL-G01</td>
+<td>:error — sujetoId ausente (SUJ-D07)</td>
+<td>FIL-S01</td>
+<td>Mensaje de error: campo eventoCoordinacionId requerido para EVENTO_COORDINACIÓN</td>
+<td>El Técnico PRL intenta subir un documento para eventoCoordinacion sin informar eventoCoordinacionId. FIL-G01 rechaza el envío.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FIL-P02</td>
+<td>:error — tipo doc no admisible</td>
+<td>FIL-S01</td>
+<td>Mensaje de error: tipo de documento no válido para el sujeto seleccionado</td>
+<td>FIL-P02 detecta que el tipo de documento no está en la lista de admisibles para el sujeto (OB/OP vacío en CAT-D04 para esa combinación). Redirige a FIL-S01.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CAT-D04</td>
+<td>:omit — flag NA para el sujeto</td>
+<td>—</td>
+<td>Sin solicitud de documento (no requerido)</td>
+<td>CAT-D04 devuelve flag=NA para la combinación sujeto+tipo en el escenario activo. El documento no es requerido: CLC-D01 no lo incluye en la lista y no se solicita al Técnico PRL.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>FIL-G04</td>
+<td>:ocr — OCR pendiente (SUJ-D04)</td>
+<td>FIL-S02</td>
+<td>Indicador de procesamiento OCR en curso</td>
+<td>FIL-G04 determina que OCR está habilitado para el tipo de documento. El documento transiciona a FIL-S02 (OCR pendiente) y luego a FIL-S03 (OCR validado) antes de pasar a revisión FIL-G03.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>FIL-G03</td>
+<td>:warning — rechazo por Admin CAE</td>
+<td>FIL-S05</td>
+<td>Notificación de rechazo con motivo</td>
+<td>Admin CAE rechaza el documento aportado para SUJ-D04/SUJ-D06/SUJ-D07. FIL-G03 transiciona a FIL-S05. OUT-D16 actualiza semáforo. Técnico PRL es notificado para subsanación.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>FIL-S04</td>
+<td>:warning — documento por vencer</td>
+<td>AL-P01</td>
+<td>Alerta anticipada de vencimiento</td>
+<td>El documento aprobado para el sujeto nuevo está próximo a vencer. FIL-S04 emite señal AL-D01 hacia AL-P01, que genera alerta AL-V01 para ACT-A01.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-12-SUJ-D04-happy-01</td>
+<td>P-12</td>
+<td>SUJ-D04 → CLC-P04</td>
+<td>Happy path</td>
+<td>E2E (Playwright)</td>
+<td>Técnico PRL + Admin CAE</td>
+<td>Proveedor activo. SUJ-D04 registrado con sujetoId válido. CAT-D04 con flags OB para trabajadorAutónomo en el escenario activo.</td>
+<td>Verificar que al registrar un TRABAJADOR_AUTÓNOMO, CLC-D01 calcula correctamente los documentos requeridos, FIL-P01 muestra el selector con SUJ-D04 activo, y tras subida y aprobación, OUT-O16 refleja estado aprobado en semáforo.</td>
+</tr>
+<tr>
+<td>T-P-12-SUJ-D06-happy-01</td>
+<td>P-12</td>
+<td>SUJ-D06 → CLC-P04</td>
+<td>Happy path</td>
+<td>E2E (Playwright)</td>
+<td>Técnico PRL + Admin CAE</td>
+<td>Proveedor activo. SUJ-D06 registrado con centroTrabajoId válido. CAT-D04 con flags OB para centroTrabajo.</td>
+<td>Verificar que al registrar un CENTRO_DE_TRABAJO, CLC-D01 calcula los documentos requeridos, la subida con centroTrabajoId válido pasa FIL-G01, y el semáforo se actualiza en OUT-O16 tras aprobación.</td>
+</tr>
+<tr>
+<td>T-P-12-SUJ-D07-happy-01</td>
+<td>P-12</td>
+<td>SUJ-D07 → CLC-P04</td>
+<td>Happy path</td>
+<td>E2E (Playwright)</td>
+<td>Técnico PRL + Admin CAE</td>
+<td>Proveedor activo. SUJ-D07 registrado con eventoCoordinacionId válido. CAT-D04 con flags OB para eventoCoordinacion.</td>
+<td>Verificar que al registrar un EVENTO_COORDINACIÓN, CLC-D01 calcula los documentos requeridos, la subida con eventoCoordinacionId válido pasa FIL-G01, y el semáforo se actualiza tras aprobación.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-G01-error-01</td>
+<td>P-12</td>
+<td>FIL-G01</td>
+<td>:error — sujetoId ausente (SUJ-D04)</td>
+<td>Integration (JUnit)</td>
+<td>Sistema CAE</td>
+<td>Petición POST /documentos con sujetoDocumental=trabajadorAutonomo sin campo sujetoId.</td>
+<td>Verificar que FIL-G01 rechaza la petición con error de validación (HTTP 400 / ProblemDetail) indicando que sujetoId es requerido para TRABAJADOR_AUTÓNOMO.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-G01-error-02</td>
+<td>P-12</td>
+<td>FIL-G01</td>
+<td>:error — sujetoId ausente (SUJ-D06)</td>
+<td>Integration (JUnit)</td>
+<td>Sistema CAE</td>
+<td>Petición POST /documentos con sujetoDocumental=centroTrabajo sin campo centroTrabajoId.</td>
+<td>Verificar que FIL-G01 rechaza la petición indicando que centroTrabajoId es requerido para CENTRO_DE_TRABAJO.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-G01-error-03</td>
+<td>P-12</td>
+<td>FIL-G01</td>
+<td>:error — sujetoId ausente (SUJ-D07)</td>
+<td>Integration (JUnit)</td>
+<td>Sistema CAE</td>
+<td>Petición POST /documentos con sujetoDocumental=eventoCoordinacion sin campo eventoCoordinacionId.</td>
+<td>Verificar que FIL-G01 rechaza la petición indicando que eventoCoordinacionId es requerido para EVENTO_COORDINACIÓN.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-P02-error-01</td>
+<td>P-12</td>
+<td>FIL-P02</td>
+<td>:error — tipo doc no admisible</td>
+<td>Integration (JUnit)</td>
+<td>Sistema CAE</td>
+<td>SUJ-D04 activo. Tipo de documento con flag NA en CAT-D04 para la columna trabajadorAutónomo en el escenario activo.</td>
+<td>Verificar que FIL-P02 rechaza la subida con error indicando que el tipo de documento no es admisible para el sujeto seleccionado.</td>
+</tr>
+<tr>
+<td>T-P-12-CAT-D04-omit-01</td>
+<td>P-12</td>
+<td>CAT-D04</td>
+<td>:omit — flag NA</td>
+<td>Unit (JUnit)</td>
+<td>Sistema CAE</td>
+<td>CAT-D04 configurado con flag=NA para una combinación sujeto+tipo específica en el escenario activo.</td>
+<td>Verificar que CLC-D01 no incluye el documento con flag NA en la lista de requeridos y que no se genera solicitud hacia IN-I04 para ese tipo de documento.</td>
+</tr>
+<tr>
+<td>T-P-12-CAT-D04-omit-02</td>
+<td>P-12</td>
+<td>CAT-D04 → CLC-D01</td>
+<td>:omit — flag NA (SUJ-D06)</td>
+<td>Unit (JUnit)</td>
+<td>Sistema CAE</td>
+<td>CAT-D04 con flag=NA para centroTrabajo en un tipo de documento determinado.</td>
+<td>Verificar que CLC-D01 excluye correctamente el documento NA del cálculo para CENTRO_DE_TRABAJO y el semáforo no lo contabiliza como faltante.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-G04-ocr-01</td>
+<td>P-12</td>
+<td>FIL-G04</td>
+<td>:ocr — OCR pendiente (SUJ-D04)</td>
+<td>Integration (JUnit)</td>
+<td>Sistema CAE</td>
+<td>OCR habilitado para el tipo de documento. Documento subido para TRABAJADOR_AUTÓNOMO.</td>
+<td>Verificar que FIL-G04 detecta OCR requerido, el documento transiciona a FIL-S02 (OCR pendiente) y posteriormente a FIL-S03 (OCR validado) antes de llegar a FIL-G03 para revisión.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-G03-warning-01</td>
+<td>P-12</td>
+<td>FIL-G03</td>
+<td>:warning — rechazo Admin CAE (confirmar)</td>
+<td>E2E (Playwright)</td>
+<td>Admin CAE</td>
+<td>Documento pendiente de revisión para SUJ-D04. Admin CAE decide rechazar.</td>
+<td>Verificar que al rechazar el documento, FIL-G03 transiciona a FIL-S05, se emite notificación al Técnico PRL con motivo de rechazo, y OUT-O16 actualiza el semáforo reflejando el estado rechazado.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-G03-warning-02</td>
+<td>P-12</td>
+<td>FIL-G03</td>
+<td>:warning — rechazo Admin CAE (cancelar revisión)</td>
+<td>E2E (Playwright)</td>
+<td>Admin CAE</td>
+<td>Documento pendiente de revisión para SUJ-D04. Admin CAE inicia rechazo pero cancela la acción.</td>
+<td>Verificar que al cancelar el rechazo, el documento permanece en estado pendiente de revisión (FIL-G03) sin generar FIL-S05 ni notificación de rechazo.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-S04-warning-01</td>
+<td>P-12</td>
+<td>FIL-S04</td>
+<td>:warning — documento por vencer</td>
+<td>Integration (JUnit)</td>
+<td>Sistema CAE</td>
+<td>Documento aprobado para SUJ-D07 con fecha de vencimiento dentro de la ventana de alerta (CAT-D03, AL-D01).</td>
+<td>Verificar que FIL-S04 emite señal hacia AL-P01, que AL-P01 genera alerta AL-V01 hacia ACT-A01 informando del documento próximo a vencer para EVENTO_COORDINACIÓN.</td>
+</tr>
+<tr>
+<td>T-P-12-FIL-S04-warning-02</td>
+<td>P-12</td>
+<td>FIL-S04</td>
+<td>:warning — alerta por vencer (cancelar acción)</td>
+<td>E2E (Playwright)</td>
+<td>Técnico PRL</td>
+<td>Alerta de vencimiento generada para documento de SUJ-D06. Técnico PRL visualiza la alerta.</td>
+<td>Verificar que la alerta es visible en AL-V01, que el Técnico PRL puede descartarla sin efecto sobre el estado del documento, y que el documento permanece en FIL-S04 con su fecha de vencimiento.</td>
+</tr>
+<tr>
+<td>T-P-12-OUT-O16-happy-01</td>
+<td>P-12</td>
+<td>OUT-O16</td>
+<td>Happy path — semáforo por sujeto</td>
+<td>Integration (JUnit)</td>
+<td>Sistema CAE</td>
+<td>Documentos requeridos calculados para SUJ-D04, SUJ-D06 y SUJ-D07. Al menos un documento aprobado, uno pendiente y uno vencido en distintos sujetos.</td>
+<td>Verificar que OUT-O16 devuelve el estado de semáforo correcto para cada uno de los tres sujetos nuevos y que OUT-D16d retroalimenta a ACT-A03 con el estado actualizado.</td>
+</tr>
+<tr>
+<td>T-P-12-OUT-O01-filter-01</td>
+<td>P-12</td>
+<td>FIL-D01</td>
+<td>Happy path — filtros extendidos</td>
+<td>Integration (JUnit)</td>
+<td>Técnico PRL</td>
+<td>Documentos subidos para SUJ-D04, SUJ-D06 y SUJ-D07.</td>
+<td>Verificar que OUT-O01 (GET /documentos) acepta filtros por sujetoDocumental=trabajadorAutonomo, centroTrabajo y eventoCoordinacion, devolviendo únicamente los documentos del sujeto solicitado.</td>
+</tr>
+</tbody>
+</table>
+<hr class="source-break">
+<p class="source-label">P-13-validacion-ocr.md</p>
+<h1 id="p-13-validacion-ocr-de-documento">P-13 · Validación OCR de documento<a class="headerlink" href="#p-13-validacion-ocr-de-documento" title="Permanent link">&para;</a></h1>
+<h2 id="cabecera-del-proceso">Cabecera del proceso<a class="headerlink" href="#cabecera-del-proceso" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-13</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Sistema (servicio OCR interno)</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Documento entra en estado FIL-S02 (pendiente — OCR en proceso) tras pasar FIL-G04 con <code>CAE_OCR_ENABLED=true</code> y tipo documental con <code>requiereOcr=true</code></td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>1) <code>CAE_OCR_ENABLED=true</code> en configuración del servicio. 2) El tipo documental tiene el flag <code>requiereOcr=true</code> (CAT-D05). 3) El documento ha sido subido correctamente y el proceso P-03 derivó el flujo a FIL-S02 vía FIL-G04. 4) El documento aún no ha sido revisado por PRL/Admin (estado pendiente, no cargado).</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>El documento queda en estado FIL-S03 (cargado, listo para revisión humana) si el OCR valida correctamente, o en FIL-S05 (rechazado) si el OCR falla. El evento queda registrado en FIL-D03 (auditoría).</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O14 (revisión/aprobación — devuelve HTTP 409 mientras estado es FIL-S02)</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-FIL-02 (gestión de estados documentales), CAP-FIL-05 (validación OCR asíncrona), CAP-AUD-01 (auditoría de eventos)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FIL-G04</td>
+<td>FIL-05b</td>
+<td>El gateway evalúa <code>CAE_OCR_ENABLED=true</code> AND tipo documental con <code>requiereOcr=true</code> (CAT-D05). Resultado: Sí → el documento entra en cola OCR y el sistema responde HTTP 202 al subidor.</td>
+<td>Sistema (BFF / Core API)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FIL-S02</td>
+<td>—</td>
+<td>El documento queda en estado <strong>pendiente (OCR en proceso)</strong>. No está disponible para revisión humana. Intentos de aprobación vía OUT-O14 devuelven HTTP 409.</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FIL-S02</td>
+<td>FIL-05c</td>
+<td>El servicio OCR interno analiza el contenido del documento. Validación correcta: la arista FIL-05c dispara la transición de estado FIL-S02 → FIL-S03.</td>
+<td>Sistema (servicio OCR)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FIL-S03</td>
+<td>—</td>
+<td>El documento queda en estado <strong>cargado</strong> (OCR validado). Ya está disponible para la revisión humana por Técnico PRL o Admin CAE (FIL-G03).</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIL-D03</td>
+<td>AUD-D02</td>
+<td>Se registra el evento de validación OCR satisfactoria en la auditoría de eventos (FIL-D03).</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FIL-G03</td>
+<td>—</td>
+<td>El documento queda en cola de revisión. Un Técnico PRL o Admin CAE puede ahora aprobar (FIL-09 → FIL-S04) o rechazar (FIL-10 → FIL-S05). Inicio del proceso P-04.</td>
+<td>Técnico PRL / Admin CAE</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>FIL-S02</td>
+<td>:ocr_fail</td>
+<td>FIL-S05</td>
+<td>—</td>
+<td>El servicio OCR rechaza el documento (contenido ilegible, formato no reconocido o validación fallida). La transición de estado FIL-S02 → FIL-S05 (rechazado) se ejecuta vía FIL-G02. Se registra el evento en FIL-D03. El documento queda rechazado sin intervención humana.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FIL-S02</td>
+<td>:ocr_block</td>
+<td>FIL-S02</td>
+<td>Error HTTP 409</td>
+<td>Mientras el documento está en FIL-S02, un actor (Técnico PRL o Admin CAE) intenta aprobar/revisar llamando a OUT-O14. El sistema devuelve HTTP 409 (Conflict): documento pendiente de validación OCR. El estado no cambia.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>FIL-G04</td>
+<td>:ocr_off</td>
+<td>FIL-D01</td>
+<td>—</td>
+<td><code>CAE_OCR_ENABLED=false</code> en la configuración del servicio. El gateway FIL-G04 evalúa la rama No (arista FIL-05a): el flujo OCR se omite completamente y el documento pasa directamente a FIL-D01 sin pasar por FIL-S02.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>FIL-G04</td>
+<td>:no_ocr_type</td>
+<td>FIL-D01</td>
+<td>—</td>
+<td><code>CAE_OCR_ENABLED=true</code> pero el tipo documental tiene <code>requiereOcr=false</code> (CAT-D05 sin flag). El gateway FIL-G04 evalúa la rama No (arista FIL-05a): el flujo OCR se omite y el documento pasa directamente a FIL-D01.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-13-FIL-S02-happy-01</td>
+<td>P-13</td>
+<td>FIL-S02</td>
+<td>happy</td>
+<td>Integración</td>
+<td>Sistema (servicio OCR)</td>
+<td><code>CAE_OCR_ENABLED=true</code>, tipo documental con <code>requiereOcr=true</code>, documento en FIL-S02.</td>
+<td>Verificar que la transición FIL-05c (FIL-S02 → FIL-S03) se ejecuta cuando el servicio OCR valida el documento correctamente. El documento debe quedar en estado FIL-S03 tras el proceso.</td>
+</tr>
+<tr>
+<td>T-P-13-FIL-S03-happy-01</td>
+<td>P-13</td>
+<td>FIL-S03</td>
+<td>happy</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Documento en FIL-S03 tras validación OCR satisfactoria.</td>
+<td>Verificar que el documento en FIL-S03 está disponible para la cola de revisión de FIL-G03 (Técnico PRL / Admin CAE). El endpoint OUT-O14 debe aceptar la solicitud sin devolver HTTP 409.</td>
+</tr>
+<tr>
+<td>T-P-13-FIL-D03-happy-01</td>
+<td>P-13</td>
+<td>FIL-D03</td>
+<td>happy</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Documento transicionado a FIL-S03 correctamente.</td>
+<td>Verificar que el evento de validación OCR satisfactoria queda registrado en FIL-D03 (auditoría) con los metadatos correctos (id documento, tipo evento, timestamp, resultado OCR).</td>
+</tr>
+<tr>
+<td>T-P-13-FIL-S02-ocr_fail-01</td>
+<td>P-13</td>
+<td>FIL-S02</td>
+<td>:ocr_fail</td>
+<td>Integración</td>
+<td>Sistema (servicio OCR)</td>
+<td><code>CAE_OCR_ENABLED=true</code>, tipo documental con <code>requiereOcr=true</code>, documento en FIL-S02. Servicio OCR configurado para devolver fallo.</td>
+<td>Verificar que cuando el servicio OCR rechaza el documento, la transición FIL-S02 → FIL-S05 se ejecuta vía FIL-G02. El documento debe quedar en estado FIL-S05 (rechazado) sin intervención humana.</td>
+</tr>
+<tr>
+<td>T-P-13-FIL-S02-ocr_fail-02</td>
+<td>P-13</td>
+<td>FIL-S02</td>
+<td>:ocr_fail</td>
+<td>Integración</td>
+<td>Sistema</td>
+<td>Documento en FIL-S05 tras fallo OCR.</td>
+<td>Verificar que el evento de fallo OCR queda registrado en FIL-D03 con resultado negativo y que el documento en FIL-S05 no es accesible para aprobación (OUT-O14 debe rechazarlo).</td>
+</tr>
+<tr>
+<td>T-P-13-FIL-S02-ocr_block-01</td>
+<td>P-13</td>
+<td>FIL-S02</td>
+<td>:ocr_block</td>
+<td>API</td>
+<td>Técnico PRL</td>
+<td>Documento en estado FIL-S02 (OCR en proceso, aún no completado).</td>
+<td>Verificar que una llamada a OUT-O14 (revisión/aprobación) mientras el documento está en FIL-S02 devuelve HTTP 409 Conflict. El estado del documento no debe cambiar tras la llamada.</td>
+</tr>
+<tr>
+<td>T-P-13-FIL-S02-ocr_block-02</td>
+<td>P-13</td>
+<td>FIL-S02</td>
+<td>:ocr_block</td>
+<td>API</td>
+<td>Admin CAE</td>
+<td>Documento en estado FIL-S02 (OCR en proceso, aún no completado).</td>
+<td>Verificar que un Admin CAE tampoco puede aprobar/rechazar un documento en FIL-S02. La respuesta HTTP 409 debe incluir un mensaje de error descriptivo indicando que el documento está pendiente de validación OCR.</td>
+</tr>
+<tr>
+<td>T-P-13-FIL-G04-ocr_off-01</td>
+<td>P-13</td>
+<td>FIL-G04</td>
+<td>:ocr_off</td>
+<td>Integración</td>
+<td>Sistema (BFF / Core API)</td>
+<td><code>CAE_OCR_ENABLED=false</code> en la configuración del servicio. Tipo documental con <code>requiereOcr=true</code>.</td>
+<td>Verificar que cuando <code>CAE_OCR_ENABLED=false</code>, FIL-G04 toma la rama FIL-05a y el documento pasa directamente a FIL-D01 sin transitar por FIL-S02. No se debe crear ningún registro de evento OCR en FIL-D03.</td>
+</tr>
+<tr>
+<td>T-P-13-FIL-G04-no_ocr_type-01</td>
+<td>P-13</td>
+<td>FIL-G04</td>
+<td>:no_ocr_type</td>
+<td>Integración</td>
+<td>Sistema (BFF / Core API)</td>
+<td><code>CAE_OCR_ENABLED=true</code>. Tipo documental con <code>requiereOcr=false</code> (CAT-D05 sin flag OCR).</td>
+<td>Verificar que cuando el tipo documental no requiere OCR (<code>requiereOcr=false</code>), FIL-G04 toma la rama FIL-05a y el documento pasa directamente a FIL-D01 sin transitar por FIL-S02. No se debe crear ningún registro de evento OCR.</td>
+</tr>
+</tbody>
+</table>
+<hr class="source-break">
+<p class="source-label">P-14-consulta-matriz-normativa-cat-d04.md</p>
+<h2 id="p-14-consulta-de-matriz-normativa-cat-d04">P-14 · Consulta de matriz normativa CAT-D04<a class="headerlink" href="#p-14-consulta-de-matriz-normativa-cat-d04" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>P-14</td>
+</tr>
+<tr>
+<td>Actor principal</td>
+<td>Admin CAE / Técnico PRL</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Usuario solicita la matriz normativa RD 1627/1997 vía GET /tipos-documento/matriz</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Usuario autenticado con rol <code>cae-admin</code> o <code>cae-equipo-prl</code>; catálogo CAT-D04 inicializado</td>
+</tr>
+<tr>
+<td>Postcondición</td>
+<td>Se devuelve la matriz de flags OB/OP/NA (48 tipos × 7 sujetos × escenario solicitado)</td>
+</tr>
+<tr>
+<td>APIs usadas</td>
+<td>OUT-O17</td>
+</tr>
+<tr>
+<td>Capacidades</td>
+<td>CAP-14 (consulta matriz normativa), CAP-02 (consulta catálogo tipos documentales)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="tabla-de-pasos-happy-path">Tabla de pasos (happy path)<a class="headerlink" href="#tabla-de-pasos-happy-path" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nodo</th>
+<th>Arista</th>
+<th>Acción</th>
+<th>Actor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACT-A01</td>
+<td>ACT-02</td>
+<td>Admin CAE o Técnico PRL invoca GET /tipos-documento/matriz (sin filtros o con filtros opcionales)</td>
+<td>Admin CAE / PRL</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CAT-D01</td>
+<td>CAT-04</td>
+<td>El sistema localiza el catálogo maestro de tipos documentales CAT-D01</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CAT-D04</td>
+<td>CAT-05</td>
+<td>El sistema carga el paquete normativo CAT-D04 (RD 1627/1997): flags OB/OP/NA por tipo × sujeto × escenario</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CAT-D04</td>
+<td>CAT-05</td>
+<td>El sistema enriquece cada entrada con metadatos CAT-D05 (plazoInicio, plazoPresentacion, quienAprueba, renovacionNormativaDias, requiereOcr, bloqueanteAnteInicio)</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OUT-O17</td>
+<td>—</td>
+<td>OUT-O17 devuelve la matriz completa (o filtrada) en formato JSON con escenarioCae, sujeto, tipos[]</td>
+<td>Sistema</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="flujos-alternativos">Flujos alternativos<a class="headerlink" href="#flujos-alternativos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Siguiente</th>
+<th>Vista</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>OUT-O17</td>
+<td>:filter_scenario</td>
+<td>OUT-O17</td>
+<td>Matriz filtrada por escenario</td>
+<td>El usuario pasa <code>?escenarioCae=SC-P01</code>; el sistema filtra CAT-D04 al escenario construcción con proyecto y devuelve solo los tipos aplicables</td>
+</tr>
+<tr>
+<td>1</td>
+<td>OUT-O17</td>
+<td>:filter_subject</td>
+<td>OUT-O17</td>
+<td>Matriz filtrada por sujeto</td>
+<td>El usuario pasa <code>?sujeto=trabajadorAutonomo</code>; el sistema filtra CAT-D04 al sujeto indicado y devuelve solo los tipos de ese sujeto</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OUT-O17</td>
+<td>:empty_result</td>
+<td>OUT-O17</td>
+<td>Lista vacía (200 OK)</td>
+<td>La combinación escenario/sujeto no tiene tipos documentales aplicables; se devuelve <code>tipos: []</code> con HTTP 200, no 404</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CAT-D04</td>
+<td>:update</td>
+<td>CAT-D01</td>
+<td>Catálogo actualizado</td>
+<td>Admin CAE actualiza el catálogo (ACT-05 → CAT-D01 → CAT-D04); el sistema invalida la caché de CAT-D04 y CAT-D05 antes de la próxima consulta</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proceso</th>
+<th>Nodo</th>
+<th>Flujo</th>
+<th>Tipo</th>
+<th>Actor</th>
+<th>Precondición</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-P-14-OUT-O17-happy-01</td>
+<td>P-14</td>
+<td>OUT-O17</td>
+<td>happy path</td>
+<td>Integración</td>
+<td>Admin CAE</td>
+<td>Catálogo CAT-D04 inicializado con 48 tipos × 7 sujetos × SC-P01/SC-P02</td>
+<td>GET /tipos-documento/matriz sin filtros devuelve HTTP 200 con array de 48 × 7 entradas con flag OB/OP/NA y metadatos CAT-D05</td>
+</tr>
+<tr>
+<td>T-P-14-OUT-O17-filter_scenario-01</td>
+<td>P-14</td>
+<td>OUT-O17</td>
+<td>:filter_scenario</td>
+<td>Integración</td>
+<td>Técnico PRL</td>
+<td>Catálogo CAT-D04 inicializado; escenario SC-P01 tiene tipos definidos</td>
+<td>GET /tipos-documento/matriz?escenarioCae=SC-P01 devuelve HTTP 200 solo con tipos del escenario SC-P01</td>
+</tr>
+<tr>
+<td>T-P-14-OUT-O17-filter_subject-01</td>
+<td>P-14</td>
+<td>OUT-O17</td>
+<td>:filter_subject</td>
+<td>Integración</td>
+<td>Técnico PRL</td>
+<td>Catálogo CAT-D04 inicializado; sujeto trabajadorAutonomo tiene tipos definidos</td>
+<td>GET /tipos-documento/matriz?sujeto=trabajadorAutonomo devuelve HTTP 200 solo con tipos aplicables al sujeto indicado</td>
+</tr>
+<tr>
+<td>T-P-14-OUT-O17-empty_result-01</td>
+<td>P-14</td>
+<td>OUT-O17</td>
+<td>:empty_result</td>
+<td>Integración</td>
+<td>Admin CAE</td>
+<td>Combinación escenario SC-P07 + sujeto empresa no tiene tipos documentales</td>
+<td>GET /tipos-documento/matriz?escenarioCae=SC-P07&amp;sujeto=empresa devuelve HTTP 200 con <code>tipos: []</code> (no 404)</td>
+</tr>
+<tr>
+<td>T-P-14-CAT-D04-update-01</td>
+<td>P-14</td>
+<td>CAT-D04</td>
+<td>:update</td>
+<td>Integración</td>
+<td>Admin CAE</td>
+<td>Catálogo CAT-D04 en caché; Admin ejecuta ACT-05 para actualizar CAT-D01</td>
+<td>Tras actualización de CAT-D01 vía ACT-05, la siguiente consulta OUT-O17 refleja los nuevos datos (caché invalidada)</td>
+</tr>
+<tr>
+<td>T-P-14-OUT-O17-happy-02</td>
+<td>P-14</td>
+<td>OUT-O17</td>
+<td>happy path</td>
+<td>Contrato</td>
+<td>Admin CAE</td>
+<td>Catálogo inicializado</td>
+<td>La respuesta JSON incluye los campos <code>escenarioCae</code>, <code>sujeto</code> y array <code>tipos[]</code> con <code>id</code>, <code>nombre</code>, <code>flag</code>, <code>plazoInicio</code>, <code>requiereOcr</code>, <code>bloqueanteAnteInicio</code></td>
+</tr>
+<tr>
+<td>T-P-14-OUT-O17-filter_scenario-02</td>
+<td>P-14</td>
+<td>OUT-O17</td>
+<td>:filter_scenario</td>
+<td>E2E</td>
+<td>Técnico PRL</td>
+<td>Usuario autenticado con rol <code>cae-equipo-prl</code></td>
+<td>Técnico PRL con rol <code>cae-equipo-prl</code> puede consultar la matriz filtrada por escenario SC-P02 sin error 403</td>
+</tr>
+<tr>
+<td>T-P-14-OUT-O17-filter_subject-02</td>
+<td>P-14</td>
+<td>OUT-O17</td>
+<td>:filter_subject</td>
+<td>Seguridad</td>
+<td>—</td>
+<td>Usuario no autenticado</td>
+<td>GET /tipos-documento/matriz sin token devuelve HTTP 401</td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

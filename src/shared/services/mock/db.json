@@ -1,0 +1,288 @@
+{
+  "proveedores": [
+    {
+      "id": 1,
+      "razonSocial": "Construcciones García S.L.",
+      "cif": "B12345678",
+      "email": "garcia@construcc.es",
+      "fechaAlta": "2024-01-15",
+      "estadoPortal": "Activo",
+      "nivelRiesgo": "A",
+      "nivelRiesgoDescripcion": "Riesgo Alto",
+      "situacionCae": "CUMPLE",
+      "puedeFacturar": true,
+      "bloqueoFacturacion": false,
+      "documentosPendientes": 0,
+      "aplicaCae": "Y",
+      "cumplimiento": { "faltantes": 0, "pendientes": 0, "caducados": 0, "rechazados": 0 }
+    },
+    {
+      "id": 2,
+      "razonSocial": "Mantenimientos Pérez S.A.",
+      "cif": "A87654321",
+      "email": "perez@mant.es",
+      "fechaAlta": "2024-03-20",
+      "estadoPortal": "Activo",
+      "nivelRiesgo": "B",
+      "nivelRiesgoDescripcion": "Riesgo Medio-Alto",
+      "situacionCae": "NO_CUMPLE",
+      "puedeFacturar": false,
+      "bloqueoFacturacion": true,
+      "documentosPendientes": 3,
+      "aplicaCae": "Y",
+      "cumplimiento": { "faltantes": 2, "pendientes": 1, "caducados": 1, "rechazados": 0 }
+    },
+    {
+      "id": 3,
+      "razonSocial": "Servicios Técnicos Ruiz S.L.",
+      "cif": "B99887766",
+      "email": "ruiz@servtec.es",
+      "fechaAlta": "2024-05-10",
+      "estadoPortal": "Activo",
+      "nivelRiesgo": "C",
+      "nivelRiesgoDescripcion": "Riesgo Medio",
+      "situacionCae": "NO_CUMPLE",
+      "puedeFacturar": false,
+      "bloqueoFacturacion": false,
+      "documentosPendientes": 1,
+      "aplicaCae": "Y",
+      "cumplimiento": { "faltantes": 1, "pendientes": 0, "caducados": 0, "rechazados": 1 }
+    },
+    {
+      "id": 4,
+      "razonSocial": "Instalaciones Modernas S.L.",
+      "cif": "B11223344",
+      "email": "inst@modernas.es",
+      "fechaAlta": "2024-07-01",
+      "estadoPortal": "Activo",
+      "nivelRiesgo": "D",
+      "nivelRiesgoDescripcion": "Riesgo Bajo",
+      "situacionCae": "CUMPLE",
+      "puedeFacturar": true,
+      "bloqueoFacturacion": false,
+      "documentosPendientes": 0,
+      "aplicaCae": "Y",
+      "cumplimiento": { "faltantes": 0, "pendientes": 0, "caducados": 0, "rechazados": 0 }
+    },
+    {
+      "id": 5,
+      "razonSocial": "Electricidad Torres S.L.",
+      "cif": "B55667788",
+      "email": "torres@elec.es",
+      "fechaAlta": "2024-09-01",
+      "estadoPortal": "Pre Homologar",
+      "nivelRiesgo": "B",
+      "nivelRiesgoDescripcion": "Riesgo Medio-Alto",
+      "situacionCae": "PENDIENTE",
+      "puedeFacturar": false,
+      "bloqueoFacturacion": false,
+      "documentosPendientes": 5,
+      "aplicaCae": "Y",
+      "cumplimiento": { "faltantes": 3, "pendientes": 2, "caducados": 0, "rechazados": 0 }
+    }
+  ],
+  "contratos": [
+    { "id": 1, "proveedorId": 1, "numero": "CTR-2024-001", "descripcion": "Obra civil zona norte" },
+    { "id": 2, "proveedorId": 1, "numero": "CTR-2024-002", "descripcion": "Mantenimiento oficinas" },
+    { "id": 3, "proveedorId": 2, "numero": "CTR-2024-003", "descripcion": "Limpieza industrial" },
+    { "id": 4, "proveedorId": 2, "numero": "CTR-2024-004", "descripcion": "Seguridad perimetral" },
+    { "id": 5, "proveedorId": 3, "numero": "CTR-2024-005", "descripcion": "IT y telecomunicaciones" }
+  ],
+  "trabajadores": [
+    { "id": 1, "proveedorId": 1, "idContrato": 1, "nombre": "Antonio López García", "dni": "12345678A", "puesto": "Operario" },
+    { "id": 2, "proveedorId": 1, "idContrato": 1, "nombre": "Carmen Martínez Ruiz", "dni": "87654321B", "puesto": "Encargada" },
+    { "id": 3, "proveedorId": 1, "idContrato": 2, "nombre": "Pedro Sánchez Vega", "dni": "11223344C", "puesto": "Técnico" },
+    { "id": 4, "proveedorId": 2, "idContrato": 3, "nombre": "Elena Fernández Torres", "dni": "44332211D", "puesto": "Operaria" },
+    { "id": 5, "proveedorId": 2, "idContrato": 3, "nombre": "Miguel Rodríguez Blanco", "dni": "55667788E", "puesto": "Operario" },
+    { "id": 6, "proveedorId": 2, "idContrato": 4, "nombre": "Lucía González Prieto", "dni": "99887766F", "puesto": "Supervisora" },
+    { "id": 7, "proveedorId": 3, "idContrato": 5, "nombre": "Javier Moreno Castillo", "dni": "66778899G", "puesto": "Técnico IT" },
+    { "id": 8, "proveedorId": 3, "idContrato": 5, "nombre": "Sara Díaz Montero", "dni": "33445566H", "puesto": "Analista" },
+    { "id": 9, "proveedorId": 4, "idContrato": null, "nombre": "Roberto Jiménez Vera", "dni": "77889900I", "puesto": "Instalador" },
+    { "id": 10, "proveedorId": 4, "idContrato": null, "nombre": "Ana Reyes Castro", "dni": "22334455J", "puesto": "Electricista" },
+    { "id": 11, "proveedorId": 5, "idContrato": null, "nombre": "Felipe Vargas Nieto", "dni": "88990011K", "puesto": "Técnico" },
+    { "id": 12, "proveedorId": 5, "idContrato": null, "nombre": "Isabel Ortega Lara", "dni": "11001122L", "puesto": "Ayudante" }
+  ],
+  "trabajadoresAutonomos": [
+    { "id": 1, "proveedorId": 1, "nombre": "Juan Autónomo Pérez", "nif": "A1234567Z", "especialidad": "Fontanería" },
+    { "id": 2, "proveedorId": 2, "nombre": "Rosa Autónoma García", "nif": "B9876543Y", "especialidad": "Pintura" },
+    { "id": 3, "proveedorId": 3, "nombre": "Manuel Autónomo Ruiz", "nif": "C5678901X", "especialidad": "Electricidad" }
+  ],
+  "vehiculos": [
+    { "id": 1, "proveedorId": 1, "matricula": "1234-ABC", "modelo": "Ford Transit", "tipo": "Furgoneta" },
+    { "id": 2, "proveedorId": 2, "matricula": "5678-DEF", "modelo": "Mercedes Sprinter", "tipo": "Furgoneta grande" },
+    { "id": 3, "proveedorId": 3, "matricula": "9012-GHI", "modelo": "Renault Kangoo", "tipo": "Furgoneta" },
+    { "id": 4, "proveedorId": 4, "matricula": "3456-JKL", "modelo": "Iveco Daily", "tipo": "Camión ligero" }
+  ],
+  "centrosTrabajo": [
+    { "id": 1, "proveedorId": 1, "nombre": "Centro Norte", "direccion": "Av. del Norte 45, Madrid" },
+    { "id": 2, "proveedorId": 2, "nombre": "Instalación Sur", "direccion": "C/ Sur 12, Sevilla" }
+  ],
+  "eventosCoordinacion": [
+    { "id": 1, "proveedorId": 1, "titulo": "Reunión CAE trimestral Q1", "fecha": "2026-03-15" },
+    { "id": 2, "proveedorId": 2, "titulo": "Inspección anual instalaciones", "fecha": "2026-06-20" }
+  ],
+  "documentos": [
+    {
+      "id": 1, "proveedorId": 1, "tipoDocumentoId": 1, "tipoDocumento": "TC2 Cotizaciones SS",
+      "estado": "APROBADO", "fechaEmision": "2025-01-10", "fechaEntrega": "2025-01-12",
+      "fechaModificacion": "2025-01-12", "vigencia": "2026-01-12",
+      "fechaVencimiento": "2026-01-12", "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": true, "categoriaDoc": "CERTIFICADO",
+      "modoCaducidad": "MESES"
+    },
+    {
+      "id": 2, "proveedorId": 1, "tipoDocumentoId": 2, "tipoDocumento": "Póliza de Responsabilidad Civil",
+      "estado": "APROBADO", "fechaEmision": "2025-06-01", "fechaEntrega": "2025-06-03",
+      "fechaModificacion": "2025-06-03", "vigencia": "2025-07-10",
+      "fechaVencimiento": "2025-07-10", "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": true, "categoriaDoc": "CERTIFICADO",
+      "modoCaducidad": "FECHA_FIJA"
+    },
+    {
+      "id": 3, "proveedorId": 1, "tipoDocumentoId": 3, "tipoDocumento": "DNI/NIE Trabajador",
+      "estado": "APROBADO", "fechaEmision": "2024-03-01", "fechaEntrega": "2024-03-05",
+      "fechaModificacion": "2024-03-05", "vigencia": "2034-03-01",
+      "fechaVencimiento": "2034-03-01", "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": false, "idTrabajador": 1,
+      "trabajadorNombre": "Antonio López García", "categoriaDoc": "TRABAJADOR",
+      "modoCaducidad": "MESES"
+    },
+    {
+      "id": 4, "proveedorId": 2, "tipoDocumentoId": 1, "tipoDocumento": "TC2 Cotizaciones SS",
+      "estado": "CARGADO", "fechaEmision": "2026-06-01", "fechaEntrega": "2026-06-10",
+      "fechaModificacion": "2026-06-10", "vigencia": null,
+      "fechaVencimiento": null, "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": true, "categoriaDoc": "CERTIFICADO",
+      "modoCaducidad": "MESES"
+    },
+    {
+      "id": 5, "proveedorId": 2, "tipoDocumentoId": 2, "tipoDocumento": "Póliza de Responsabilidad Civil",
+      "estado": "RECHAZADO", "fechaEmision": "2025-03-01", "fechaEntrega": "2025-03-05",
+      "fechaModificacion": "2025-03-08", "vigencia": null,
+      "fechaVencimiento": null, "motivoRechazo": "La póliza no cubre los trabajos contratados. Importe insuficiente.",
+      "tieneBlob": true, "obligatorio": true, "bloqueante": true, "categoriaDoc": "CERTIFICADO",
+      "modoCaducidad": "FECHA_FIJA"
+    },
+    {
+      "id": 6, "proveedorId": 2, "tipoDocumentoId": 4, "tipoDocumento": "Certificado Formación PRL",
+      "estado": "VENCIDO", "fechaEmision": "2024-01-01", "fechaEntrega": "2024-01-10",
+      "fechaModificacion": "2025-01-01", "vigencia": "2025-01-01",
+      "fechaVencimiento": "2025-01-01", "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": false, "idTrabajador": 4,
+      "trabajadorNombre": "Elena Fernández Torres", "categoriaDoc": "TRABAJADOR",
+      "modoCaducidad": "MESES"
+    },
+    {
+      "id": 7, "proveedorId": 3, "tipoDocumentoId": 5, "tipoDocumento": "Permiso de Circulación",
+      "estado": "APROBADO", "fechaEmision": "2023-05-15", "fechaEntrega": "2023-05-20",
+      "fechaModificacion": "2023-05-20", "vigencia": "2028-05-15",
+      "fechaVencimiento": "2028-05-15", "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": false, "idVehiculo": 3,
+      "vehiculoMatricula": "9012-GHI", "categoriaDoc": "VEHICULO",
+      "modoCaducidad": "FECHA_FIJA"
+    },
+    {
+      "id": 8, "proveedorId": 1, "tipoDocumentoId": 6, "tipoDocumento": "Plan de Prevención",
+      "estado": "ELIMINADO", "fechaEmision": "2023-01-01", "fechaEntrega": "2023-01-05",
+      "fechaModificacion": "2025-12-01", "vigencia": null,
+      "fechaVencimiento": null, "motivoRechazo": null, "tieneBlob": false,
+      "obligatorio": false, "bloqueante": false, "categoriaDoc": "CERTIFICADO",
+      "modoCaducidad": "NO_CADUCA"
+    },
+    {
+      "id": 9, "proveedorId": 3, "tipoDocumentoId": 1, "tipoDocumento": "TC2 Cotizaciones SS",
+      "estado": "RECHAZADO", "fechaEmision": "2026-04-01", "fechaEntrega": "2026-04-08",
+      "fechaModificacion": "2026-04-10", "vigencia": null,
+      "fechaVencimiento": null, "motivoRechazo": "Documento ilegible. Por favor suba un archivo con mejor resolución.",
+      "tieneBlob": true, "obligatorio": true, "bloqueante": true, "categoriaDoc": "CERTIFICADO",
+      "modoCaducidad": "MESES"
+    },
+    {
+      "id": 10, "proveedorId": 4, "tipoDocumentoId": 2, "tipoDocumento": "Póliza de Responsabilidad Civil",
+      "estado": "APROBADO", "fechaEmision": "2025-11-01", "fechaEntrega": "2025-11-03",
+      "fechaModificacion": "2025-11-03", "vigencia": "2026-11-01",
+      "fechaVencimiento": "2026-11-01", "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": true, "categoriaDoc": "CERTIFICADO",
+      "modoCaducidad": "FECHA_FIJA"
+    },
+    {
+      "id": 11, "proveedorId": 1, "tipoDocumentoId": 2, "tipoDocumento": "Póliza de Responsabilidad Civil",
+      "estado": "APROBADO", "fechaEmision": "2025-07-15", "fechaEntrega": "2025-07-16",
+      "fechaModificacion": "2025-07-16", "vigencia": "2025-08-10",
+      "fechaVencimiento": "2025-08-10", "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": true, "categoriaDoc": "CERTIFICADO",
+      "modoCaducidad": "FECHA_FIJA"
+    },
+    {
+      "id": 12, "proveedorId": 5, "tipoDocumentoId": 3, "tipoDocumento": "DNI/NIE Trabajador",
+      "estado": "CARGADO", "fechaEmision": "2026-06-20", "fechaEntrega": "2026-06-21",
+      "fechaModificacion": "2026-06-21", "vigencia": null,
+      "fechaVencimiento": null, "motivoRechazo": null, "tieneBlob": true,
+      "obligatorio": true, "bloqueante": false, "idTrabajador": 11,
+      "trabajadorNombre": "Felipe Vargas Nieto", "categoriaDoc": "TRABAJADOR",
+      "modoCaducidad": "MESES"
+    }
+  ],
+  "tiposDocumento": [
+    { "id": 1, "nombre": "TC2 Cotizaciones SS", "descripcion": "Boletín de cotización a la Seguridad Social", "modoCaducidad": "MESES", "mesesVigencia": 1, "obligatorio": true, "nombreCategoria": "Proveedor" },
+    { "id": 2, "nombre": "Póliza de Responsabilidad Civil", "descripcion": "Seguro RC que cubre actividades contratadas", "modoCaducidad": "FECHA_FIJA", "mesesVigencia": null, "obligatorio": true, "nombreCategoria": "Proveedor" },
+    { "id": 3, "nombre": "DNI/NIE Trabajador", "descripcion": "Documento de identidad del trabajador", "modoCaducidad": "MESES", "mesesVigencia": 120, "obligatorio": true, "nombreCategoria": "Trabajador" },
+    { "id": 4, "nombre": "Certificado Formación PRL", "descripcion": "Acreditación de formación en prevención de riesgos laborales", "modoCaducidad": "MESES", "mesesVigencia": 12, "obligatorio": true, "nombreCategoria": "Trabajador" },
+    { "id": 5, "nombre": "Permiso de Circulación", "descripcion": "Permiso de circulación del vehículo", "modoCaducidad": "FECHA_FIJA", "mesesVigencia": null, "obligatorio": true, "nombreCategoria": "Vehículo" },
+    { "id": 6, "nombre": "Plan de Prevención", "descripcion": "Plan de prevención de riesgos laborales", "modoCaducidad": "NO_CADUCA", "mesesVigencia": null, "obligatorio": false, "nombreCategoria": "Proveedor" },
+    { "id": 7, "nombre": "Ficha de Aptitud Médica", "descripcion": "Reconocimiento médico del trabajador", "modoCaducidad": "MESES", "mesesVigencia": 12, "obligatorio": true, "nombreCategoria": "Trabajador" },
+    { "id": 8, "nombre": "ITV Vehículo", "descripcion": "Inspección técnica del vehículo", "modoCaducidad": "MESES", "mesesVigencia": 24, "obligatorio": true, "nombreCategoria": "Vehículo" },
+    { "id": 9, "nombre": "Seguro del Vehículo", "descripcion": "Póliza de seguro del vehículo", "modoCaducidad": "FECHA_FIJA", "mesesVigencia": null, "obligatorio": true, "nombreCategoria": "Vehículo" },
+    { "id": 10, "nombre": "Carné de Conducir", "descripcion": "Permiso de conducción habilitante", "modoCaducidad": "MESES", "mesesVigencia": 120, "obligatorio": true, "nombreCategoria": "Trabajador" },
+    { "id": 11, "nombre": "Certificado Autónomo SS", "descripcion": "Certificado de estar al corriente con SS como autónomo", "modoCaducidad": "MESES", "mesesVigencia": 3, "obligatorio": true, "nombreCategoria": "Autónomo" },
+    { "id": 12, "nombre": "Seguro Autónomo RC", "descripcion": "Responsabilidad civil específica del autónomo", "modoCaducidad": "FECHA_FIJA", "mesesVigencia": null, "obligatorio": true, "nombreCategoria": "Autónomo" }
+  ],
+  "alertas": [
+    { "id": "a1", "severidad": "CRITICA", "tipo": "DOCUMENTO_CADUCADO", "proveedorId": 2, "proveedorNombre": "Mantenimientos Pérez S.A.", "documentoId": 6, "documentoNombre": "Certificado Formación PRL", "fechaReferencia": "2025-01-01", "mensaje": "Certificado de formación PRL de Elena Fernández Torres caducado hace más de 6 meses", "categoriaDoc": "TRABAJADOR" },
+    { "id": "a2", "severidad": "CRITICA", "tipo": "DOCUMENTO_CADUCADO", "proveedorId": 1, "proveedorNombre": "Construcciones García S.L.", "documentoId": 2, "documentoNombre": "Póliza de Responsabilidad Civil", "fechaReferencia": "2025-07-10", "mensaje": "Póliza de responsabilidad civil vencida el 10/07/2025", "categoriaDoc": "CERTIFICADO" },
+    { "id": "a3", "severidad": "ALTA", "tipo": "DOCUMENTO_RECHAZADO", "proveedorId": 2, "proveedorNombre": "Mantenimientos Pérez S.A.", "documentoId": 5, "documentoNombre": "Póliza de Responsabilidad Civil", "fechaReferencia": "2025-03-08", "mensaje": "Póliza RC rechazada: importe insuficiente para actividades contratadas", "categoriaDoc": "CERTIFICADO" },
+    { "id": "a4", "severidad": "ALTA", "tipo": "DOCUMENTO_RECHAZADO", "proveedorId": 3, "proveedorNombre": "Servicios Técnicos Ruiz S.L.", "documentoId": 9, "documentoNombre": "TC2 Cotizaciones SS", "fechaReferencia": "2026-04-10", "mensaje": "TC2 rechazado por baja resolución del archivo", "categoriaDoc": "CERTIFICADO" },
+    { "id": "a5", "severidad": "ALTA", "tipo": "DOCUMENTO_POR_CADUCAR", "proveedorId": 1, "proveedorNombre": "Construcciones García S.L.", "documentoId": 11, "documentoNombre": "Póliza de Responsabilidad Civil", "fechaReferencia": "2025-08-10", "mensaje": "Póliza RC vence el 10/08/2025 — quedan menos de 30 días", "categoriaDoc": "CERTIFICADO" },
+    { "id": "a6", "severidad": "MEDIA", "tipo": "DOCUMENTO_POR_CADUCAR", "proveedorId": 2, "proveedorNombre": "Mantenimientos Pérez S.A.", "documentoId": 4, "documentoNombre": "TC2 Cotizaciones SS", "fechaReferencia": "2026-07-15", "mensaje": "TC2 pendiente de aprobación con posible vencimiento próximo", "categoriaDoc": "CERTIFICADO" },
+    { "id": "a7", "severidad": "MEDIA", "tipo": "DOCUMENTO_PENDIENTE", "proveedorId": 5, "proveedorNombre": "Electricidad Torres S.L.", "documentoId": 12, "documentoNombre": "DNI/NIE Trabajador", "fechaReferencia": "2026-06-21", "mensaje": "DNI de Felipe Vargas Nieto pendiente de revisión", "categoriaDoc": "TRABAJADOR" },
+    { "id": "a8", "severidad": "ALTA", "tipo": "DOCUMENTO_PENDIENTE", "proveedorId": 5, "proveedorNombre": "Electricidad Torres S.L.", "documentoId": null, "documentoNombre": "Póliza de Responsabilidad Civil", "fechaReferencia": "2026-06-26", "mensaje": "Póliza RC requerida para activar CAE. Sin documento aún.", "categoriaDoc": "CERTIFICADO" },
+    { "id": "a9", "severidad": "MEDIA", "tipo": "DOCUMENTO_PENDIENTE", "proveedorId": 5, "proveedorNombre": "Electricidad Torres S.L.", "documentoId": null, "documentoNombre": "TC2 Cotizaciones SS", "fechaReferencia": "2026-06-26", "mensaje": "TC2 no entregado. Proveedor en proceso de homologación.", "categoriaDoc": "CERTIFICADO" },
+    { "id": "a10", "severidad": "CRITICA", "tipo": "DOCUMENTO_CADUCADO", "proveedorId": 2, "proveedorNombre": "Mantenimientos Pérez S.A.", "documentoId": 6, "documentoNombre": "Ficha Aptitud Médica - Lucía González", "fechaReferencia": "2025-12-15", "mensaje": "Reconocimiento médico de Lucía González Prieto caducado", "categoriaDoc": "TRABAJADOR" }
+  ],
+  "nivelesRiesgo": [
+    { "codigo": "A", "nombre": "Riesgo Alto", "descripcion": "Actividades de construcción, excavaciones, trabajos en altura, manejo de explosivos" },
+    { "codigo": "B", "nombre": "Riesgo Medio-Alto", "descripcion": "Mantenimiento industrial, trabajos eléctricos, soldadura, vehículos pesados" },
+    { "codigo": "C", "nombre": "Riesgo Medio", "descripcion": "Servicios técnicos especializados, instalaciones, logística" },
+    { "codigo": "D", "nombre": "Riesgo Bajo", "descripcion": "Servicios de oficina, limpieza, jardinería, actividades administrativas" }
+  ],
+  "usuarios": [
+    { "id": "u1", "nombre": "María López", "email": "maria@ontime.es", "rol": "cae-equipo-prl" },
+    { "id": "u2", "nombre": "Carlos Ruiz", "email": "carlos@ontime.es", "rol": "cae-admin" }
+  ],
+  "matrizNormativa": [
+    { "tipoDocumentoId": 1, "nivelRiesgo": "A", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 1, "nivelRiesgo": "B", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 1, "nivelRiesgo": "C", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 1, "nivelRiesgo": "D", "sujetoTipo": "proveedor", "requerimiento": "OP" },
+    { "tipoDocumentoId": 2, "nivelRiesgo": "A", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 2, "nivelRiesgo": "B", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 2, "nivelRiesgo": "C", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 2, "nivelRiesgo": "D", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 3, "nivelRiesgo": "A", "sujetoTipo": "trabajador", "requerimiento": "OB" },
+    { "tipoDocumentoId": 3, "nivelRiesgo": "B", "sujetoTipo": "trabajador", "requerimiento": "OB" },
+    { "tipoDocumentoId": 3, "nivelRiesgo": "C", "sujetoTipo": "trabajador", "requerimiento": "OB" },
+    { "tipoDocumentoId": 3, "nivelRiesgo": "D", "sujetoTipo": "trabajador", "requerimiento": "OB" },
+    { "tipoDocumentoId": 4, "nivelRiesgo": "A", "sujetoTipo": "trabajador", "requerimiento": "OB" },
+    { "tipoDocumentoId": 4, "nivelRiesgo": "B", "sujetoTipo": "trabajador", "requerimiento": "OB" },
+    { "tipoDocumentoId": 4, "nivelRiesgo": "C", "sujetoTipo": "trabajador", "requerimiento": "OP" },
+    { "tipoDocumentoId": 4, "nivelRiesgo": "D", "sujetoTipo": "trabajador", "requerimiento": "NA" },
+    { "tipoDocumentoId": 5, "nivelRiesgo": "A", "sujetoTipo": "vehiculo", "requerimiento": "OB" },
+    { "tipoDocumentoId": 5, "nivelRiesgo": "B", "sujetoTipo": "vehiculo", "requerimiento": "OB" },
+    { "tipoDocumentoId": 5, "nivelRiesgo": "C", "sujetoTipo": "vehiculo", "requerimiento": "OB" },
+    { "tipoDocumentoId": 5, "nivelRiesgo": "D", "sujetoTipo": "vehiculo", "requerimiento": "OP" },
+    { "tipoDocumentoId": 6, "nivelRiesgo": "A", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 6, "nivelRiesgo": "B", "sujetoTipo": "proveedor", "requerimiento": "OB" },
+    { "tipoDocumentoId": 6, "nivelRiesgo": "C", "sujetoTipo": "proveedor", "requerimiento": "OP" },
+    { "tipoDocumentoId": 6, "nivelRiesgo": "D", "sujetoTipo": "proveedor", "requerimiento": "NA" }
+  ]
+}

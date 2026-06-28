@@ -1,0 +1,28 @@
+# Dependencias y build — la imagen Docker hace su propio npm ci + npm run build
+node_modules/
+dist/
+.npm/
+
+# Secretos locales
+.env.local
+.env.*.local
+
+# Playwright y tests
+playwright-report/
+test-results/
+e2e/
+.playwright-mcp/
+
+# VCS y herramientas de desarrollo
+.git/
+.gitignore
+
+# IDE y OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
