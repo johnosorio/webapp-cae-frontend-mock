@@ -12,7 +12,9 @@ interface SubItem {
 interface DashboardKpiCardProps {
   label: string;
   value: string | number;
+  subtitle?: string;
   icon?: LucideIcon;
+  iconBadge?: boolean;
   variant?: 'default' | 'warning' | 'destructive' | 'success';
   subItems?: SubItem[];
   trend?: { delta: number; label: string };
@@ -37,7 +39,9 @@ const iconCls: Record<string, string> = {
 export function DashboardKpiCard({
   label,
   value,
+  subtitle,
   icon: Icon,
+  iconBadge = false,
   variant = 'default',
   subItems,
   trend,
@@ -46,17 +50,29 @@ export function DashboardKpiCard({
 }: DashboardKpiCardProps) {
   const inner = (
     <Card className={cn('border-border', to && 'hover:shadow-md transition-shadow cursor-pointer', className)}>
-      <CardContent className="p-4">
+      <CardContent className="flex min-h-[6rem] flex-col justify-between p-5">
         <div className="flex items-start justify-between gap-2">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground leading-none">
             {label}
           </p>
-          {Icon && <Icon className={cn('h-4 w-4 shrink-0', iconCls[variant])} />}
+          {Icon && (
+            iconBadge ? (
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+                <Icon className={cn('h-5 w-5', iconCls[variant])} />
+              </div>
+            ) : (
+              <Icon className={cn('h-4 w-4 shrink-0', iconCls[variant])} />
+            )
+          )}
         </div>
 
         <p className={cn('mt-2 text-3xl font-bold tabular-nums leading-none', valueCls[variant])}>
           {value}
         </p>
+
+        {subtitle && (
+          <p className="mt-1.5 text-xs text-muted-foreground">{subtitle}</p>
+        )}
 
         {trend && (
           <p className={cn('mt-1.5 text-xs', trend.delta >= 0 ? 'text-emerald-600' : 'text-destructive')}>
@@ -94,62 +110,68 @@ export function DashboardKpiCard({
 // ── Tarjeta especial para cumplimiento con anillo SVG ────────────────────────
 
 interface ComplianceKpiCardProps {
-  pct: number;
-  cumple: number;
+  label: string;
+  value: number;
   total: number;
+  variant: 'compliant' | 'warning' | 'critical';
+  trend?: { delta: number; label: string };
 }
 
-export function ComplianceKpiCard({ pct, cumple, total }: ComplianceKpiCardProps) {
-  const r = 18;
-  const c = 2 * Math.PI * r;
-  const filled = (pct / 100) * c;
-  const gap = c - filled;
+const ringColorMap: Record<string, string> = {
+  compliant: '#16a34a',
+  warning: '#f59e0b',
+  critical: '#ef4444',
+};
 
-  const ringColor =
-    pct >= 70 ? 'var(--color-primary)' : pct >= 40 ? '#f59e0b' : '#ef4444';
+const valueColorMap: Record<string, string> = {
+  compliant: 'text-emerald-600',
+  warning: 'text-amber-500',
+  critical: 'text-red-500',
+};
+
+export function ComplianceKpiCard({ label, value, total, variant, trend }: ComplianceKpiCardProps) {
+  const pct = total > 0 ? Math.round((value / total) * 100) : 0;
+  const r = 18;
+  const circumference = 2 * Math.PI * r;
+  const filled = (pct / 100) * circumference;
+  const gap = circumference - filled;
 
   return (
     <Card className="border-border">
-      <CardContent className="p-4">
-        <div className="flex items-start justify-between gap-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground leading-none">
-            Cumplimiento Global
-          </p>
-          <svg width="44" height="44" viewBox="0 0 44 44" className="shrink-0" aria-hidden>
-            {/* track */}
+      <CardContent className="flex min-h-[6rem] flex-col justify-between p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground leading-none">
+              {label}
+            </p>
+            <p className={cn('mt-2 text-3xl font-bold tabular-nums leading-none', valueColorMap[variant])}>
+              {pct}%
+            </p>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              {value} de {total} proveedores
+            </p>
+            {trend && (
+              <p className={cn('mt-1 text-xs', trend.delta >= 0 ? 'text-emerald-600' : 'text-destructive')}>
+                {trend.delta >= 0 ? '↑' : '↓'} {Math.abs(trend.delta)}% {trend.label}
+              </p>
+            )}
+          </div>
+          <svg width="60" height="60" viewBox="0 0 60 60" className="shrink-0" aria-hidden>
+            <circle cx="30" cy="30" r={r} fill="none" stroke="var(--color-border)" strokeWidth="5" />
             <circle
-              cx="22" cy="22" r={r}
+              cx="30" cy="30" r={r}
               fill="none"
-              stroke="var(--color-border)"
-              strokeWidth="4"
-            />
-            {/* fill */}
-            <circle
-              cx="22" cy="22" r={r}
-              fill="none"
-              stroke={ringColor}
-              strokeWidth="4"
+              stroke={ringColorMap[variant]}
+              strokeWidth="5"
               strokeLinecap="round"
               strokeDasharray={`${filled} ${gap}`}
-              transform="rotate(-90 22 22)"
+              transform="rotate(-90 30 30)"
             />
-            <text
-              x="22" y="26"
-              textAnchor="middle"
-              fontSize="9"
-              fontWeight="700"
-              fill="currentColor"
-            >
+            <text x="30" y="34" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">
               {pct}%
             </text>
           </svg>
         </div>
-
-        <p className="mt-2 text-3xl font-bold tabular-nums leading-none">{pct}%</p>
-
-        <p className="mt-1.5 text-xs text-muted-foreground">
-          {cumple} de {total} proveedores activos
-        </p>
       </CardContent>
     </Card>
   );

@@ -74,6 +74,7 @@
   --success: #22c55e;
   --info: #3b82f6;
   --warning: #f59e0b;
+  --warning-foreground: #92400e;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -111,6 +112,9 @@
 
   --destructive: #ff3b30;
   --destructive-foreground: #ffffff;
+
+  --warning: #f59e0b;
+  --warning-foreground: #fef3c7;
 
   --chart-1: #0040ff;
   --chart-2: #8ea2ff;
@@ -163,6 +167,9 @@
 
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);

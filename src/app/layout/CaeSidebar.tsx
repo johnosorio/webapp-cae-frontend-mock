@@ -53,7 +53,7 @@ interface NavItem {
 }
 
 const NAV_PRINCIPAL: NavItem[] = [
-  { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard, roles: ['PRL', 'ADMIN'] },
+  { title: 'Panel de control', url: '/dashboard', icon: LayoutDashboard, roles: ['PRL', 'ADMIN'] },
   { title: 'Proveedores', url: '/proveedores', icon: Building2, roles: ['PRL', 'ADMIN'] },
   { title: 'Alertas', url: '/alertas', icon: BellRing, roles: ['PRL', 'ADMIN'] },
   // Bloqueos vive como filtro de la tabla de proveedores (?bloqueo=true). Se

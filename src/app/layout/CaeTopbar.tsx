@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import { HelpCircle } from 'lucide-react';
 import { useAuth } from '@app/providers/AuthProvider/useAuth';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +14,8 @@ import {
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { CaeNotificacionesBell } from './CaeNotificacionesBell';
+import { GlobalSearch } from './GlobalSearch';
+import { MOCK_SEARCH_RESULTS } from './GlobalSearch.mock';
 
 // ---------------------------------------------------------------------------
 // Mapeo de rutas → títulos de página (UI-SPEC §Navigation Contract)
@@ -64,24 +67,56 @@ export function CaeTopbar() {
       <SidebarTrigger className="-ml-1" />
       <Separator orientation="vertical" className="mr-2 h-4" />
 
-      <h1 className="text-sm font-semibold flex-1 truncate">{pageTitle}</h1>
+      {/* Título de página */}
+      <h1 className="text-sm font-semibold truncate">{pageTitle}</h1>
 
-      <div className="ml-auto flex items-center gap-3">
+      {/* Buscador global — ocupa el espacio central */}
+      <GlobalSearch
+        resultados={MOCK_SEARCH_RESULTS}
+        className="mx-4 w-72 flex-shrink-0"
+      />
+
+      <div className="ml-auto flex items-center gap-1">
         {!isProd && (
-          <Badge className="bg-warning/15 text-warning-foreground border-warning/30">
+          <Badge className="mr-2 bg-warning/15 text-warning-foreground border-warning/30">
             {env?.toUpperCase() ?? 'DEV'}
           </Badge>
         )}
 
         <CaeNotificacionesBell />
 
+        {/* Enlace a documentación */}
+        <a
+          href="/docs"
+          aria-label="Documentación"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+        >
+          <HelpCircle className="h-5 w-5" />
+        </a>
+
+        <Separator orientation="vertical" className="mx-2 h-6" />
+
+        {/* Perfil de usuario */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Avatar className="size-8 cursor-pointer">
-              <AvatarFallback className="text-xs">
-                {initials(nombreUsuarioActivo)}
-              </AvatarFallback>
-            </Avatar>
+            <button
+              type="button"
+              className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-accent transition-colors cursor-pointer"
+            >
+              <Avatar className="size-8">
+                <AvatarFallback className="text-xs">
+                  {initials(nombreUsuarioActivo)}
+                </AvatarFallback>
+              </Avatar>
+              <span className="hidden text-left sm:block">
+                <span className="block text-xs font-semibold leading-tight">
+                  {user?.displayName ?? '—'}
+                </span>
+                <span className="block text-[10px] text-muted-foreground leading-tight">
+                  {rolLabel(primaryRole(user?.roles))}
+                </span>
+              </span>
+            </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel className="flex flex-col gap-0.5">
