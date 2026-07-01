@@ -6,6 +6,7 @@ import {
   Download,
   FileArchive,
   RotateCcw,
+  UploadCloud,
   XCircle,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -14,6 +15,8 @@ import { Card } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { useAuth } from '@app/providers/AuthProvider/useAuth'
+import { PATHS } from '@app/routes/paths'
+import type { ContextoCarga, NivelRiesgo, TipoAsunto } from './CargarDocumentoPage'
 
 // ── Tipos ──────────────────────────────────────────────────────────────────────
 
@@ -59,7 +62,18 @@ export interface DocumentoDetalle {
   estado: EstadoDocDetalle
   sujetoNombre: string
   tipoSujeto: TipoSujetoDetalle
+  // ID de la entidad (trabajador/maquinaria/empresa) a la que pertenece el documento.
+  // Alineado con DocumentSummary.resourceId del spec (openapi-documents-api.yaml).
+  entidadId: string
+  // Slug del tipo documental. Alineado con DocumentSummary.documentType del spec.
+  // El backend infiere el versionado de la tripleta (tipoAsunto, entidadId, tipoDocumentalSlug).
+  tipoDocumentalSlug: string
   contratista: string
+  // ID del proveedor propietario. Alineado con DocumentSummary.supplierId del spec.
+  // Opcional: no todos los flujos de detalle lo tienen resuelto.
+  proveedorId?: string
+  // Nivel de riesgo heredado de la entidad; opcional porque no siempre aplica.
+  nivelRiesgo?: NivelRiesgo
   origenCarga: 'usuario' | 'api'
   subidoPor: string | null // null cuando origenCarga === 'api'
   versionActual: string
@@ -89,6 +103,15 @@ const estadoBadgeCls: Record<EstadoDocDetalle, string> = {
 }
 
 const SUGERENCIAS_RECHAZO = ['FECHA VENCIDA', 'ILEGIBLE', 'FIRMA FALTANTE']
+
+// Esta vista usa un vocabulario propio para el tipo de sujeto (capitalizado),
+// distinto del `TipoAsunto` de carga. Mapeamos al vocabulario de CargarDocumentoPage
+// para construir el `ContextoCarga` al navegar a "Cargar nueva versión".
+const MAPA_TIPO_SUJETO_A_ASUNTO: Record<TipoSujetoDetalle, TipoAsunto> = {
+  Empresa: 'proveedor',
+  Trabajador: 'trabajador',
+  Maquinaria: 'maquinaria',
+}
 
 const HOY_SIMULADO = new Date('2026-06-30')
 const MS_POR_DIA = 1000 * 60 * 60 * 24
@@ -134,7 +157,11 @@ export const DOCUMENTO_MOCK_BASE: DocumentoDetalle = {
   estado: 'PENDIENTE',
   sujetoNombre: 'Juan García Pérez',
   tipoSujeto: 'Trabajador',
+  entidadId: 'W-001',
+  tipoDocumentalSlug: 'medical-fitness-certificate',
   contratista: 'Construcciones Levante S.A.',
+  proveedorId: 'p03',
+  nivelRiesgo: 'B',
   origenCarga: 'usuario',
   subidoPor: 'María López',
   versionActual: 'v2',
@@ -307,6 +334,21 @@ export function DocumentoDetailPage({
     cerrarModal()
   }
 
+  // Route state para "Cargar nueva versión": contexto COMPLETO derivado del documento
+  // actual, de modo que CargarDocumentoPage arranque con proveedor/entidad/tipo fijados.
+  const nuevaVersionState: { contexto: ContextoCarga } = {
+    contexto: {
+      tipoAsunto: MAPA_TIPO_SUJETO_A_ASUNTO[doc.tipoSujeto],
+      proveedorId: doc.proveedorId,
+      proveedorNombre: doc.contratista,
+      entidadId: doc.entidadId,
+      entidadNombre: doc.sujetoNombre,
+      nivelRiesgo: doc.nivelRiesgo,
+      tipoDocumentalSlug: doc.tipoDocumentalSlug,
+      tipoDocumentalNombre: doc.tipoDocumento,
+    },
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-6 py-6">
       <Button
@@ -326,23 +368,36 @@ export function DocumentoDetailPage({
           <div className="sticky top-0 z-10 border-b border-border bg-white px-6 py-4">
             <div className="flex items-start justify-between gap-4">
               <EstadoBadge estado={doc.estado} />
-              {isAdmin && doc.tipoRequiereAprobacion === 'S' && doc.estado === 'PENDIENTE' && (
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="outline"
-                    className="border border-destructive bg-white text-destructive hover:bg-destructive/5"
-                    onClick={() => setModal('rechazar')}
-                  >
-                    Rechazar
-                  </Button>
-                  <Button
-                    className="rounded-lg bg-[#003399] text-white hover:bg-[#002277]"
-                    onClick={() => setModal('aprobar')}
-                  >
-                    Aprobar
-                  </Button>
-                </div>
-              )}
+              <div className="flex items-center gap-2">
+                {/* Acción de negocio independiente de aprobar/rechazar: siempre visible.
+                    Navega a la carga con contexto COMPLETO; el backend infiere el versionado
+                    de la tripleta (tipoAsunto, entidadId, tipoDocumentalSlug). */}
+                <Button
+                  variant="outline"
+                  className="border-border"
+                  onClick={() => navigate(PATHS.CARGAR_DOCUMENTO_STANDALONE, { state: nuevaVersionState })}
+                >
+                  <UploadCloud className="mr-2 h-4 w-4" />
+                  Cargar nueva versión
+                </Button>
+                {isAdmin && doc.tipoRequiereAprobacion === 'S' && doc.estado === 'PENDIENTE' && (
+                  <>
+                    <Button
+                      variant="outline"
+                      className="border border-destructive bg-white text-destructive hover:bg-destructive/5"
+                      onClick={() => setModal('rechazar')}
+                    >
+                      Rechazar
+                    </Button>
+                    <Button
+                      className="rounded-lg bg-[#003399] text-white hover:bg-[#002277]"
+                      onClick={() => setModal('aprobar')}
+                    >
+                      Aprobar
+                    </Button>
+                  </>
+                )}
+              </div>
             </div>
             <h1 className="mt-3 text-xl font-bold text-foreground">{doc.tipoDocumento}</h1>
             <p className="mt-1 font-mono text-sm text-muted-foreground">{doc.codigo}</p>

@@ -47,6 +47,17 @@ export const PrefiltradoDesdeBusqueda: Story = {
   },
 }
 
+export const PrefiltradoPorDimension: Story = {
+  name: 'Prefiltrado — dimensión (?resourceType=WORKER)',
+  args: { initialEntries: ['/documentos?resourceType=WORKER'] },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { name: /gestor de documentos/i })).toBeVisible()
+    // Con dimensión=trabajador solo aparecen las filas con tipoSujeto 'persona'.
+    await expect(canvas.getByText('Carlos Gómez')).toBeVisible()
+    await expect(canvas.getByText('Lucía Martínez')).toBeVisible()
+  },
+}
+
 export const SinResultados: Story = {
   name: 'Sin resultados — búsqueda sin coincidencias',
   args: { initialEntries: ['/documentos?q=zzz-sin-coincidencias'] },

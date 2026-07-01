@@ -5,11 +5,11 @@ import { GestorDocumentosTable, type DocumentoListItem, type KpiDocumentos } fro
 
 // TODO: reemplazar con useQuery → GET /bff/documents
 const DOCUMENTOS_MOCK: DocumentoListItem[] = [
-  { id: 'd01', nombre: 'TC2 - Seguridad Social', codigo: 'DOC-88219', tipo: 'Legal/Fiscal', sujetoNombre: 'Logistics Solutions SL', tipoSujeto: 'empresa', fechaVencimiento: '2024-05-15', estado: 'CADUCADO' },
-  { id: 'd02', nombre: 'Carnet de Conducir C+E', codigo: 'EMP-3342', tipo: 'Licencia', sujetoNombre: 'Carlos Gómez', tipoSujeto: 'persona', fechaVencimiento: '2026-09-12', estado: 'APROBADO' },
-  { id: 'd03', nombre: 'Certificado ITV', codigo: 'VEH-1192', tipo: 'Técnico', sujetoNombre: 'IVECO 440 (5512-KLM)', tipoSujeto: 'vehiculo', fechaVencimiento: '2025-01-01', estado: 'PENDIENTE' },
-  { id: 'd04', nombre: 'Póliza de Seguro', codigo: 'DOC-77120', tipo: 'Seguro', sujetoNombre: 'Transportes Rápidos SA', tipoSujeto: 'empresa', fechaVencimiento: '2024-06-03', estado: 'RECHAZADO' },
-  { id: 'd05', nombre: 'Reconocimiento Médico', codigo: 'EMP-9901', tipo: 'Salud', sujetoNombre: 'Lucía Martínez', tipoSujeto: 'persona', fechaVencimiento: '2024-05-10', estado: 'CADUCADO' },
+  { id: 'd01', nombre: 'TC2 - Seguridad Social', codigo: 'DOC-88219', tipo: 'Legal/Fiscal', sujetoNombre: 'Logistics Solutions SL', tipoSujeto: 'empresa', fechaVencimiento: '2024-05-15', estado: 'CADUCADO', nivelRiesgo: 'A' },
+  { id: 'd02', nombre: 'Carnet de Conducir C+E', codigo: 'EMP-3342', tipo: 'Licencia', sujetoNombre: 'Carlos Gómez', tipoSujeto: 'persona', fechaVencimiento: '2026-09-12', estado: 'APROBADO', nivelRiesgo: 'B' },
+  { id: 'd03', nombre: 'Certificado ITV', codigo: 'VEH-1192', tipo: 'Técnico', sujetoNombre: 'IVECO 440 (5512-KLM)', tipoSujeto: 'vehiculo', fechaVencimiento: '2025-01-01', estado: 'PENDIENTE', nivelRiesgo: 'C' },
+  { id: 'd04', nombre: 'Póliza de Seguro', codigo: 'DOC-77120', tipo: 'Seguro', sujetoNombre: 'Transportes Rápidos SA', tipoSujeto: 'empresa', fechaVencimiento: '2024-06-03', estado: 'RECHAZADO', nivelRiesgo: 'A' },
+  { id: 'd05', nombre: 'Reconocimiento Médico', codigo: 'EMP-9901', tipo: 'Salud', sujetoNombre: 'Lucía Martínez', tipoSujeto: 'persona', fechaVencimiento: '2024-05-10', estado: 'CADUCADO', nivelRiesgo: 'B' },
 ]
 
 const KPI_MOCK: KpiDocumentos = {
@@ -61,6 +61,34 @@ export const FiltroActivoCaducados: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByText(/filtro activo/i)).toBeVisible()
+  },
+}
+
+export const FiltrosAvanzados: Story = {
+  name: 'Filtros avanzados — dimensión, tipo, proveedor, riesgo y fechas',
+  args: {
+    documentos: DOCUMENTOS_MOCK.filter((d) => d.tipoSujeto === 'persona'),
+    total: 2,
+    paginaActual: 1,
+    totalPaginas: 1,
+    filtroDimension: 'trabajador',
+    filtroTipoDocumental: 'Salud',
+    filtroProveedor: 'Lucía',
+    filtroNivelRiesgo: 'B',
+    filtroVencDesde: '2024-01-01',
+    filtroVencHasta: '2024-12-31',
+    kpis: KPI_MOCK,
+  },
+  play: async ({ canvas }) => {
+    // Todos los controles de filtro nuevos deben estar presentes en la barra.
+    await expect(canvas.getByText('Dimensión')).toBeVisible()
+    await expect(canvas.getByText('Tipo documental')).toBeVisible()
+    await expect(canvas.getByText('Proveedor')).toBeVisible()
+    await expect(canvas.getByText('Nivel de riesgo')).toBeVisible()
+    await expect(canvas.getByText('Vence desde')).toBeVisible()
+    await expect(canvas.getByText('Vence hasta')).toBeVisible()
+    // El input de proveedor arranca con el valor inicial pasado por props.
+    await expect(canvas.getByDisplayValue('Lucía')).toBeVisible()
   },
 }
 

@@ -32,12 +32,23 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { cn } from '@/lib/utils'
+// Reutilizamos el tipo de nivel de riesgo ya definido en CargarDocumentoPage
+// (A/B/C/D, alineado con el catálogo RiskLevel del spec) en lugar de duplicarlo.
+import type { NivelRiesgo } from '../pages/CargarDocumentoPage'
 
 // ── Tipos ──────────────────────────────────────────────────────────────────────
 
 export type EstadoDocumento = 'CADUCADO' | 'APROBADO' | 'PENDIENTE' | 'RECHAZADO'
 export type TipoDocumento = 'Legal/Fiscal' | 'Licencia' | 'Técnico' | 'Seguro' | 'Salud'
 export type TipoSujeto = 'empresa' | 'persona' | 'vehiculo'
+
+// Dimensión (tipo de recurso/sujeto) tal como la ofrece el combo de filtro. Mapea
+// sobre `tipoSujeto` (empresa→proveedor, persona→trabajador, vehiculo→maquinaria).
+// `contrato` se ofrece como opción preparada aunque hoy el mock no tenga filas de
+// ese tipo (se mapearía a un futuro `tipoSujeto` de contrato / resourceType CONTRACT).
+export type Dimension = 'proveedor' | 'trabajador' | 'maquinaria' | 'contrato'
+
+export type { NivelRiesgo }
 
 export interface DocumentoListItem {
   id: string
@@ -48,6 +59,9 @@ export interface DocumentoListItem {
   tipoSujeto: TipoSujeto
   fechaVencimiento: string
   estado: EstadoDocumento
+  // Nivel de riesgo del recurso asociado (catálogo RiskLevel A/B/C/D del spec).
+  // Opcional: no todas las filas del mock lo pueblan y el filtro lo ignora si falta.
+  nivelRiesgo?: NivelRiesgo
 }
 
 export interface KpiDocumentos {
@@ -60,6 +74,13 @@ export interface KpiDocumentos {
 export interface FiltrosDocumentos {
   texto: string
   estado: string
+  // Filtros nuevos. Cadena vacía = "sin filtro" (mismo criterio que `texto`/`estado`).
+  dimension: string
+  tipoDocumental: string
+  proveedor: string
+  nivelRiesgo: string
+  vencDesde: string
+  vencHasta: string
 }
 
 interface GestorDocumentosTableProps {
@@ -69,6 +90,12 @@ interface GestorDocumentosTableProps {
   totalPaginas: number
   filtroTexto?: string
   filtroEstado?: string
+  filtroDimension?: string
+  filtroTipoDocumental?: string
+  filtroProveedor?: string
+  filtroNivelRiesgo?: string
+  filtroVencDesde?: string
+  filtroVencHasta?: string
   filtroActivoBadge?: string
   kpis?: KpiDocumentos
   onBuscar?: (filtros: FiltrosDocumentos) => void
@@ -117,6 +144,35 @@ const ESTADOS_FILTRO: { value: string; label: string }[] = [
   { value: 'RECHAZADO', label: 'Rechazado' },
 ]
 
+// Dimensión (resourceType): mapea sobre `tipoSujeto`. "Contrato" queda preparada
+// aunque hoy no haya filas de ese tipo en el mock (resourceType CONTRACT del spec).
+const DIMENSIONES_FILTRO: { value: string; label: string }[] = [
+  { value: '__todos__', label: 'Todas' },
+  { value: 'proveedor', label: 'Proveedor' },
+  { value: 'trabajador', label: 'Trabajador' },
+  { value: 'maquinaria', label: 'Maquinaria' },
+  { value: 'contrato', label: 'Contrato' },
+]
+
+// Tipo documental: las 5 categorías del campo `tipo` de DocumentoListItem.
+const TIPOS_DOCUMENTALES_FILTRO: { value: string; label: string }[] = [
+  { value: '__todos__', label: 'Todos' },
+  { value: 'Legal/Fiscal', label: 'Legal/Fiscal' },
+  { value: 'Licencia', label: 'Licencia' },
+  { value: 'Técnico', label: 'Técnico' },
+  { value: 'Seguro', label: 'Seguro' },
+  { value: 'Salud', label: 'Salud' },
+]
+
+// Nivel de riesgo (RiskLevel A/B/C/D — A el más elevado).
+const NIVELES_RIESGO_FILTRO: { value: string; label: string }[] = [
+  { value: '__todos__', label: 'Todos' },
+  { value: 'A', label: 'Nivel A' },
+  { value: 'B', label: 'Nivel B' },
+  { value: 'C', label: 'Nivel C' },
+  { value: 'D', label: 'Nivel D' },
+]
+
 
 function isExpired(fecha: string): boolean {
   return new Date(fecha) < new Date()
@@ -146,6 +202,12 @@ export function GestorDocumentosTable({
   totalPaginas,
   filtroTexto = '',
   filtroEstado = '',
+  filtroDimension = '',
+  filtroTipoDocumental = '',
+  filtroProveedor = '',
+  filtroNivelRiesgo = '',
+  filtroVencDesde = '',
+  filtroVencHasta = '',
   filtroActivoBadge,
   kpis,
   onBuscar,
@@ -155,13 +217,29 @@ export function GestorDocumentosTable({
   onCargarNuevaVersion,
   className,
 }: GestorDocumentosTableProps) {
+  // Draft local por filtro: patrón batch. No se relanza la consulta al cambiar cada
+  // selector; los filtros se confirman todos juntos en handleBuscar (Aplicar / Enter).
   const [draftTexto, setDraftTexto] = useState(filtroTexto)
   const [draftEstado, setDraftEstado] = useState(filtroEstado || '__todos__')
+  const [draftDimension, setDraftDimension] = useState(filtroDimension || '__todos__')
+  const [draftTipoDocumental, setDraftTipoDocumental] = useState(
+    filtroTipoDocumental || '__todos__',
+  )
+  const [draftProveedor, setDraftProveedor] = useState(filtroProveedor)
+  const [draftNivelRiesgo, setDraftNivelRiesgo] = useState(filtroNivelRiesgo || '__todos__')
+  const [draftVencDesde, setDraftVencDesde] = useState(filtroVencDesde)
+  const [draftVencHasta, setDraftVencHasta] = useState(filtroVencHasta)
 
   function handleBuscar() {
     onBuscar?.({
       texto: draftTexto,
       estado: draftEstado === '__todos__' ? '' : draftEstado,
+      dimension: draftDimension === '__todos__' ? '' : draftDimension,
+      tipoDocumental: draftTipoDocumental === '__todos__' ? '' : draftTipoDocumental,
+      proveedor: draftProveedor,
+      nivelRiesgo: draftNivelRiesgo === '__todos__' ? '' : draftNivelRiesgo,
+      vencDesde: draftVencDesde,
+      vencHasta: draftVencHasta,
     })
   }
 
@@ -190,6 +268,64 @@ export function GestorDocumentosTable({
             </div>
           </div>
 
+          <div className="flex min-w-52 flex-col gap-1.5">
+            <label className="text-xs font-medium text-muted-foreground">Proveedor</label>
+            <Input
+              placeholder="Buscar proveedor..."
+              value={draftProveedor}
+              onChange={(e) => setDraftProveedor(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+          </div>
+
+          <div className="flex min-w-44 flex-col gap-1.5">
+            <label className="text-xs font-medium text-muted-foreground">Dimensión</label>
+            <Select value={draftDimension} onValueChange={setDraftDimension}>
+              <SelectTrigger>
+                <SelectValue placeholder="Todas" />
+              </SelectTrigger>
+              <SelectContent>
+                {DIMENSIONES_FILTRO.map((d) => (
+                  <SelectItem key={d.value} value={d.value}>
+                    {d.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex min-w-44 flex-col gap-1.5">
+            <label className="text-xs font-medium text-muted-foreground">Tipo documental</label>
+            <Select value={draftTipoDocumental} onValueChange={setDraftTipoDocumental}>
+              <SelectTrigger>
+                <SelectValue placeholder="Todos" />
+              </SelectTrigger>
+              <SelectContent>
+                {TIPOS_DOCUMENTALES_FILTRO.map((t) => (
+                  <SelectItem key={t.value} value={t.value}>
+                    {t.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex min-w-44 flex-col gap-1.5">
+            <label className="text-xs font-medium text-muted-foreground">Nivel de riesgo</label>
+            <Select value={draftNivelRiesgo} onValueChange={setDraftNivelRiesgo}>
+              <SelectTrigger>
+                <SelectValue placeholder="Todos" />
+              </SelectTrigger>
+              <SelectContent>
+                {NIVELES_RIESGO_FILTRO.map((n) => (
+                  <SelectItem key={n.value} value={n.value}>
+                    {n.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
           <div className="flex min-w-44 flex-col gap-1.5">
             <label className="text-xs font-medium text-muted-foreground">Estado</label>
             <Select value={draftEstado} onValueChange={setDraftEstado}>
@@ -204,6 +340,26 @@ export function GestorDocumentosTable({
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          <div className="flex min-w-40 flex-col gap-1.5">
+            <label className="text-xs font-medium text-muted-foreground">Vence desde</label>
+            <Input
+              type="date"
+              value={draftVencDesde}
+              onChange={(e) => setDraftVencDesde(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+          </div>
+
+          <div className="flex min-w-40 flex-col gap-1.5">
+            <label className="text-xs font-medium text-muted-foreground">Vence hasta</label>
+            <Input
+              type="date"
+              value={draftVencHasta}
+              onChange={(e) => setDraftVencHasta(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
           </div>
 
           <Button

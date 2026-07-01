@@ -33,6 +33,7 @@ const DOCUMENTOS_MOCK: DocumentoListItem[] = [
     tipoSujeto: 'empresa',
     fechaVencimiento: '2024-05-15',
     estado: 'CADUCADO',
+    nivelRiesgo: 'A',
   },
   {
     id: 'd02',
@@ -43,6 +44,7 @@ const DOCUMENTOS_MOCK: DocumentoListItem[] = [
     tipoSujeto: 'persona',
     fechaVencimiento: '2026-09-12',
     estado: 'APROBADO',
+    nivelRiesgo: 'B',
   },
   {
     id: 'd03',
@@ -53,6 +55,7 @@ const DOCUMENTOS_MOCK: DocumentoListItem[] = [
     tipoSujeto: 'vehiculo',
     fechaVencimiento: '2025-01-01',
     estado: 'PENDIENTE',
+    nivelRiesgo: 'C',
   },
   {
     id: 'd04',
@@ -63,6 +66,7 @@ const DOCUMENTOS_MOCK: DocumentoListItem[] = [
     tipoSujeto: 'empresa',
     fechaVencimiento: '2024-06-03',
     estado: 'RECHAZADO',
+    nivelRiesgo: 'A',
   },
   {
     id: 'd05',
@@ -73,6 +77,7 @@ const DOCUMENTOS_MOCK: DocumentoListItem[] = [
     tipoSujeto: 'persona',
     fechaVencimiento: '2024-05-10',
     estado: 'CADUCADO',
+    nivelRiesgo: 'B',
   },
   {
     id: 'd06',
@@ -83,6 +88,7 @@ const DOCUMENTOS_MOCK: DocumentoListItem[] = [
     tipoSujeto: 'empresa',
     fechaVencimiento: '2026-12-31',
     estado: 'APROBADO',
+    nivelRiesgo: 'B',
   },
   {
     id: 'd07',
@@ -93,6 +99,7 @@ const DOCUMENTOS_MOCK: DocumentoListItem[] = [
     tipoSujeto: 'vehiculo',
     fechaVencimiento: '2024-11-30',
     estado: 'CADUCADO',
+    nivelRiesgo: 'C',
   },
   {
     id: 'd08',
@@ -103,6 +110,7 @@ const DOCUMENTOS_MOCK: DocumentoListItem[] = [
     tipoSujeto: 'persona',
     fechaVencimiento: '2026-03-15',
     estado: 'APROBADO',
+    nivelRiesgo: 'D',
   },
 ]
 
@@ -122,11 +130,23 @@ const ESTADO_LABEL: Record<string, string> = {
 
 const PAGE_SIZE = 5
 
+// Mapa dimensión (combo de filtro) → `tipoSujeto` de la fila.
+// La opción "contrato" no tiene equivalente en el mock actual (no hay filas con
+// resourceType CONTRACT), así que filtrar por ella no devuelve resultados hoy — es
+// una opción preparada para cuando existan documentos de contrato.
+const DIMENSION_A_SUJETO: Record<string, TipoSujeto | undefined> = {
+  proveedor: 'empresa',
+  trabajador: 'persona',
+  maquinaria: 'vehiculo',
+  contrato: undefined,
+}
+
 function applyFiltros(
   items: DocumentoListItem[],
   filtros: FiltrosDocumentos,
 ): DocumentoListItem[] {
   return items.filter((d) => {
+    // Búsqueda general: nombre o código del documento.
     const texto = filtros.texto.toLowerCase()
     if (
       texto &&
@@ -136,21 +156,83 @@ function applyFiltros(
       return false
     }
     if (filtros.estado && d.estado !== filtros.estado) return false
+
+    // Dimensión: se compara contra `tipoSujeto` vía el mapa. "contrato" no casa con
+    // ninguna fila del mock (sujetoDestino = undefined) → 0 resultados esperado.
+    if (filtros.dimension) {
+      const sujetoDestino = DIMENSION_A_SUJETO[filtros.dimension]
+      if (sujetoDestino !== d.tipoSujeto) return false
+    }
+
+    // Tipo documental: coincidencia exacta con el campo `tipo`.
+    if (filtros.tipoDocumental && d.tipo !== filtros.tipoDocumental) return false
+
+    // Proveedor: búsqueda parcial case-insensitive sobre el nombre del sujeto.
+    // Es distinta de la búsqueda general (que mira nombre/código del documento).
+    if (
+      filtros.proveedor &&
+      !d.sujetoNombre.toLowerCase().includes(filtros.proveedor.toLowerCase())
+    ) {
+      return false
+    }
+
+    // Nivel de riesgo: exacto. Las filas sin nivelRiesgo quedan excluidas si se filtra.
+    if (filtros.nivelRiesgo && d.nivelRiesgo !== filtros.nivelRiesgo) return false
+
+    // Rango de fecha de vencimiento: cada extremo es opcional e independiente.
+    // Comparación lexicográfica válida porque el formato es 'YYYY-MM-DD'.
+    if (filtros.vencDesde && d.fechaVencimiento < filtros.vencDesde) return false
+    if (filtros.vencHasta && d.fechaVencimiento > filtros.vencHasta) return false
+
     return true
   })
+}
+
+// Estado de filtros "vacío" — base sobre la que se aplican los prefiltros de URL.
+const FILTROS_VACIOS: FiltrosDocumentos = {
+  texto: '',
+  estado: '',
+  dimension: '',
+  tipoDocumental: '',
+  proveedor: '',
+  nivelRiesgo: '',
+  vencDesde: '',
+  vencHasta: '',
+}
+
+// Normaliza el prefiltro ?resourceType= a la dimensión del combo. Acepta tanto los
+// códigos del spec (SUPPLIER/WORKER/MACHINERY/CONTRACT) como el vocabulario del combo
+// (proveedor/trabajador/maquinaria/contrato). Devuelve '' si no reconoce el valor.
+const RESOURCE_TYPE_A_DIMENSION: Record<string, string> = {
+  supplier: 'proveedor',
+  worker: 'trabajador',
+  machinery: 'maquinaria',
+  contract: 'contrato',
+  proveedor: 'proveedor',
+  trabajador: 'trabajador',
+  maquinaria: 'maquinaria',
+  contrato: 'contrato',
+}
+
+function normalizarResourceType(raw: string): string {
+  return RESOURCE_TYPE_A_DIMENSION[raw.toLowerCase()] ?? ''
 }
 
 export function GestorDocumentosPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 
-  // Pre-filtros via URL: ?estado=CADUCADO (desde "Cola de Revisión")
+  // Pre-filtros via URL: ?estado=CADUCADO (desde "Cola de Revisión"),
+  // ?q=<texto> (búsqueda global) y ?resourceType=<dimensión> (navegación por dimensión).
   const estadoInicial = (searchParams.get('estado') ?? '').toUpperCase() as EstadoDocumento | ''
   const qInicial = searchParams.get('q') ?? ''
+  const dimensionInicial = normalizarResourceType(searchParams.get('resourceType') ?? '')
 
   const [filtros, setFiltros] = useState<FiltrosDocumentos>({
+    ...FILTROS_VACIOS,
     texto: qInicial,
     estado: estadoInicial,
+    dimension: dimensionInicial,
   })
   const [paginaActual, setPaginaActual] = useState(1)
 
@@ -161,9 +243,14 @@ export function GestorDocumentosPage() {
   // Como handleBuscar (filtrado manual de la tabla) no modifica la URL, este efecto
   // solo se dispara al navegar, no en cada interacción con los filtros de la tabla.
   useEffect(() => {
-    setFiltros({ texto: qInicial, estado: estadoInicial })
+    setFiltros({
+      ...FILTROS_VACIOS,
+      texto: qInicial,
+      estado: estadoInicial,
+      dimension: dimensionInicial,
+    })
     setPaginaActual(1)
-  }, [estadoInicial, qInicial])
+  }, [estadoInicial, qInicial, dimensionInicial])
 
   const filtrados = applyFiltros(DOCUMENTOS_MOCK, filtros)
   const totalPaginas = Math.max(1, Math.ceil(filtrados.length / PAGE_SIZE))
@@ -217,6 +304,12 @@ export function GestorDocumentosPage() {
         totalPaginas={totalPaginas}
         filtroTexto={filtros.texto}
         filtroEstado={filtros.estado}
+        filtroDimension={filtros.dimension}
+        filtroTipoDocumental={filtros.tipoDocumental}
+        filtroProveedor={filtros.proveedor}
+        filtroNivelRiesgo={filtros.nivelRiesgo}
+        filtroVencDesde={filtros.vencDesde}
+        filtroVencHasta={filtros.vencHasta}
         kpis={KPI_MOCK}
         onBuscar={handleBuscar}
         onPaginaChange={setPaginaActual}
