@@ -11,10 +11,10 @@
  */
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Building2, FileText, User, Wrench } from 'lucide-react';
+import { Search, Building2, FileText, User, Wrench, FolderOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export type EntidadTipo = 'proveedor' | 'contrato' | 'trabajador' | 'maquinaria';
+export type EntidadTipo = 'proveedor' | 'documento' | 'contrato' | 'trabajador' | 'maquinaria';
 
 export interface SearchResult {
   id: string;
@@ -39,6 +39,7 @@ interface GlobalSearchProps {
 
 const TIPO_META: Record<EntidadTipo, { label: string; Icon: typeof Building2 }> = {
   proveedor:   { label: 'Proveedor',   Icon: Building2  },
+  documento:   { label: 'Documento',   Icon: FolderOpen },
   contrato:    { label: 'Contrato',    Icon: FileText   },
   trabajador:  { label: 'Trabajador',  Icon: User       },
   maquinaria:  { label: 'Maquinaria',  Icon: Wrench     },
@@ -52,7 +53,7 @@ function placeholderFromTipos(tipos: EntidadTipo[]): string {
 }
 
 export function GlobalSearch({
-  tiposBusqueda = ['proveedor', 'contrato', 'trabajador', 'maquinaria'],
+  tiposBusqueda = ['proveedor', 'documento', 'contrato', 'trabajador', 'maquinaria'],
   placeholder,
   resultados = [],
   onBuscar,

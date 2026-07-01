@@ -25,7 +25,6 @@ function titleFromPath(pathname: string): string {
   if (pathname === '/proveedores') return 'Proveedores';
   if (pathname === '/alertas') return 'Alertas';
   if (pathname === '/maestros/tipos-documento') return 'Tipos de documento';
-  if (pathname === '/maestros/tecnicos') return 'Técnicos PRL';
   if (pathname === '/maestros/configuracion') return 'Configuración';
   if (/^\/proveedores\/[^/]+$/.test(pathname)) return 'Ficha del proveedor';
   return 'Portal CAE';

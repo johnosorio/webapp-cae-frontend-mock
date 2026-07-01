@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { fn } from 'storybook/test'
 import { AlertasDashboardTable, type ProveedorGroup } from './AlertasDashboardTable'
 
 const meta: Meta<typeof AlertasDashboardTable> = {
@@ -26,6 +27,7 @@ const GRUPOS_MOCK: ProveedorGroup[] = [
         sujetoNombre: 'Contrato V-OUT-012',
         documento: 'Seguro RC',
         vencimiento: '15/11/2023',
+        onCargarDocumento: fn(),
       },
       {
         n: 2,
@@ -34,6 +36,7 @@ const GRUPOS_MOCK: ProveedorGroup[] = [
         sujetoNombre: 'Juan Pérez',
         sujetoDetalle: 'ID: 029384X',
         documento: 'Certificado Médico',
+        onCargarDocumento: fn(),
       },
     ],
   },
@@ -49,6 +52,7 @@ const GRUPOS_MOCK: ProveedorGroup[] = [
         sujetoDetalle: 'Volvo FH16',
         documento: 'ITV',
         vencimiento: '01/10/2023',
+        onCargarDocumento: fn(),
       },
     ],
   },
@@ -95,6 +99,32 @@ export const SoloCalucadas: Story = {
     totalAlertas: 2,
     paginaActual: 1,
     totalPaginas: 1,
+  },
+}
+
+export const SinResultados: Story = {
+  name: 'Sin resultados — búsqueda sin coincidencias',
+  args: {
+    grupos: [],
+    totalAlertas: 0,
+    paginaActual: 1,
+    totalPaginas: 1,
+    filtroProveedor: 'zzz-sin-coincidencias',
+    onFiltroProveedorChange: fn(),
+    onBuscar: fn(),
+  },
+}
+
+export const ConFiltroProveedor: Story = {
+  name: 'Con filtro de proveedor activo',
+  args: {
+    grupos: GRUPOS_MOCK,
+    totalAlertas: 24,
+    paginaActual: 1,
+    totalPaginas: 8,
+    filtroProveedor: 'Logística',
+    onFiltroProveedorChange: fn(),
+    onBuscar: fn(),
   },
 }
 

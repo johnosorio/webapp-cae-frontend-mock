@@ -1,12 +1,16 @@
 import {
   BellRing,
+  BookOpen,
   Building2,
+  FileText,
+  FolderOpen,
   LayoutDashboard,
   Settings2,
-  ShieldAlert,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@app/providers/AuthProvider/useAuth';
+import { PATHS } from '@app/routes/paths';
 import {
   Sidebar,
   SidebarContent,
@@ -54,22 +58,29 @@ interface NavItem {
 
 const NAV_PRINCIPAL: NavItem[] = [
   { title: 'Panel de control', url: '/dashboard', icon: LayoutDashboard, roles: ['PRL', 'ADMIN'] },
+  { title: 'Centro de Documentación', url: '/documentacion', icon: FolderOpen, roles: ['PRL', 'ADMIN'] },
   { title: 'Proveedores', url: '/proveedores', icon: Building2, roles: ['PRL', 'ADMIN'] },
-  { title: 'Alertas', url: '/alertas', icon: BellRing, roles: ['PRL', 'ADMIN'] },
-  // Bloqueos vive como filtro de la tabla de proveedores (?bloqueo=true). Se
-  // expone como entrada propia solo para ADMIN porque es el rol que opera
-  // sobre las acciones de desbloqueo manual y revisión de bloqueos.
-  { title: 'Bloqueos', url: '/proveedores?bloqueo=true', icon: ShieldAlert, roles: ['ADMIN'] },
+  { title: 'Documentos', url: '/documentos', icon: FileText, roles: ['PRL', 'ADMIN'] },
+  // "Alertas" navega al mismo destino que "Ver Caducados" del Centro de
+  // Documentación (GestorDocumentosPage filtrado por estado CADUCADO). El
+  // módulo /alertas sigue registrado como ruta pero ya no se enlaza aquí.
+  { title: 'Alertas', url: `${PATHS.GESTOR_DOCUMENTOS}?estado=CADUCADO`, icon: BellRing, roles: ['PRL', 'ADMIN'] },
+  // Documentación de usuario final — solo equipo PRL. Guías y ayuda de uso,
+  // diferenciada de la "Documentación Técnica" que vive en la Configuración admin.
+  { title: 'Documentación de Usuario', url: PATHS.DOCUMENTACION_USUARIO, icon: BookOpen, roles: ['PRL'] },
 ];
 
-// La sección Administración del sidebar concentra todas las pantallas de
-// "Maestros" en una única entrada. La navegación interna entre tipos de
-// documento, técnicos, configuración, documentación, estado y logs ocurre
-// a través del tab-nav horizontal del propio MaestrosPage — duplicar las
-// secciones aquí provocaba duplicación visual cuando un admin entraba a
-// /maestros/*.
+// La sección Administración del sidebar tiene dos entradas:
+//  - "Maestros" → catálogos y datos maestros. Su navegación interna (tipos de
+//    documento, matriz normativa, escenarios, niveles de riesgo, dimensiones)
+//    ocurre a través del tab-nav horizontal del propio MaestrosPage; por eso
+//    apunta a la primera pestaña (/maestros/tipos-documento) y no se desglosan
+//    aquí sus sub-secciones (evitaba duplicación visual al entrar a /maestros/*).
+//  - "Configuración" → vista independiente de parámetros del sistema y
+//    documentación técnica (AdminConfiguracionPage), fuera de /maestros.
 const NAV_ADMIN: NavItem[] = [
-  { title: 'Configuración', url: '/maestros/tipos-documento', icon: Settings2, roles: ['ADMIN'] },
+  { title: 'Maestros', url: PATHS.MAESTROS_TIPOS_DOCUMENTO, icon: Settings2, roles: ['ADMIN'] },
+  { title: 'Configuración', url: PATHS.ADMIN_CONFIGURACION, icon: SlidersHorizontal, roles: ['ADMIN'] },
 ];
 
 // ---------------------------------------------------------------------------
@@ -145,14 +156,23 @@ export function CaeSidebar() {
           <SidebarGroup>
             <SidebarGroupLabel>Principal</SidebarGroupLabel>
             <SidebarMenu>
-              {filteredPrincipal.map((item) => {
+              {(() => {
+                // Regla genérica: un ítem con query string (p.ej. Alertas
+                // ?estado=CADUCADO) comparte ruta base con un ítem de solo-path
+                // (Documentos). Cuando la
+                // URL actual hace match exacto con un ítem que lleva query, ese
+                // match tiene prioridad: el ítem de solo-path NO debe marcarse
+                // activo. Así evitamos activar dos entradas a la vez sin depender
+                // de ningún literal de query param concreto.
+                const currentFull = pathname + location.search;
+                const exactQueryMatch = filteredPrincipal.some(
+                  (i) => i.url.includes('?') && i.url === currentFull,
+                );
+                return filteredPrincipal.map((item) => {
                 const Icon = item.icon;
-                // Bloqueos comparte ruta base con Proveedores pero usa
-                // ?bloqueo=true como discriminante visual. Hay que comparar
-                // pathname+search para no marcar ambas entradas activas a la vez.
                 const isActive = item.url.includes('?')
-                  ? pathname + location.search === item.url
-                  : pathname === item.url && !location.search.includes('bloqueo=true');
+                  ? item.url === currentFull
+                  : pathname === item.url && !exactQueryMatch;
                 return (
                   <SidebarMenuItem key={item.url}>
                     <SidebarMenuButton
@@ -167,7 +187,8 @@ export function CaeSidebar() {
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 );
-              })}
+                });
+              })()}
             </SidebarMenu>
           </SidebarGroup>
         )}
@@ -181,10 +202,12 @@ export function CaeSidebar() {
               <SidebarMenu>
                 {filteredAdmin.map((item) => {
                   const Icon = item.icon;
-                  // "Configuración" apunta a /maestros/tipos-documento pero debe
-                  // permanecer activa mientras el usuario navega entre tabs internos
-                  // (/maestros/tecnicos, /maestros/logs-db, /maestros/alertas-scheduler…).
-                  // Para entradas con query string (Bloqueos) se compara exact match path+search.
+                  // "Maestros" apunta a /maestros/tipos-documento pero debe
+                  // permanecer activa mientras el usuario navega entre sus tabs
+                  // internos (/maestros/matriz-normativa, /maestros/escenario…):
+                  // por eso los items bajo /maestros usan startsWith. "Configuración"
+                  // apunta a /administracion/configuracion y usa match exacto.
+                  // Para eventuales entradas con query string se compara exact match path+search.
                   const isActive = item.url.includes('?')
                     ? pathname + location.search === item.url
                     : item.url.startsWith('/maestros')

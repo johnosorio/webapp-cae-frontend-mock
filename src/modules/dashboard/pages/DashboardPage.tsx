@@ -1,8 +1,26 @@
+import { useNavigate } from 'react-router-dom';
+import { PATHS } from '@app/routes/paths';
 import { ComplianceKpiCard } from '../components/DashboardKpiCard';
 import { AlertasKpiCard } from '../components/AlertasKpiCard';
 import { ProveedoresActivosKpiCard } from '../components/ProveedoresActivosKpiCard';
 import { RevisionesPendientesKpiCard } from '../components/RevisionesPendientesKpiCard';
-import { AlertasDashboardTable, type ProveedorGroup } from '../components/AlertasDashboardTable';
+import {
+  AlertasDashboardTable,
+  type DominioTipo,
+  type ProveedorGroup,
+} from '../components/AlertasDashboardTable';
+import type { ContextoCarga, TipoAsunto } from '@modules/documentos/pages/CargarDocumentoPage';
+
+// La tabla usa `DominioTipo` (4 valores, incluye 'contrato'); CargarDocumentoPage
+// espera `TipoAsunto` (3 valores, sin 'contrato'). Este mapa traduce entre ambos
+// al inyectar el contexto de carga por route state. 'contrato' colapsa a 'proveedor'
+// porque un contrato pertenece a un proveedor (mismo criterio que el resto del portal).
+const MAPA_DOMINIO_A_ASUNTO: Record<DominioTipo, TipoAsunto> = {
+  proveedor: 'proveedor',
+  contrato: 'proveedor',
+  trabajador: 'trabajador',
+  maquinaria: 'maquinaria',
+};
 
 // ── Datos mock estáticos (se sustituirán por useQuery(getDashboardSummary)) ──
 
@@ -59,9 +77,34 @@ const ALERTAS_GRUPOS: ProveedorGroup[] = [
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function DashboardPage() {
+  const navigate = useNavigate();
+
   const compliantCount = Math.round(
     (SUMMARY.proveedoresTotal * SUMMARY.cumplimientoGlobal) / 100,
   );
+
+  // Inyecta `onCargarDocumento` por alerta sin mutar los datos mock estáticos.
+  // El grupo aporta solo nombres (no hay `proveedorId` real: `grupo.id` es un slug
+  // de UI que no existe en PROVEEDORES_MOCK), así que se navega a la ruta standalone
+  // con contexto parcial. Los combobox de CargarDocumentoPage quedan editables porque
+  // no se fija ningún ID — mismo patrón que GestorDocumentosPage.onCargarNuevaVersion.
+  const gruposConAcciones: ProveedorGroup[] = ALERTAS_GRUPOS.map((grupo) => ({
+    ...grupo,
+    alertas: grupo.alertas.map((alerta) => ({
+      ...alerta,
+      onCargarDocumento: () =>
+        navigate(PATHS.CARGAR_DOCUMENTO_STANDALONE, {
+          state: {
+            contexto: {
+              proveedorNombre: grupo.nombre,
+              tipoAsunto: MAPA_DOMINIO_A_ASUNTO[alerta.dominio],
+              entidadNombre: alerta.sujetoNombre,
+              tipoDocumentalNombre: alerta.documento,
+            } satisfies ContextoCarga,
+          },
+        }),
+    })),
+  }));
 
   return (
     <div className="flex flex-col gap-6 p-6">
@@ -87,7 +130,7 @@ export function DashboardPage() {
 
       {/* ── Tabla de alertas ───────────────────────────────────────────────── */}
       <AlertasDashboardTable
-        grupos={ALERTAS_GRUPOS}
+        grupos={gruposConAcciones}
         totalAlertas={SUMMARY.alertasTotal}
         paginaActual={1}
         totalPaginas={8}

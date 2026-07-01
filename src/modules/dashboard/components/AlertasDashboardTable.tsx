@@ -1,8 +1,9 @@
-import React from 'react'
-import { Building2, ChevronLeft, ChevronRight } from 'lucide-react'
+import React, { useState } from 'react'
+import { Building2, ChevronLeft, ChevronRight, Search, SearchX } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 import {
   Select,
   SelectContent,
@@ -47,10 +48,13 @@ interface AlertasDashboardTableProps {
   totalAlertas: number
   paginaActual: number
   totalPaginas: number
+  /** Valores iniciales de los filtros; el componente gestiona el draft internamente. */
   filtroTipo?: string
   filtroSujeto?: string
-  onFiltroTipoChange?: (v: string) => void
-  onFiltroSujetoChange?: (v: string) => void
+  filtroProveedor?: string
+  onFiltroProveedorChange?: (v: string) => void
+  /** Se dispara solo al confirmar (click "Buscar" o Enter); recibe los tres filtros como batch. */
+  onBuscar?: (filtros: { tipo: string; sujeto: string; proveedor: string }) => void
   onPaginaChange?: (pagina: number) => void
   className?: string
 }
@@ -88,12 +92,22 @@ export function AlertasDashboardTable({
   totalPaginas,
   filtroTipo,
   filtroSujeto,
-  onFiltroTipoChange,
-  onFiltroSujetoChange,
+  filtroProveedor,
+  onFiltroProveedorChange,
+  onBuscar,
   onPaginaChange,
   className,
 }: AlertasDashboardTableProps) {
   const totalMostradas = grupos.reduce((acc, g) => acc + g.alertas.length, 0)
+
+  // Draft local de los dos selects: no se relanza la consulta al cambiar de opción.
+  // Los tres filtros se confirman juntos en handleBuscar (paginación server-side).
+  const [draftTipo, setDraftTipo] = useState(filtroTipo ?? 'todos')
+  const [draftSujeto, setDraftSujeto] = useState(filtroSujeto ?? 'todos')
+
+  const handleBuscar = () => {
+    onBuscar?.({ tipo: draftTipo, sujeto: draftSujeto, proveedor: filtroProveedor ?? '' })
+  }
 
   return (
     <Card className={cn('border-border overflow-hidden', className)}>
@@ -104,7 +118,7 @@ export function AlertasDashboardTable({
           <p className="mt-1 max-w-sm text-sm text-muted-foreground">{subtitle}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
-          <Select value={filtroTipo || undefined} onValueChange={onFiltroTipoChange}>
+          <Select value={draftTipo} onValueChange={setDraftTipo}>
             <SelectTrigger className="h-9 w-48 text-sm">
               <SelectValue placeholder="Tipo de Alerta (Todos)" />
             </SelectTrigger>
@@ -115,7 +129,7 @@ export function AlertasDashboardTable({
               <SelectItem value="caducado">Caducado</SelectItem>
             </SelectContent>
           </Select>
-          <Select value={filtroSujeto || undefined} onValueChange={onFiltroSujetoChange}>
+          <Select value={draftSujeto} onValueChange={setDraftSujeto}>
             <SelectTrigger className="h-9 w-36 text-sm">
               <SelectValue placeholder="Dominio (Todos)" />
             </SelectTrigger>
@@ -127,6 +141,27 @@ export function AlertasDashboardTable({
               <SelectItem value="maquinaria">Maquinaria</SelectItem>
             </SelectContent>
           </Select>
+          {/* Búsqueda por nombre de proveedor: input controlado + acción explícita.
+              No se filtra client-side ni se consulta por tecla porque la tabla es
+              paginada server-side; los tres filtros se confirman juntos en handleBuscar. */}
+          <Input
+            placeholder="Buscar proveedor…"
+            value={filtroProveedor ?? ''}
+            onChange={(e) => onFiltroProveedorChange?.(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleBuscar()
+            }}
+            className="h-9 w-52 text-sm"
+          />
+          <Button
+            variant="default"
+            size="sm"
+            onClick={handleBuscar}
+            className="h-9 gap-1.5"
+          >
+            <Search className="h-4 w-4" />
+            Buscar
+          </Button>
         </div>
       </div>
 
@@ -144,7 +179,22 @@ export function AlertasDashboardTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {grupos.map((grupo) => (
+          {grupos.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={7} className="py-16 text-center">
+                <div className="flex flex-col items-center gap-3 text-muted-foreground">
+                  <SearchX className="h-10 w-10 opacity-40" />
+                  <div>
+                    <p className="font-medium text-foreground">Sin resultados</p>
+                    <p className="mt-0.5 text-sm">
+                      No se encontraron alertas que coincidan con los filtros aplicados.
+                      Prueba con otros criterios de búsqueda.
+                    </p>
+                  </div>
+                </div>
+              </TableCell>
+            </TableRow>
+          ) : grupos.map((grupo) => (
             <React.Fragment key={grupo.id}>
               {/* ── Fila de grupo proveedor ──────────────────────────── */}
               <TableRow className="bg-muted/50 hover:bg-muted/50">
@@ -203,7 +253,9 @@ export function AlertasDashboardTable({
       {/* ── Pie: contador + paginación ───────────────────────────────────── */}
       <div className="flex items-center justify-between border-t px-5 py-3">
         <p className="text-sm text-muted-foreground">
-          Mostrando {totalMostradas} de {totalAlertas} alertas
+          {totalAlertas === 0
+            ? 'No hay alertas que coincidan con la búsqueda'
+            : `Mostrando ${totalMostradas} de ${totalAlertas} alertas`}
         </p>
         {totalPaginas > 1 && (
           <div className="flex items-center gap-1">

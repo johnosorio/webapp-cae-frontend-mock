@@ -1,14 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
+import { MemoryRouter } from 'react-router-dom';
 import { DashboardPage } from './DashboardPage';
 
 const meta = {
   component: DashboardPage,
+  // DashboardPage usa useNavigate() (onCargarDocumento) → necesita contexto de Router.
   decorators: [
     (Story) => (
-      <div className="min-h-screen bg-background">
-        <Story />
-      </div>
+      <MemoryRouter>
+        <div className="min-h-screen bg-background">
+          <Story />
+        </div>
+      </MemoryRouter>
     ),
   ],
 } satisfies Meta<typeof DashboardPage>;
